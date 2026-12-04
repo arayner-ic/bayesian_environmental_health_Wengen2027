@@ -1,0 +1,493 @@
+---
+title: "Hierarchical modelling"
+subtitle: "Bayesian multilevel models"
+author:
+ - name: "Garyfallos Konstantinoudis, Robbie M. Parks, Elizaveta Semenova"
+   email: "g.konstantinoudis@imperial.ac.uk"
+institute: "Imperial College London"
+date: 2026-08-19
+date-format: medium
+title-slide-attributes:
+  data-background-color: "#f3f4f4"
+  data-background-image: "assets/bmeh_normal.png"
+  data-background-size: 80%
+  data-background-position: 60% 120%
+  subparagraph: yes
+format:
+  revealjs:
+    slide-number: true
+    embed-resources: true
+    preview-links: auto
+    logo: "assets/bmeh_normal.png"
+    theme: [default, ../../assets/style.scss]
+editor: 
+  markdown: 
+    wrap: 72
+---
+
+```{r, echo=FALSE, warning=FALSE, message=FALSE}
+library(here)
+library(tidyverse)
+library(nimble)
+library(bayesplot)
+library(posterior)
+library(hrbrthemes)
+library(sf)
+library(colorspace)
+
+extrafont::loadfonts()
+theme_set(theme_ipsum())
+
+color_scheme_set(scheme = "viridis")
+
+set.seed(2)
+```
+
+## Outline
+
+-   Models characterized by several parameters
+-   Assumptions of linear models
+-   What we want beyond linear model
+-   Hierarchical models and levels of hierarchy
+-   Comparing to frequenist random effects
+-   Bayesian advantages
+-   Model selection
+-   Information criteria
+
+## Models characterized by several parameters
+
+-   In many statistical applications, the model is characterized by
+    several parameters.
+-   Many real-world problems involve data grouped by source, area, time,
+    etc.
+-   Non-hierarchical models assume independence between units - often
+    inappropriate.
+
+## Models characterized by several parameters
+
+::: nonincremental
+-   Sample `R` code:
+:::
+
+``` r
+data <- read_rds(here("data", "italy", "italy_mortality.rds"))
+glimpse(data)
+summary(data)
+```
+
+## Models characterized by several parameters
+
+```{r}
+data <- read_rds(here("data", "italy", "italy_mortality.rds"))
+glimpse(data)
+```
+
+## Models characterized by several parameters
+
+```{r}
+summary(data)
+```
+
+## Models characterized by several parameters
+
+![](assets/figure_5.8_blangiardo.png){fig-align="center"}
+
+## Models characterized by several parameters
+
+<center>
+
+![](assets/dogs1.jpeg){width="40%"}
+
+## Models characterized by several parameters
+
+<center>
+
+![](assets/dogs4.jpeg){width="40%"}
+
+
+## Assumptions of linear models
+
+-   Independence of observations.
+-   Constant error variance (homoskedasticity).
+-   Single set of parameters apply to all observations.
+-   No measurement error in predictors.
+-   Complete data.
+
+## Assumptions of linear models
+
+-   Independence of observations. [Data often
+    clustered.]{style="color:red"}
+-   Constant error variance (homoskedasticity). [Variability often
+    differs across groups.]{style="color:red"}
+-   Single set of parameters apply to all observations. [Subgroups may
+    have different parameters.]{style="color:red"}
+-   No measurement error in predictors. [Predictors are often
+    noisy.]{style="color:red"}
+-   Complete data. [Missingness is
+    common]{style="color:red"}.
+
+## What we want beyond linear model {.smaller}
+
+-   To appropriately model grouped or nested data (e.g., individuals
+    within regions, time within subjects).
+-   To allow for group-specific effects (e.g., varying intercepts or
+    slopes across groups).
+-   To borrow strength across groups, improving estimates for small or
+    noisy groups.
+-   To relax the assumption of independence by accounting for
+    intra-group correlation.
+-   To model heterogeneity in variances across groups or levels.
+-   To introduce structure in parameters, linking them through shared
+    hyperparameters.
+
+## What we want beyond linear model {.smaller}
+
+-   To propagate uncertainty across levels of the model (data,
+    parameters, hyperparameters).
+-   To handle missing data naturally through the model hierarchy.
+-   To incorporate prior knowledge at multiple levels of the model.
+-   To support flexible generalizations (e.g., nonlinear relationships,
+    spatiotemporal structure, GLMs).
+-   To incorporate prior information and quantify uncertainty at
+    multiple levels.
+-   To represent spatial, temporal, or hierarchical dependence in data.
+
+## Complete pooling {.smaller}
+
+<center>
+
+![](assets/pooled_model.png){width="40%"}
+
+-   A *pooled* model implies that the data are sampled from the same
+    model.
+-   This ignores all variation among the units being sampled.
+-   All observations share common parameter $\theta.$
+-   It ignores any differences between measurement blocks and does not
+    acknowledge variability block to block (second level units).
+-   However, observations within each unit are more likely to be like
+    each other.
+
+## Complete pooling (from lab)
+
+Priors: $$
+\alpha \sim N(0, 5)
+$$
+
+Likelihood: $$
+\begin{split}
+y_i &\sim \text{Pois}(\mu_i) \quad i = 1,..., N \\
+\log(\mu_i) &= \log(E_i) + \alpha
+\end{split}
+$$
+
+## Complete pooling (from lab)
+
+![](assets/pooled%20italy.png){fig-align="center"}
+
+## No pooling {.smaller}
+
+<center>
+
+![](assets/unpooled_model.png){width="40%"}
+
+-   An *unpooled* model implies that the data are sampled from
+    independent parameters.
+-   ($\theta_1$,$\theta_2$ etc.) drawn independently from e.g.,
+    $\theta_j \sim N(0, 1000)$.
+-   Parameter $\theta_j$ is different for each set of observations.
+-   No exchange of information between $\theta_j$'s.
+
+## No pooling (from lab)
+
+Priors: $$
+\alpha_j \sim N(0, 1) \quad j = 1,..., N_p
+$$
+
+Likelihood: $$
+\begin{split}
+y_i &\sim \text{Pois}(\mu_i) \quad i = 1,..., N \\
+\log(\mu_i) &= \log(E_i) + \alpha_{j[i]}
+\end{split}
+$$
+
+## No pooling (from lab)
+
+![](assets/unpooled%20italy.png){fig-align="center"}
+
+## Hierarchical models
+
+-   Many real-world problems involve data grouped by source, geography,
+    time, etc.
+-   Non-hierarchical models assume independence—often inappropriate.
+-   Hierarchical models:
+    -   Allow varying group-specific effects.
+    -   Improve estimates through sharing information (shrinkage).
+
+## Hierarchical models
+
+Exist on the continuum between two extreme cases:
+
+-   Complete pooling (one common parameter).
+-   [Partial pooling!]{style="color:red"}
+-   No pooling (independent parameters).
+
+## Partial pooling {.smaller}
+
+<center>
+
+![](assets/partial_pooled_model.png){width="40%"}
+
+-   In a *partially pooled* or *multilevel* or *hierarchical* model,
+    parameters are viewed as a sample from a distribution of parameters.
+
+## Partial pooling (from lab)
+
+Priors: $$
+\begin{split}
+\alpha &\sim N(0,5), \\
+\sigma_p &\sim N^+(1) \\
+\theta_j &\sim N(0, \sigma^2_p) \quad j = 1,..., N_p
+\end{split}
+$$
+
+Likelihood: $$
+\begin{split}
+y_i &\sim \text{Pois}(\mu_i) \quad i = 1,..., N \\
+\log(\mu_i) &= \log(E_i) + \alpha + \theta_{j[i]}
+\end{split}
+$$
+
+## Partial pooling (from lab)
+
+![](assets/partial%20pooled%20italy.png){fig-align="center"}
+
+## Hierarchical (partial pooling) models
+
+-   Hierarchical models (partial pooling) fill in the continuum between
+    the two extremes.
+-   They allow us to estimate models for each measurement block where
+    each dataset is being fit to its own model.
+-   There is a higher level model, a *hierarchical model*, describing
+    variability in parameters of those sub-models.
+
+## Comparison of pooling strategies
+
+| Pooling Type       | Group estimates independent? | Shrinkage  | Frequentist equivalent | Bayesian benefit                 |
+|--------------------|------------------------------|------------|-------------------------|----------------------------------|
+| No Pooling         | Yes                          | None       | Fixed effects           | None                             |
+| Full Pooling       | No (same for all)            | Complete   | No group effects        | Simple prior                     |
+| Partial Pooling    | No (partially informed)      | Adaptive   | Random effects          | Full posterior with hierarchy    |
+
+## Levels of hierarchy
+
+-   Data
+-   Process model (likelihood)
+-   Parameter model (priors)
+-   Hyperparameters (hyperpriors)
+
+## Partial pooling again
+
+Priors: $$
+\begin{split}
+\alpha &\sim N(0,5), \\
+\sigma_p &\sim N^+(1) \\
+\theta_j &\sim N(0, \sigma^2_p) \quad j = 1,..., N_p
+\end{split}
+$$
+
+Likelihood: $$
+\begin{split}
+y_i &\sim \text{Pois}(\mu_i) \quad i = 1,..., N \\
+\log(\mu_i) &= \log(E_i) + \alpha + \theta_{j[i]}
+\end{split}
+$$
+
+
+## Comparing to frequentist random effects
+
+-   Frequentist random effects models are analagous in some ways to
+    Bayesian hierarchical models, but with important differences.
+-   They allow for group-specific effects and account for intra-group
+    correlation.
+-   However, they do not:
+    -   Provide a full probabilistic framework.
+    -   Incorporate prior information.
+
+## Comparing to frequentist random effects
+
+-   Bayesian hierarchical models:
+    -   Allow for uncertainty quantification at multiple levels.
+    -   Provide a coherent framework for model comparison and selection.
+    -   Enable the incorporation of prior knowledge and beliefs.
+    -   Allow for extensions in complexity on multiple levels (e.g.,
+        spatiotemporal models).
+
+## Bayesian advantages
+
+-   Handles complex multilevel and spatial hierarchies.
+-   Uses structured priors (CAR, GMRF) for spatial dependence.
+-   Supports flexible, non-Gaussian priors.
+-   Provides full uncertainty via posterior distributions.
+-   Easily incorporates expert knowledge through priors.
+-   Enables spatiotemporal and nonstationary extensions.
+-   Frequentist methods often limited or approximate.
+
+## Extending hierarchy
+
+- Suppose there's another level of hierarchy, e.g.,
+    -   another level of geographic region below the regional level (e.g., city),
+    -   or individuals within regions.
+    -   We can extend the hierarchy by adding another level of parameters.
+
+-   For example, we can add a level for individuals within regions.
+-   This allows us to model individual-level variability while still
+    accounting for regional effects.
+
+## Extending hierarchy
+-   The model can be expressed as:
+$$
+\begin{split}
+y_i &\sim \text{Pois}(\mu_i) \quad i = 1,..., N \\
+\log(\mu_i) &= \log(E_i) + \alpha + \theta_{j[i]} + \phi_{k[i]} \\
+\phi_k &\sim N(0, \sigma^2_\phi) \quad k = 1,..., N_r
+\end{split}
+$$
+-   Here, $\phi_{k[i]}$ represents the individual-level effects, and
+    $\sigma^2_\phi$ is the variance of these effects.
+-   This allows us to capture individual-level variability while still
+    accounting for regional effects.
+      
+## Two-level IID hierarchical model {.smaller}
+
+- A natural extension: data measured **repeatedly over time** within **multiple areas**.
+- Example: daily respiratory admissions and PM$_{2.5}$ across $J$ cities, over $T$ years.
+- Two sources of extra-Poisson variability:
+  - **City-level effects** $\theta_j$: stable differences between cities (e.g., demographics, baseline health).
+  - **Year-within-city effects** $\gamma_{jt}$: year-specific deviations within each city (e.g., flu season severity, local policy changes).
+- Both modelled as **IID Gaussian random effects**.
+
+## Two-level IID hierarchical model
+
+$$
+\begin{split}
+y_{ijt} &\sim \text{Pois}(\mu_{ijt}) \quad i = 1,\ldots,N_{jt},\; j=1,\ldots,J,\; t=1,\ldots,T \\
+\log(\mu_{ijt}) &= \log(E_{ijt}) + \alpha + \beta x_{ijt} + \theta_j + \gamma_{jt}
+\end{split}
+$$
+
+where:
+
+- $x_{ijt}$ is PM$_{2.5}$ concentration for observation $i$, city $j$, year $t$
+- $\theta_j$ is the **city-level** random effect
+- $\gamma_{jt}$ is the **year-within-city** random effect
+
+## Two-level IID hierarchical model
+
+**Priors:**
+
+$$
+\begin{split}
+\alpha &\sim N(0, 5) \\
+\beta &\sim N(0, 1) \\
+\theta_j &\sim N(0, \sigma^2_\theta), \quad j = 1,\ldots,J \\
+\gamma_{jt} &\sim N(0, \sigma^2_\gamma), \quad j = 1,\ldots,J,\; t = 1,\ldots,T \\
+\sigma_\theta &\sim N^+(0, 1) \\
+\sigma_\gamma &\sim N^+(0, 1)
+\end{split}
+$$
+
+- $\sigma^2_\theta$ captures **between-city** variability.
+- $\sigma^2_\gamma$ captures **within-city, between-year** variability.
+
+## Two-level IID hierarchical model {.smaller}
+
+**Directed Acyclic Graph (DAG):**
+
+::: {.r-stack}
+
+```
+Hyperpriors:     σ_θ              σ_γ
+                  ↓                ↓
+Level 2:         θ_j          γ_{jt}
+(city)            ↘              ↙
+Level 1:           log(μ_{ijt})  ←  α, β, x_{ijt}
+(obs)               ↓
+Data:              y_{ijt}
+```
+
+:::
+
+- Each city $j$ has its own **stable intercept** $\theta_j$.
+- Each city-year combination $(j,t)$ has its own **transient deviation** $\gamma_{jt}$.
+- Both shrink toward zero via their respective hyperpriors.
+
+
+## Two-level IID: what does shrinkage do here?
+
+- Cities with **few observations** or **noisy data** are shrunk toward the global mean.
+- Years with **extreme outcomes** are partially attributed to the year effect $\gamma_{jt}$, not the pollution coefficient $\beta$.
+- This **protects** the estimate of $\beta$ from confounding by city-level or year-level factors.
+- The two variance components $\sigma^2_\theta$ and $\sigma^2_\gamma$ are themselves estimated from the data — **adaptive regularisation**.
+
+## Two-level IID: variance decomposition {.smaller}
+
+The total variability in log-risk can be decomposed as:
+
+$$
+\text{Var}(\log \mu_{ijt}) \approx \sigma^2_\theta + \sigma^2_\gamma
+$$
+
+| Component | Symbol | Interpretation |
+|---|---|---|
+| Between-city variance | $\sigma^2_\theta$ | How much cities differ on average |
+| Within-city, between-year variance | $\sigma^2_\gamma$ | How much a city fluctuates year to year |
+| Intraclass correlation (city) | $\dfrac{\sigma^2_\theta}{\sigma^2_\theta + \sigma^2_\gamma}$ | Proportion of variability due to city membership |
+
+- A **high ICC** suggests city-level factors dominate.
+- A **low ICC** suggests year-to-year fluctuations are more important.
+
+
+## Model selection
+
+-   Model selection is the process of choosing between different models
+    based on their performance on a given dataset.
+-   Frequentist:
+    -   Optimise different models on the **training set**.
+    -   Compare them on the **test set**.
+-   Bayesian:
+    -   Use **model evidence** $p(Data | Model_i)$
+    -   It tends to choose models which are just complex enough to model
+        the data, but not overly complex (by which it avoids
+        **overfitting**).
+
+## Information criteria
+
+*Information criteria* are popular tools for model selection that
+provide a quantitative measure of the trade-off between model fit and
+complexity. The *lower* the value of IC, the better.
+
+## Common information criteria {.smaller}
+
+-   AIC (Akaike Information Criterion):
+    $$\text{AIC} = -2* \ln(L) + 2k,\\
+    L - \text{maximum value of likelihood},\\
+    k - \text{number of parameters}$$
+-   BIC (Bayesian Information Criterion):
+    $$\text{BIC} = -2 \ln(L) + k \ln(n)$$
+-   Widely Applicable Information Criterion (WAIC):
+    $$\text{WAIC} = -2 \sum_{i=1}^{n} \left( \ln(\hat{p}(y_i)) - \text{Var}(\ln(p(y_i))) \right)$$
+
+# Getting ready for the lab
+
+## The lab for this session {.smaller}
+
+-   This lab will involve introducing hierarchical modelling using the
+    `NIMBLE` modelling framework.
+
+-   During this lab session, we will:
+
+1.  Write a hierarchical model in `NIMBLE`;
+2.  Compare the model to more basic non-hierarchical models; and
+3.  Discuss the advantages of hierarchical models.
+
+# Questions?

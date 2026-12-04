@@ -1,0 +1,1175 @@
+---
+title: "Principles of Bayesian statistics"
+subtitle: "Key ideas and concepts"
+author:
+ - name: "Robbie M. Parks"
+   email: "robbie.parks@columbia.edu"
+institute: "Environmental Health Sciences, Columbia University"
+date: 2026-08-19
+date-format: medium
+title-slide-attributes:
+  data-background-color: "#f3f4f4"
+  data-background-image: "assets/bmeh_normal.png"
+  data-background-size: 80%
+  data-background-position: 60% 120%
+  subparagraph: yes
+format:
+  revealjs:
+    slide-number: true
+    embed-resources: true
+    preview-links: auto
+    logo: "assets/bmeh_normal.png"
+    theme: [default, ../../assets/style.scss]
+editor: 
+  markdown: 
+    wrap: 72
+---
+
+```{r}
+#| include: false
+library(ggplot2)
+library(tibble)
+library(knitr)
+library(nimble)
+library(bayesplot)
+library(posterior)
+```
+
+## Outline
+
+- Overview
+- Introduction to Bayesian methods and concepts
+- Using `NIMBLE` for Bayesian inference
+- A first look ahead to `R-INLA`
+
+# Overview
+
+## This course is for those who
+
+- Are interested in or who have heard about Bayesian modeling.
+- Work in Environmental Health (or adjacent fields).
+- Have little theoretical or practical experience of Bayesian ideas.
+- Would like some tools and know-how to get started in an approachable and friendly setting.
+- People who would like to have some fun while learning!
+- There will be lots of code to get through over the next three days...
+
+## `R`
+
+- `R` is an interactive environment developed by statisticians for data analysis.
+- A more detailed Introduction to `R` can be found at [https://www.r-project.org](https://www.r-project.org).
+- `R` is the environment we will use throughout the workshop.
+- But this isn't a course to learn `R`...
+- There will be lots of code, though we will limit the equations to essentials.
+
+## `R` code
+::: nonincremental
+- Sample `R` code:
+:::
+``` R
+# Load packages
+library(ggplot2)
+# Beta(2, 5) density
+theta <- seq(0, 1, length.out = 400)
+dens <- data.frame(theta = theta, density = dbeta(theta, 2, 5))
+# Plot
+p <- ggplot(dens, aes(theta, density)) +
+  geom_line(linewidth = 1) +
+  labs(x = expression(theta), y = "Density",
+       title = "Beta(2, 5)") +
+  theme_minimal(base_size = 14)
+plot(p)
+```
+
+## `R` code output
+::: nonincremental
+- Output of code:
+:::
+```{r}
+#| echo: false
+#| fig-align: center
+
+library(ggplot2)
+theta <- seq(0, 1, length.out = 400)
+dens <- data.frame(theta = theta, density = dbeta(theta, 2, 5))
+p <- ggplot(dens, aes(theta, density)) +
+  geom_line(linewidth = 1) +
+  labs(x = expression(theta), y = "Density",
+       title = "Beta(2, 5)") +
+  theme_minimal(base_size = 14)
+plot(p)
+```
+
+## `RStudio` by `Posit`
+
+- `RStudio` is an integrated development environment (IDE) for `R`.
+- `RStudio` provides a convenient graphical interface to `R`, making it more user-friendly, and providing many useful features.
+- Such features include direct code execution, tools for plotting, history, debugging, and workspace management.
+- A more detailed background on `RStudio` can be found at [https://posit.co/about/](https://posit.co/about/).
+
+## `RStudio` by `Posit`
+
+![](assets/what_is_rstudio.png){.r-stretch fig-align="center"}
+
+## `Posit` (`RStudio`) `Cloud`
+
+- `Posit` `Cloud` is a cloud-based `RStudio` which runs projects and code in the cloud.
+- `Posit` `Cloud` allows convenient scaling and sharing of code, including for training programs such as SHARP.
+- Registration for free is available via [https://posit.cloud/](https://posit.cloud/).
+- We will go through how to navigate `RStudio` `Cloud` together.
+- More details are available via [https://docs.posit.co/cloud/](https://docs.posit.co/cloud/).
+
+## `GitHub`
+
+- Version control to interface with `Posit` (`RStudio`) `Cloud`.
+- This is just for information, as you will not be expected to be an expert on `GitHub` to participate in this `SHARP` course.
+- However, you should learn it in general as it's really useful in today's modern research environment.
+
+![](assets/github_banner.png){.r-stretch fig-align="center"}
+
+##  `NIMBLE`
+
+- `NIMBLE` is one of several Bayesian inference packages.
+- `NIMBLE` code is written in a slightly unusual format if you're used to just using base `R`.
+- Written in the style of a program called `BUGS`, developed at Imperial College London.
+- But you don't really need to know about `BUGS` to be able to use `NIMBLE.`
+
+##  `NIMBLE`
+
+- In the lab after this, we will start with some straightforward examples for situations you're likely familiar with to introduce the style of writing models.
+- These examples will feature basic regression models using linear predictors.
+
+## `R` with `NIMBLE` (from lab immediately after this)
+
+::: nonincremental
+- Example basic linear multi-predictor regression:
+:::
+
+$$
+\begin{split}
+y_i &\sim \text{Normal}(\mu_i, \sigma) \quad i = 1,..., N \\
+\mu_i &= \alpha + \beta_1 x_1 + \beta_2 x_2 + \beta_3 x_3
+\end{split}
+$$
+
+## `R` with `NIMBLE` (from lab immediately after this)
+
+::: nonincremental
+- As written in frequentist form:
+:::
+
+``` R
+model_freq <- lm(
+  y ~ x1 + x2 + x3,
+  data = df
+)
+```
+
+## `R` with `NIMBLE` (from lab immediately after this)
+
+::: nonincremental
+- Sample `NIMBLE` code:
+:::
+
+``` R
+code <- nimbleCode({
+  # priors for parameters
+  alpha ~ dnorm(0, sd = 100) # prior for alpha
+  beta1 ~ dnorm(0, sd = 100) # prior for beta1
+  beta2 ~ dnorm(0, sd = 100) # prior for beta2
+  beta3 ~ dnorm(0, sd = 100) # prior for beta3
+  sigma ~ dunif(0, 100) # prior for variance components
+
+  # regression formula
+  for (i in 1:n) { # n is the number of observations we have in the data
+    mu[i] <- alpha + beta1 * x1[i] + beta2 * x2[i] + beta3 * x3[i] # manual entry of linear predictors
+    y[i] ~ dnorm(mu[i], sd = sigma)
+  }
+})
+```
+
+## `R` with `NIMBLE` (from lab immediately after this) {.smaller}
+
+::: nonincremental
+- Comparing frequentist code...:
+:::
+
+``` R
+model_freq <- lm(
+  y ~ x1 + x2 + x3,
+  data = df
+)
+```
+
+::: nonincremental
+- ...with Bayesian (`NIMBLE`) code:
+:::
+
+``` R
+code <- nimbleCode({
+  # priors for parameters
+  alpha ~ dnorm(0, sd = 100) # prior for alpha
+  beta1 ~ dnorm(0, sd = 100) # prior for beta1
+  beta2 ~ dnorm(0, sd = 100) # prior for beta2
+  beta3 ~ dnorm(0, sd = 100) # prior for beta3
+  sigma ~ dunif(0, 100) # prior for variance components
+
+  # regression formula
+  for (i in 1:n) { # n is the number of observations we have in the data
+    mu[i] <- alpha + beta1 * x1[i] + beta2 * x2[i] + beta3 * x3[i] # manual entry of linear predictors
+    y[i] ~ dnorm(mu[i], sd = sigma)
+  }
+})
+```
+
+## `INLA` and `R-INLA` 
+
+::: nonincremental
+- A preview of where we are heading later in the workshop:
+:::
+
+-   **I**ntegrated **N**ested **L**aplace **A**pproximation
+    (Rue, Martino & Chopin, 2009).
+-   We usually only want **posterior marginals**, not the
+    joint posterior.
+-   A huge share of the models we actually fit belong
+    to one restricted class — **latent Gaussian models**.
+-   Within that class, marginals can be *approximated deterministically*,
+    accurately, and very fast.
+-   Don't worry about the details yet: we will encounter this properly from the end of tomorrow.
+
+## `R-INLA` 
+
+- Sample `R-INLA` code (~equivalent of earlier `NIMBLE` code).
+
+``` R
+# Fixed effect prior
+prior_fixed <- list(
+  mean.intercept = 0,
+  prec.intercept = 1e-4,
+  mean           = 0,
+  prec           = 1e-4
+)
+
+# PC prior for sigma
+prior_sigma <- list(
+  prec = list(prior = "pc.prec", param = c(100, 0.01))
+)
+
+formula <- y ~ x1 + x2 + x3
+
+fit <- inla(
+  formula,
+  family          = "gaussian",
+  data            = data,
+  control.fixed   = prior_fixed,
+  control.family  = list(hyper = prior_sigma),
+  control.compute = list(dic = TRUE, waic = TRUE)
+)
+```
+
+## `MCMC` and `INLA` {.smaller}
+
+| | `MCMC` | `INLA` |
+|---|---|---|
+| Approach | Stochastic sampling | Deterministic approximation |
+| Model class | Almost anything | Latent Gaussian models only |
+| Error | Monte Carlo error, $\to 0$ with time | Approximation error, fixed |
+| Runtime | Good! But can be a challenge to scale | Often much faster for large models |
+| Reproducible | Up to the seed | Exactly |
+| Diagnostics needed | Many | Few |
+
+# Introduction to Bayesian methods and concepts
+
+## Classical probability
+
+- "Frequentist".
+- Limit of long-run relative frequency.
+- Ratio of the number of times event occurred to the number of trials.
+
+## Classical probability
+
+![](assets/dice_wikipedia.svg){.absolute top=100 right=50 width="200" height="200"}
+
+- Consider rolling a fair six-sided die many times.
+- We are seeing how often we roll a $2$.
+- We roll die a large number of times ($N$).
+- Probability that we roll a $2$:
+- $$Pr(X=2) = N(X=2)/N$$
+- This will tend to $1/6=0.16666666...$ as $N \rightarrow \infty$
+
+## Classical probability
+
+``` R
+library(ggplot2)
+
+set.seed(100)
+rolls <- sample(1:6, 1e6, replace = TRUE)
+
+for (n in c(1e2, 1e3, 1e4, 1e5, 1e6)) {
+  d <- data.frame(x = factor(1:6), p = tabulate(rolls[1:n], nbins = 6) / n)
+  print(
+    ggplot(d, aes(x, p)) +
+      geom_col() +
+      geom_hline(yintercept = 1 / 6, linetype = 2) +
+      coord_cartesian(ylim = c(0, 0.25)) +
+      xlab("Roll value") + ylab("Proportion") +
+      ggtitle(paste0("Rolling n = ", format(n, big.mark = ",", scientific = FALSE), " times")) +
+      theme_bw(base_size = 16)
+  )
+}
+```
+## Classical probability
+
+```{r}
+#| echo: false
+#| cache: false
+#| animation.hook: gifski
+#| interval: 1.2
+#| fig-align: center
+#| out-width: "75%"
+library(ggplot2)
+
+set.seed(100)
+rolls <- sample(1:6, 1e6, replace = TRUE)
+
+for (n in c(1e2, 1e3, 1e4, 1e5, 1e6)) {
+  d <- data.frame(x = factor(1:6), p = tabulate(rolls[1:n], nbins = 6) / n)
+  print(
+    ggplot(d, aes(x, p)) +
+      geom_col() +
+      geom_hline(yintercept = 1 / 6, linetype = 2) +
+      coord_cartesian(ylim = c(0, 0.25)) +
+      xlab("Roll value") + ylab("Proportion") +
+      ggtitle(paste0("Rolling n = ", format(n, big.mark = ",", scientific = FALSE), " times")) +
+      theme_bw(base_size = 16)
+  )
+}
+```
+
+## Subjective probability {.smaller}
+
+- What is it?
+  - Probability as degree of belief, not long-run frequency.
+  - Quantifies uncertainty based on prior knowledge, expert opinion, or experience.
+
+- Key Features
+  - Personal: Two people can assign different probabilities to the same event — both valid.
+  - Coherent: Must follow the rules of probability (e.g., total = 1).
+  - Updatable: Modified via Bayes’ Theorem when new data arrives.
+
+- Example
+  - A researcher believes there's a 70% chance a new intervention reduces mortality, based on past studies and domain knowledge — even before seeing the data.
+
+## Thomas Bayes and Simon Pierre Laplace
+
+- Started with these two.
+- Bayes (1701-1761) is why it's called <span style="color:red;">Bayes</span>ian.
+- Sorry Laplace (1749-1825)!
+
+![](assets/thomas_bayes_wikipedia.jpg){.absolute top=100 right=50 width="200" height="200"}
+
+![](assets/simon_laplace_wikipedia.jpg){.absolute top=350 right=50 width="200" height="200"}
+
+![](assets/big_red_cross.png){.absolute top=350 right=50 width="200" height="200"}
+
+## Bayes theorem, prior, likelihood, and posterior
+
+- $$P(\theta|y) \propto P(y|\theta) P(\theta)$$
+
+- $P(\theta)$ is the `prior` (known or estimated a priori).
+- $P(y|\theta)$ is the `likelihood` (probability of data given parameters of interest).
+- $P(\theta|y)$ is the `posterior` (parameters of interest given data).
+
+## Bayesian inference
+
+- Leaving behind `frequentist` inference here.
+- `Bayesian` when the prior is unknown and a distribution is specified for it.
+- Bayes theorem exists in frequentist world, but here prior is a distribution.
+- Prior + Data -> Posterior.
+- Posterior can be thought of as `compromise` between prior evidence and current data.
+
+## Bayesian inference
+
+![](assets/bmeh_normal.png){.r-stretch fig-align="center"}
+
+## Priors (very briefly)
+
+- Priors represent subjective influence.
+- Priors also represent previous evidence.
+- Prior choice can be vital.
+- We will explore choosing priors in more detail at the end of today (Day 1).
+
+## Conjugacy (very briefly)
+
+- When the posterior is an analytical solution of the prior and likelihood.
+- Examples include:
+  - Normal data and Normal prior.
+  - Binomial data and Beta prior.
+  - Poisson data and Gamma prior.
+
+## Normal-normal conjugacy example {.smaller}
+
+Let:
+
+- Observations: $y_1, \dots, y_n \sim N(\theta, \sigma^2)$, with known $\sigma^2$
+
+- Prior: $\theta \sim N(\mu_0, \sigma_0^2)$
+
+- Then the **posterior** is:
+
+$$
+\theta \mid y \sim N(\mu_n, \sigma_n^2)
+$$
+
+- where:
+
+$$
+\sigma_n^2 = \left( \frac{n}{\sigma^2} + \frac{1}{\sigma_0^2} \right)^{-1}
+$$
+
+$$
+\mu_n = \sigma_n^2 \left( \frac{n\bar{y}}{\sigma^2} + \frac{\mu_0}{\sigma_0^2} \right)
+$$
+
+## Non-conjugacy (most of the time in real world)
+
+- Because most prior-likelihood-posterior relationships are non-conjugate.
+- No closed-form posterior (unlike normal-normal example).
+- Need to approximate posterior from sampling methods.
+- Need non-analytical solution to infer distributions.
+- This is where 'brute force' sampling of distributions takes place.
+
+## Obtaining brute force posterior distribution {.smaller}
+
+- Many different types of Markov Chain Monte Carlo (MCMC):
+  - **Metropolis-Hastings**:  
+    - Proposes moves; accepts with probability based on posterior ratio.
+    - General-purpose, but can mix slowly in high dimensions.
+
+  - **Gibbs Sampling**:  
+    - Samples each parameter conditionally.  
+    -  Requires full conditional distributions.  
+    -  Efficient when conditionals are tractable.
+
+  - **Hamiltonian Monte Carlo (HMC)**:  
+    - Uses gradient information to propose informed moves.  
+    - Efficient in high dimensions, fewer correlated samples.  
+    - Implemented in **Stan**, **PyMC**, etc.
+    
+## Obtaining brute force posterior distribution {.smaller}
+
+- Many different types of Markov Chain Monte Carlo (MCMC):
+  - **No-U-Turn Sampler (NUTS)**:  
+    - An extension of HMC that automatically tunes parameters. 
+    - Avoids manual tuning of step size and trajectory length.  
+    - Used in **Stan** and **PyMC**
+
+- Also non-MCMC:
+  - **Variational Inference (VI)**:  
+    - Optimizes a simpler distribution to approximate the posterior.  
+    - Much faster than MCMC, but gives an **approximation**, not exact samples.  
+    - Useful in large-scale models (e.g., deep learning).
+    
+  - **Laplace Approximation (LA)**:
+    - More on that later...
+
+## Sampling posterior
+::: nonincremental
+- Example basic linear multi-predictor regression:
+:::
+
+$$
+\begin{split}
+y_i &\sim \text{Normal}(\mu_i, \sigma) \quad i = 1,..., N \\
+\mu_i &= \alpha + \beta_1 x_1 + \beta_2 x_2 + \beta_3 x_3 \\
+\alpha &= 0 \\
+\beta_1 &= 0.2 \\
+\beta_2 &= 0.5 \\
+\beta_3 &= 0.3 \\
+\sigma &= 0.5\\
+\end{split}
+$$
+
+## Idealized 'hairy caterpillar' 
+
+![](assets/sample_example.png){.r-stretch}
+
+## Informative or non-informative priors?
+
+- A source of intrigue from pre-Bayesians is how priors are chosen.
+- Priors can be informed by existing knowledge.
+- But what if we don't know anything really prior to inference?
+- Most of the time we will not have analytical solutions.
+
+## How to estimate non-conjugate posterior?
+
+- Some kind of software to help us implement models for inference.
+- Using `R`.
+- Packages (`BUGS`, `NIMBLE`, `STAN`,`R-INLA` etc.).
+- We will be focusing on using `NIMBLE` and `R-INLA` throughout the three days.
+- Tomorrow we'll go through the brute force methods to sample posterior.
+
+# Using `NIMBLE` for Bayesian inference
+
+## Why we're using `NIMBLE` for the start of the workshop
+
+- Interpretability.
+- Flexibility.
+
+## Illustrative example of basic regression in `NIMBLE`
+
+- Let's go through an example from the upcoming lab.
+
+## Linear regression
+::: nonincremental
+- Example basic linear multi-predictor regression:
+:::
+
+$$
+\begin{split}
+y_i &\sim \text{Normal}(\mu_i, \sigma) \quad i = 1,..., N \\
+\mu_i &= \alpha + \beta_1 x_1 + \beta_2 x_2 + \beta_3 x_3 \\
+\alpha &= 0 \\
+\beta_1 &= 0.2 \\
+\beta_2 &= 0.5 \\
+\beta_3 &= 0.3 \\
+\sigma &= 0.5\\
+\end{split}
+$$
+
+## Linear regression
+::: nonincremental
+- First create some example data for our model:
+:::
+
+``` R
+set.seed(1)
+p <- 3 # number of explanatory variables
+n <- 10000 # number of observations
+X <- matrix(round(rnorm(p * n), 2), nrow = n, ncol = p) # explanatory variables
+true_betas <- c(0.2, 0.5, 0.3) # coefficients for beta1, beta2, beta3
+sigma <- 0.5 # standard deviation of variability around perfect agreement
+y <- rnorm(n, X %*% true_betas, sigma)
+
+# centre the explanatory variables (shifts the intercept, leaves slopes alone)
+x1 <- X[, 1] - mean(X[, 1])
+x2 <- X[, 2] - mean(X[, 2])
+x3 <- X[, 3] - mean(X[, 3])
+```
+
+## Linear regression
+::: nonincremental
+- What does the dataset look like?
+:::
+
+```{r}
+#| echo: false
+set.seed(1)
+p <- 3
+n <- 10000
+X <- matrix(round(rnorm(p * n), 2), nrow = n, ncol = p)
+true_betas <- c(0.2, 0.5, 0.3)
+sigma <- 0.5
+y <- rnorm(n, X %*% true_betas, sigma)
+
+x1 <- X[, 1] - mean(X[, 1])
+x2 <- X[, 2] - mean(X[, 2])
+x3 <- X[, 3] - mean(X[, 3])
+
+df <- tibble(y = y, x1 = x1, x2 = x2, x3 = x3)
+kable(head(df), digits = 2, align = "c")
+```
+
+## Linear regression
+::: nonincremental
+- What does equivalent frequentist model output look like for reference?
+:::
+
+``` R
+model_freq <- lm(
+  y ~ x1 + x2 + x3,
+  data = df
+)
+central_est <- t(t(model_freq$coefficients))
+conf_int <- confint(model_freq)
+cbind(central_est, conf_int)
+```
+
+## Linear regression
+::: nonincremental
+- What does equivalent frequentist model output look like for reference?
+:::
+
+```{r}
+#| echo: false
+model_freq <- lm(
+  y ~ x1 + x2 + x3,
+  data = df
+)
+central_est <- t(t(model_freq$coefficients))
+conf_int <- confint(model_freq)
+kable(cbind(central_est, conf_int), digits = 3, align = "c",
+      col.names = c("Estimate", "2.5%", "97.5%"))
+```
+
+## Linear regression {.smaller}
+
+::: nonincremental
+- `NIMBLE` adopts and extends `BUGS` as a modeling language and lets you program with the models you create.
+- Looks like below (as seen earlier in lecture and later in lab).
+:::
+
+``` R
+library(nimble)
+code <- nimbleCode({
+  # priors for parameters
+  alpha ~ dnorm(0, sd = 100) # prior for alpha
+  beta1 ~ dnorm(0, sd = 100) # prior for beta1
+  beta2 ~ dnorm(0, sd = 100) # prior for beta2
+  beta3 ~ dnorm(0, sd = 100) # prior for beta3
+  sigma ~ dunif(0, 100) # prior for variance components
+
+  # regression formula
+  for (i in 1:n) { # n is the number of observations we have in the data
+    mu[i] <- alpha + beta1 * x1[i] + beta2 * x2[i] + beta3 * x3[i] # manual entry of linear predictors
+    y[i] ~ dnorm(mu[i], sd = sigma)
+  }
+})
+```
+```{r}
+#| echo: false
+library(nimble)
+code <- nimbleCode({
+  # priors for parameters
+  alpha ~ dnorm(0, sd = 100) # prior for alpha
+  beta1 ~ dnorm(0, sd = 100) # prior for beta1
+  beta2 ~ dnorm(0, sd = 100) # prior for beta2
+  beta3 ~ dnorm(0, sd = 100) # prior for beta3
+  sigma ~ dunif(0, 100) # prior for variance components
+
+  # regression formula
+  for (i in 1:n) {
+    # n is the number of observations we have in the data
+    mu[i] <- alpha + beta1 * x1[i] + beta2 * x2[i] + beta3 * x3[i] # manual entry of linear predictors
+    y[i] ~ dnorm(mu[i], sd = sigma)
+  }
+})
+```
+
+## Linear regression
+
+::: nonincremental
+- Setting up data (will explain more in lab)
+:::
+
+``` R
+constants <- list(n = n)
+data <- list(y = y, x1 = x1, x2 = x2, x3 = x3)
+
+# one set of starting values per chain, deliberately spread out
+inits <- list(
+  list(alpha = -1, beta1 = -1, beta2 = -1, beta3 = -1, sigma = 0.5),
+  list(alpha =  0, beta1 =  0, beta2 =  0, beta3 =  0, sigma = 1),
+  list(alpha =  1, beta1 =  1, beta2 =  1, beta3 =  1, sigma = 2),
+  list(alpha =  2, beta1 = -2, beta2 =  2, beta3 = -2, sigma = 3)
+)
+```
+
+```{r}
+#| echo: false
+constants <- list(n = n)
+data <- list(y = y, x1 = x1, x2 = x2, x3 = x3)
+
+inits <- list(
+  list(alpha = -1, beta1 = -1, beta2 = -1, beta3 = -1, sigma = 0.5),
+  list(alpha =  0, beta1 =  0, beta2 =  0, beta3 =  0, sigma = 1),
+  list(alpha =  1, beta1 =  1, beta2 =  1, beta3 =  1, sigma = 2),
+  list(alpha =  2, beta1 = -2, beta2 =  2, beta3 = -2, sigma = 3)
+)
+```
+
+## Linear regression
+
+::: nonincremental
+- Run the MCMC simulations. There are lots of arguments in the main function, nimbleMCMC().
+:::
+
+``` R
+tic <- Sys.time()
+nimbleMCMC_samples_initial <- nimbleMCMC(
+  code = code,
+  data = data,
+  constants = constants,
+  inits = inits,
+  niter = 2000, # run 2000 samples per chain
+  nburnin = 1000, # discard the first 1000 as warm-up
+  nchains = 4, # four chains, each from different starting values
+  setSeed = 1,
+  samplesAsCodaMCMC = TRUE,
+  progressBar = FALSE
+)
+
+toc <- Sys.time()
+toc - tic
+```
+
+## Linear regression
+
+::: nonincremental
+- Run the MCMC simulations. There are lots of arguments in the main function, nimbleMCMC().
+:::
+
+```{r}
+#| echo: false
+#| cache: false
+#| message: false
+#| warning: false
+tic <- Sys.time()
+nimbleMCMC_samples_initial <- nimbleMCMC(
+  code = code,
+  data = data,
+  constants = constants,
+  inits = inits,
+  niter = 2000,
+  nburnin = 1000,
+  nchains = 4,
+  setSeed = c(1,2,3,4),
+  samplesAsCodaMCMC = TRUE,
+  progressBar = FALSE
+)
+toc <- Sys.time()
+kable(
+  data.frame(Runtime = sprintf("%.1f seconds", as.numeric(toc - tic, units = "secs"))),
+  align = "c"
+)
+```
+
+## Linear regression
+
+::: nonincremental
+- The following operations will help us to answer: What is the summary of each estimated parameter from the samples?
+:::
+
+``` R
+library(bayesplot)
+library(posterior)
+summarise_draws(nimbleMCMC_samples_initial, default_summary_measures())
+```
+
+## Linear regression
+
+::: nonincremental
+- The following operations will help us to answer: What is the summary of each estimated parameter from the samples? 
+:::
+
+```{r}
+#| echo: false
+library(bayesplot)
+library(posterior)
+kable(
+  summarise_draws(nimbleMCMC_samples_initial, default_summary_measures()),
+  digits = 3, align = "c"
+)
+```
+
+## Linear regression
+
+::: nonincremental
+- Then examine how well the model has converged, which typically is identified by how close each rhat value is to 1.00.
+- rhat compares variation within each chain to variation between the four chains.
+:::
+
+``` R
+summarise_draws(nimbleMCMC_samples_initial, default_convergence_measures())
+```
+
+## Linear regression
+
+```{r}
+#| echo: false
+kable(
+  summarise_draws(nimbleMCMC_samples_initial, default_convergence_measures()),
+  digits = 3, align = "c"
+)
+```
+
+## Linear regression
+
+::: nonincremental
+- What do the samples of the target parameters actually look like?
+- One colour per chain: we want them overlapping, not drifting apart.
+:::
+
+``` R
+mcmc_trace(nimbleMCMC_samples_initial)
+```
+
+## Linear regression
+
+::: nonincremental
+- What do the samples of the target parameters actually look like?
+- One colour per chain: we want them overlapping, not drifting apart.
+:::
+
+```{r}
+#| echo: false
+#| fig-align: center
+#| fig-width: 9
+#| fig-height: 5
+#| out-width: "90%"
+mcmc_trace(nimbleMCMC_samples_initial)
+```
+
+## Linear regression
+
+::: nonincremental
+Let's now focus on `beta1` (which we know is 0.2 from setting up initially).
+:::
+
+``` R
+mcmc_trace(nimbleMCMC_samples_initial, pars = c("beta1"))
+```
+
+## Linear regression
+
+::: nonincremental
+Let's now focus on `beta1` (which we know is 0.2 from setting up initially).
+:::
+
+```{r}
+#| echo: false
+#| fig-align: center
+#| fig-width: 7
+#| fig-height: 3.5
+#| out-width: "80%"
+mcmc_trace(nimbleMCMC_samples_initial, pars = c("beta1"))
+```
+
+## Linear regression
+
+::: nonincremental
+Plotting `beta1` samples (posterior) as a histogram, pooled across all four chains...
+:::
+
+``` R
+mcmc_hist(nimbleMCMC_samples_initial, pars = c("beta1"))
+```
+
+## Linear regression
+
+::: nonincremental
+Plotting `beta1` samples (posterior) as a histogram, pooled across all four chains...
+:::
+
+```{r}
+#| echo: false
+#| fig-align: center
+#| fig-width: 7
+#| fig-height: 3.5
+#| out-width: "80%"
+mcmc_hist(nimbleMCMC_samples_initial, pars = c("beta1"))
+```
+
+# Getting ready for the lab
+
+## The lab for this session
+
+- This lab will involve taking some models and concepts from the Introduction to Bayesian Methods lecture and introduce you to the way `NIMBLE` works.
+
+- During this lab session, we will:
+1. Explore how `NIMBLE` is written and works;
+2. Write some common regression models (Normal, logistic regression, Poisson);
+3. Understand how basic model assessment is made; and
+4. Test out how adjustments of models are made via different priors and more samples.
+
+# Questions?
+
+<!-- # Extra -->
+
+<!-- ## Conditional probability -->
+
+<!-- - Two events $A$ and $B$. -->
+<!-- - Conditional event $A$ given $B$. -->
+<!-- - $$ -->
+<!--   P(A|B) = \frac{P(A \cap B)}{P(B)} -->
+<!--   $$ -->
+
+<!-- ## Conditional probability -->
+
+<!-- ![](assets/venn_diagram.png){.r-stretch} -->
+
+<!-- ## Conditional probability -->
+
+<!-- In a group of 100 SHARP workshop attendees, 40 chose to stay in Manhattan, 30 chose to stay for the entire week, and 20 chose to stay in Manhattan and for the entire week. If a workshop attendee chosen at random chose to stay in Manhattan, what is the probability they chose to stay for the entire week? -->
+
+<!-- $$ -->
+<!-- P(A|B) = \frac{P(A \cap B)}{P(B)} = 20 / 40 = 0.5 -->
+<!-- $$ -->
+
+<!-- ## Conditional probability {.smaller} -->
+<!-- - $$ -->
+<!--   P(A|B) = \frac{P(A \cap B)}{P(B)} -->
+<!--   $$ -->
+<!-- - can also be written as... -->
+<!-- - $$ -->
+<!--   P(A \cap B) = P(A|B) P(B) -->
+<!--   $$ -->
+<!-- - Also... -->
+<!-- - $$ -->
+<!--   P(B|A) = \frac{P(A \cap B)}{P(A)} -->
+<!--   $$ -->
+<!-- - Substituting top into bottom gets... -->
+<!-- - $$ -->
+<!--   P(B|A) = \frac{P(A|B) P(B)}{P(A)} -->
+<!--   $$ -->
+
+
+<!-- ## Example of a conjugate pair: Normal-Normal {.smaller} -->
+
+<!-- - Likelihood: -->
+<!-- - Normal distribution is defined by two parameters $\mu$ and $\sigma$. -->
+<!-- - Bell curve. -->
+<!-- - $\mu$ is mean. -->
+<!-- - $\sigma$ is standard deviation. -->
+
+<!-- - $$ -->
+<!--   y|\mu,\sigma \sim Normal(\mu,\sigma^2) -->
+<!--   $$ -->
+<!-- - Prior: -->
+<!-- - Normal distribution is mathematically the conjugate of itself, with hyperparameters $\mu_0$ and $\sigma_0$. -->
+
+<!-- - $$ -->
+<!--   \mu \sim Normal(\mu_0,\sigma_0^2) -->
+<!--   $$ -->
+
+<!-- ## Example of a conjugate pair: Normal-Normal {.smaller} -->
+
+<!-- - Posterior: -->
+<!-- - Because of conjugacy, there is an analytical solution for the posterior which is also normally distributed. -->
+<!-- - But this is usually not that useful when models get very complicated. -->
+
+<!-- ## Examples of Normal distributions -->
+
+<!-- $$Normal(0,1)$$ -->
+
+<!-- ```{r} -->
+<!-- #| echo: false -->
+<!-- p <- seq(-10, 10, length = 10000) -->
+
+<!-- # create plot of Beta distribution with shape parameters 2 and 10 -->
+<!-- plot(p, dnorm(p, 0, 1), type = "l") -->
+<!-- ``` -->
+<!-- ## Examples of Normal distributions -->
+
+<!-- $$Normal(0,1)$$ -->
+
+<!-- ```{r} -->
+<!-- #| echo: false -->
+<!-- p <- seq(-100, 100, length = 10000) -->
+
+<!-- # create plot of Normal distribution with mean 0 and sd 1 -->
+<!-- plot(p, dnorm(p, 0, 1), type = "l") -->
+<!-- ``` -->
+
+<!-- ## Examples of Normal distributions -->
+
+<!-- $$Normal(0,5)$$ -->
+
+<!-- ```{r} -->
+<!-- #| echo: false -->
+<!-- p <- seq(-100, 100, length = 10000) -->
+
+<!-- # create plot of Beta distribution with shape parameters 2 and 10 -->
+<!-- plot(p, dnorm(p, 0, 5), type = "l") -->
+<!-- ``` -->
+
+<!-- ## Examples of Normal distributions -->
+
+<!-- $$Normal(0,20)$$ -->
+
+<!-- ```{r} -->
+<!-- #| echo: false -->
+<!-- p <- seq(-100, 100, length = 10000) -->
+
+<!-- # create plot of Beta distribution with shape parameters 2 and 10 -->
+<!-- plot(p, dnorm(p, 0, 20), type = "l") -->
+<!-- ``` -->
+
+
+
+
+
+
+
+<!-- ## Example of a conjugate pair: Binomial-Beta {.smaller} -->
+
+<!-- - Likelihood: -->
+<!-- - Binomial distribution is when there is success (1) or failure (0) with the proportion of success ($\pi$). -->
+<!-- - $n$ trials. -->
+
+<!-- - $$ -->
+<!--   y|\pi \sim Binomial(\pi,n) -->
+<!--   $$ -->
+<!-- - Prior: -->
+<!-- - Beta distribution is mathematically the conjugate of binomial defined by two parameters $a$ and $b$. -->
+<!-- - Beta distributuon is 'natural' fit becasue it ranges from 0 to 1. -->
+
+<!-- - $$ -->
+<!--   \pi \sim Beta(a,b) -->
+<!--   $$ -->
+
+<!-- ## Example of a conjugate pair: Binomial-Beta {.smaller} -->
+
+<!-- - Posterior: -->
+<!-- - Because of conjugacy, there is an analytical solution for the posterior. -->
+
+<!-- - $$ -->
+<!--   p(\pi|y) \sim Beta(y+a,n-y+b) -->
+<!--   $$ -->
+
+<!-- ## Examples of Beta distributions -->
+
+<!-- $$Beta(2,10)$$ -->
+
+<!-- ```{r} -->
+<!-- #| echo: false -->
+<!-- p <- seq(0, 1, length = 100) -->
+
+<!-- # create plot of Beta distribution with shape parameters 2 and 10 -->
+<!-- plot(p, dbeta(p, 2, 10), type = "l") -->
+<!-- ``` -->
+
+<!-- ## Examples of Beta distributions -->
+
+<!-- $$Beta(0.5,0.5)$$ -->
+
+<!-- ```{r} -->
+<!-- #| echo: false -->
+<!-- p <- seq(0, 1, length = 100) -->
+
+<!-- # create plot of Beta distribution with shape parameters 2 and 10 -->
+<!-- plot(p, dbeta(p, 0.5, 0.5), type = "l") -->
+<!-- ``` -->
+
+<!-- ## Examples of Beta distributions -->
+
+<!-- $$Beta(5,1)$$ -->
+
+<!-- ```{r} -->
+<!-- #| echo: false -->
+<!-- p <- seq(0, 1, length = 100) -->
+
+<!-- # create plot of Beta distribution with shape parameters 2 and 10 -->
+<!-- plot(p, dbeta(p, 5, 1), type = "l") -->
+<!-- ``` -->
+
+<!-- ## Examples of Beta distributions -->
+
+<!-- $$Beta(5,5)$$ -->
+
+<!-- ```{r} -->
+<!-- #| echo: false -->
+<!-- p <- seq(0, 1, length = 100) -->
+
+<!-- # create plot of Beta distribution with shape parameters 2 and 10 -->
+<!-- plot(p, dbeta(p, 5, 5), type = "l") -->
+<!-- ``` -->
+
+<!-- ## Examples of Beta distributions -->
+
+<!-- $$Beta(5,20)$$ -->
+
+<!-- ```{r} -->
+<!-- #| echo: false -->
+<!-- p <- seq(0, 1, length = 100) -->
+
+<!-- # create plot of Beta distribution with shape parameters 2 and 10 -->
+<!-- plot(p, dbeta(p, 5, 20), type = "l") -->
+<!-- ``` -->
+
+<!-- ## Examples of Beta distributions -->
+
+<!-- $$Beta(50,200)$$ -->
+
+<!-- ```{r} -->
+<!-- #| echo: false -->
+<!-- p <- seq(0, 1, length = 100) -->
+
+<!-- # create plot of Beta distribution with shape parameters 2 and 10 -->
+<!-- plot(p, dbeta(p, 50, 200), type = "l") -->
+<!-- ``` -->
+
+<!-- ## Example of a conjugate pair: Poisson-Gamma {.smaller} -->
+
+<!-- - Likelihood: -->
+<!-- - Normal distribution is defined by on parameters $\lambda$. -->
+<!-- - Very common for count data. -->
+<!-- - $\lambda$ is rate. -->
+
+<!-- - $$ -->
+<!--   y|\lambda \sim Poisson(\lambda) -->
+<!--   $$ -->
+<!-- - Prior: -->
+<!-- - Gamma distribution is mathematically the conjugate of Poisson, with hyperparameters $\mu_0$ and $\sigma_0$. -->
+<!-- - Gamma distributuon is 'natural' fit becasue it ranges from 0 to $\infty$. -->
+
+<!-- - $$ -->
+<!--   \lambda \sim Gamma(a,b) -->
+<!--   $$ -->
+
+<!-- ## Example of a conjugate pair: Poisson-Gamma {.smaller} -->
+
+<!-- - Posterior: -->
+<!-- - Because of conjugacy, there is an analytical solution for the posterior. -->
+
+<!-- - $$ -->
+<!--   \rho | y \sim Gamma(a+y,b+E) -->
+<!--   $$ -->
+
+<!-- ## Examples of Gamma distributions -->
+
+<!-- $$Gamma(0.1,0.1)$$ -->
+
+<!-- ```{r} -->
+<!-- #| echo: false -->
+<!-- p <- seq(0, 30, length = 1000) -->
+
+<!-- # create plot of Beta distribution with shape parameters 2 and 10 -->
+<!-- plot(p, dgamma(p, 0.1, 0.1), type = "l") -->
+<!-- ``` -->
+
+<!-- ## Examples of Gamma distributions -->
+
+<!-- $$Gamma(1,1)$$ -->
+
+<!-- ```{r} -->
+<!-- #| echo: false -->
+<!-- p <- seq(0, 30, length = 1000) -->
+
+<!-- # create plot of Beta distribution with shape parameters 2 and 10 -->
+<!-- plot(p, dgamma(p, 1, 1), type = "l") -->
+<!-- ``` -->
+
+<!-- ## Examples of Gamma distributions -->
+
+<!-- $$Gamma(3,3)$$ -->
+
+<!-- ```{r} -->
+<!-- #| echo: false -->
+<!-- p <- seq(0, 30, length = 1000) -->
+
+<!-- # create plot of Beta distribution with shape parameters 2 and 10 -->
+<!-- plot(p, dgamma(p, 3, 3), type = "l") -->
+<!-- ``` -->
+
+<!-- ## Examples of Gamma distributions -->
+
+<!-- $$Gamma(3,0.5)$$ -->
+
+<!-- ```{r} -->
+<!-- #| echo: false -->
+<!-- p <- seq(0, 30, length = 1000) -->
+
+<!-- # create plot of Beta distribution with shape parameters 2 and 10 -->
+<!-- plot(p, dgamma(p, 3, 0.5), type = "l") -->
+<!-- ``` -->
