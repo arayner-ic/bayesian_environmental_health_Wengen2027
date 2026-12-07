@@ -17,62 +17,43 @@ This workshop is written partly in [`NIMBLE`](https://r-nimble.org/). There are 
 
 Below is the set of lectures and labs to follow throughout the three days:
 
-### Day 1 (August 19th 2026)
+### Day 1 (January 18th 2027)
 
 | Time | Activity |
 |------------------------------------|------------------------------------|
-| 8:30 - 9:00 | Check in and coffee |
-| 9:00 - 9:15 | [Welcome and introduction](/lectures/welcome_and_introduction/welcome_and_introduction.qmd) |
-| 9:15 - 10:00 | [Principles of Bayesian statistics](/lectures/principles_of_bayesian_statistics/principles_of_bayesian_statistics.qmd) (Lecture) |
-| 10:00 - 10:45 | [Principles of Bayesian statistics](/labs/principles_of_bayesian_statistics/principles_of_bayesian_statistics.qmd) (Lab) |
-| 10:45 - 11:00 | Break |
-| 11:00 - 11:45 | [Bayesian workflow](/lectures/bayesian_workflow/bayesian_workflow.qmd) (Lecture) |
-| 11:45 - 12:45 | Lunch |
-| 12:45 - 1:30 | [Bayesian workflow](/labs/bayesian_workflow/bayesian_workflow.qmd) (Lab) |
-| 1:30 - 1:45 | Break |
-| 1:45 - 2:30 | [Hierarchical modelling](/lectures/hierarchical_modelling/hierarchical_modelling.qmd) (Lecture) |
-| 2:30 - 3:15 | [Hierarchical modelling](/labs/hierarchical_modelling/hierarchical_modelling.qmd) (Lab) |
-| 3:15 - 3:30 | Break |
-| 3:30 - 4:15 | [Priors](/lectures/priors/priors.qmd) (Lecture) |
-| 4:15 - 4:45 | [Priors](/labs/priors/priors.qmd) (Lab) |
-| 4:45 - 5:00 | Questions and wrap-up |
+| 8:15 - 9:00 | [Principles of Bayesian statistics](/lectures/principles_of_bayesian_statistics/principles_of_bayesian_statistics.qmd) (Lecture) |
+| 9:00 - 10:00 | [Principles of Bayesian statistics](/labs/principles_of_bayesian_statistics/principles_of_bayesian_statistics.qmd) (Lab) |
+| 10:00 - 10:15 | Coffee Break |
+| 10:15 - 11:15 | [Bayesian workflow](/lectures/bayesian_workflow/bayesian_workflow.qmd) (Lecture) |
+| 11:15 - 12:15 | [Bayesian workflow](/labs/bayesian_workflow/bayesian_workflow.qmd) (Lab) |
+| 12:15 - 16:30 | Ski/lunch break |
+| 16:30 - 17:30 | [Priors](/lectures/priors/priors.qmd) (Lecture) |
+| 17:30 - 18:30 | [Priors](/labs/priors/priors.qmd) (Lab) |
 
-### Day 2 (August 20th 2026)
+### Day 2 (January 19th 2027)
 
 | Time | Activity |
 |------------------------------------|------------------------------------|
-| 8:30 - 9:00 | Check in and coffee |
-| 9:00 - 9:45 | [Regression with non-linear terms](/lectures/non_linear_regression/non_linear_regression.qmd) (Lecture) |
-| 9:45 - 10:30 | [Regression with non-linear terms](/labs/non_linear_regression/non_linear_regression.qmd) (Lab) |
-| 10:30 - 10:45 | Break |
-| 10:45 - 11:45 | [Spatial and spatio-temporal modelling](/lectures/spatial_and_spatiotemporal_modeling/spatial_and_spatiotemporal_modeling.qmd) (Lecture) |
-| 11:45 - 12:45 | Lunch |
-| 12:45 - 1:45 | [Spatial and spatio-temporal modelling](/labs/spatial_and_spatiotemporal_modeling/spatial_and_spatiotemporal_modeling.qmd) (Lab) |
-| 1:45 - 2:00 | Break |
-| 2:00 - 3:00 | [Software and sampling options](/lectures/software_options/software_options.qmd) (Lecture) |
-| 3:00 - 3:15 | Break |
-| 3:15 - 4:15 | [INLA and R-INLA](/lectures/inla/inla.qmd) (Lecture) |
-| 4:15 - 5:00 | [INLA and R-INLA](/labs/inla/inla.qmd) (Lab) |
-| 5:00 - 5:10 | Questions, survey on projects, and wrap-up |
+| 8:15 - 9:00 | [Hierarchical modelling](/lectures/hierarchical_modelling/hierarchical_modelling.qmd) (Lecture) |
+| 9:00 - 10:00 | [Hierarchical modelling](/labs/hierarchical_modelling/hierarchical_modelling.qmd) (Lab) |
+| 10:00 - 10:15 | Coffee Break |
+| 10:15 - 11:15 | [Regression with non-linear terms](/lectures/non_linear_regression/non_linear_regression.qmd) (Lecture) |
+| 11:15 - 12:15 | [Regression with non-linear terms](/labs/non_linear_regression/non_linear_regression.qmd) (Lab) |
+| 12:15 - 16:30 | Ski/lunch break |
+| 16:30 - 17:30 | [Spatial and spatio-temporal modelling](/lectures/spatial_and_spatiotemporal_modeling/spatial_and_spatiotemporal_modeling.qmd) (Lecture)  |
+| 17:30 - 18:30 | [Spatial and spatio-temporal modelling](/labs/spatial_and_spatiotemporal_modeling/spatial_and_spatiotemporal_modeling.qmd) (Lab)|
 
-### Day 3 (August 21st 2026)
+### Day 3 (January 20th 2027)
 
 | Time | Activity |
 |------------------------------------|------------------------------------|
-| 8:30 - 9:00 | Check in and coffee |
-| 9:00 - 10:00 | [Advanced environmental modelling](/lectures/advanced_models/advanced_models.qmd) (Lecture) |
-| 10:00 - 10:15 | Break |
-| 10:15 - 11:15 | [Advanced environmental modelling](/labs/advanced_models/advanced_models.qmd) (Lab) |
-| 11:15 - 12:15 | [Scaling Bayesian models](/lectures/scaling_models/scaling_models.qmd) (Lecture) |
-| 12:15 - 12:30 | Group photo |
-| 12:30 - 1:30 | Lunch |
-| 1:30 - 2:00 | [Scaling Bayesian models](/labs/scaling_models/scaling_models.qmd) (Lab) |
-| 2:00 - 2:30 | [Heat attribution](/lectures/attribution/temperature_attribution.pptx) (Lecture) |
-| 2:30 - 3:00 | [Tropical cyclone attribution](/lectures/attribution/tc_attribution.pptx) (Lecture) |
-| 3:00 - 3:15 | Break |
-| 3:15 - 4:15 | Potential projects discussion |
-| 4:15 - 4:45 | Panel discussion |
-| 4:45 - 5:00 | Final farewell |
+| 8:15 - 9:00 | [INLA and R-INLA](/lectures/inla/inla.qmd) (Lecture) |
+| 9:00 - 10:00 | [INLA and R-INLA](/labs/inla/inla.qmd) (Lab) |
+| 10:00 - 10:15 | Coffee Break |
+| 10:15 - 11:15 | [Advanced environmental modelling](/lectures/advanced_models/advanced_models.qmd) (Lecture) |
+| 11:15 - 12:15 | [Advanced environmental modelling](/labs/advanced_models/advanced_models.qmd) (Lab) |
+| 12:15 - 13:15 | Lunch break |
+| 13:15 - 15:15 | Hands-on tutorial |
 
 ## Notes for those working on the repo
 
