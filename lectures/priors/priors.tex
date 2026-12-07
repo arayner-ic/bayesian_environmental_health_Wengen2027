@@ -1,0 +1,1011 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  letterpaper,
+  DIV=11,
+  numbers=noendperiod]{scrartcl}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\KOMAoption{captions}{tableheading}
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={Priors},
+  pdfauthor={Garyfallos Konstantinoudis},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{Priors}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Key ideas and concepts}
+\author{Garyfallos Konstantinoudis}
+\date{Jan 18, 2027}
+\begin{document}
+\maketitle
+
+
+\subsection{Outline}\label{outline}
+
+\begin{itemize}
+\tightlist
+\item
+  The purpose of priors
+\item
+  Different kinds of priors and their applications
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Conjugate priors
+  \item
+    Jeffreys priors
+  \item
+    Informative priors
+  \end{itemize}
+\item
+  Hyperpriors and variance priors
+\end{itemize}
+
+\subsection{A motivating question}\label{a-motivating-question}
+
+Suppose we are studying the effect of air pollution on hospital
+admissions.
+
+Should we analyse the data as if no previous studies, mechanistic
+knowledge, or expert understanding existed?
+
+Bayesian inference provides a way to incorporate such information
+explicitly through the prior.
+
+\subsection{What is a prior?}\label{what-is-a-prior}
+
+A \textbf{prior distribution} describes what is known, believed, or
+considered plausible about an unknown parameter before observing the
+current data.
+
+It may reflect:
+
+\begin{itemize}
+\tightlist
+\item
+  previous empirical studies,
+\item
+  expert elicitation,
+\item
+  biological or physical constraints,
+\item
+  or weak assumptions used to regularize estimation.
+\end{itemize}
+
+\subsection{The Bayesian framework}\label{the-bayesian-framework}
+
+\[
+p(\theta \mid y) \propto p(y \mid \theta)p(\theta)
+\]
+
+\begin{itemize}
+\tightlist
+\item
+  \(p(\theta)\): prior distribution\\
+\item
+  \(p(y \mid \theta)\): likelihood\\
+\item
+  \(p(\theta \mid y)\): posterior distribution
+\end{itemize}
+
+The posterior combines prior information with information from the
+observed data.
+
+\subsection{Why priors matter}\label{why-priors-matter}
+
+Priors are important because:
+
+\begin{itemize}
+\tightlist
+\item
+  scientific inference rarely starts from zero knowledge,
+\item
+  they allow existing evidence to be incorporated,
+\item
+  they can stabilize estimation in noisy or sparse settings,
+\item
+  and they make assumptions explicit.
+\end{itemize}
+
+These issues are especially important in environmental health, where
+effects are often small and uncertainty is substantial.
+
+\subsection{Common classes of priors}\label{common-classes-of-priors}
+
+Priors can be chosen for different reasons:
+
+\begin{itemize}
+\tightlist
+\item
+  mathematical convenience,
+\item
+  formal default rules,
+\item
+  weak regularisation,
+\item
+  or incorporation of external knowledge.
+\end{itemize}
+
+Some of the most commonly discussed classes are:
+
+\begin{itemize}
+\tightlist
+\item
+  conjugate priors
+\item
+  Jeffreys priors
+\item
+  vague or noninformative priors
+\item
+  informative priors
+\end{itemize}
+
+\subsection{Conjugate priors}\label{conjugate-priors}
+
+A prior is \textbf{conjugate} if the posterior belongs to the same
+distributional family as the prior.
+
+Example:
+
+\[
+Y \mid \theta \sim \text{Binomial}(n,\theta)
+\]
+
+\[
+\theta \sim \text{Beta}(\alpha,\beta)
+\]
+
+Then:
+
+\[
+\theta \mid Y \sim \text{Beta}(\alpha + Y,\beta + n - Y)
+\]
+
+\subsection{Common conjugate priors}\label{common-conjugate-priors}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+Likelihood & Parameter & Prior & Posterior \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Binomial & \(\theta\) & Beta & Beta \\
+Poisson & \(\lambda\) & Gamma & Gamma \\
+Exponential & \(\lambda\) & Gamma & Gamma \\
+Normal mean (\(\sigma^2\) known) & \(\mu\) & Normal & Normal \\
+Multinomial & \(\boldsymbol{\theta}\) & Dirichlet & Dirichlet \\
+\end{longtable}
+}
+
+\subsection{Jeffreys priors}\label{jeffreys-priors}
+
+Jeffreys priors are defined using the Fisher information:
+
+\[
+p(\theta) \propto \sqrt{I(\theta)}
+\]
+
+They are often used as default or ``objective'' priors because they are
+invariant under reparameterization.
+
+\textbf{Why useful?}
+
+\begin{itemize}
+\tightlist
+\item
+  principled default construction
+\item
+  invariant to one-to-one transformations
+\item
+  theoretically elegant
+\end{itemize}
+
+\subsection{Jeffreys priors}\label{jeffreys-priors-1}
+
+Jeffreys priors are defined using the Fisher information:
+
+\[
+p(\theta) \propto \sqrt{I(\theta)}
+\]
+
+They are often used as default or ``objective'' priors because they are
+invariant under reparameterization.
+
+\textbf{Limitations:}
+
+\begin{itemize}
+\tightlist
+\item
+  may be improper
+\item
+  may be hard to interpret in applied settings
+\item
+  are not always practically noninformative
+\end{itemize}
+
+\subsection{Informative priors}\label{informative-priors}
+
+An \textbf{informative prior} incorporates substantive prior knowledge
+about a parameter.
+
+Sources may include:
+
+\begin{itemize}
+\tightlist
+\item
+  previous studies
+\item
+  meta analyses
+\item
+  expert elicitation
+\item
+  biological or physical constraints
+\end{itemize}
+
+\subsection{Informative priors}\label{informative-priors-1}
+
+Example:
+
+\[
+\beta \sim N(0.01,0.005^2)
+\] This may reflect earlier evidence suggesting a small positive
+association.
+
+\subsection{Informative priors}\label{informative-priors-2}
+
+\textbf{Why useful?}
+
+\begin{itemize}
+\tightlist
+\item
+  incorporates existing knowledge
+\item
+  improves precision
+\item
+  supports cumulative scientific inference
+\end{itemize}
+
+\textbf{Limitation:} results should be checked with sensitivity
+analysis.
+
+\subsection{Example: Air pollution health
+model}\label{example-air-pollution-health-model}
+
+Consider a log-linear health model:
+
+\[
+Y_i \sim \text{Poisson}(\mu_i)
+\]
+
+\[
+\log(\mu_i) = \alpha + \beta X_i + \gamma^\top Z_i
+\]
+
+\begin{itemize}
+\tightlist
+\item
+  \(Y_i\) is a health outcome
+\item
+  \(X_i\) is air pollution exposure
+\item
+  \(Z_i\) are confounders
+\item
+  \(\beta\) is the association between air pollution and health
+\end{itemize}
+
+\subsection{Example: Air pollution health
+model}\label{example-air-pollution-health-model-1}
+
+Previous epidemiologic evidence can inform the prior for \(\beta\):
+
+\[
+\beta \sim N(\mu_\beta, \sigma_\beta^2)
+\]
+
+For example:
+
+\[
+\beta \sim N(0.01, 0.005^2)
+\]
+
+Interpretation:
+
+\begin{itemize}
+\tightlist
+\item
+  the prior mean reflects the effect suggested by previous studies
+\item
+  the prior variance reflects uncertainty in that evidence
+\end{itemize}
+
+\subsection{Example: Air pollution health
+model}\label{example-air-pollution-health-model-2}
+
+In many studies, exposure is predicted rather than directly observed.
+
+If \(\hat{X}_i\) is an estimated exposure, we may write:
+
+\[
+X_i \sim N(\hat{X}_i, \tau_i^2)
+\]
+
+and then use \(X_i\) in the health model:
+
+\[
+\log(\mu_i) = \alpha + \beta X_i + \gamma^\top Z_i
+\] This allows uncertainty in the exposure model to be carried through
+to inference on \(\beta\).
+
+\subsection{Example: Air pollution health
+model}\label{example-air-pollution-health-model-3}
+
+Suppose health outcomes are measured repeatedly over time.
+
+A simple longitudinal model is:
+
+\[
+Y_{it} \sim \text{Poisson}(\mu_{it})
+\]
+
+\[
+\log(\mu_{it}) = \alpha + b_i + \beta X_{it} + \gamma^\top Z_{it}
+\]
+
+with subject-specific random intercept: \(b_i \sim N(0, \sigma_b^2)\)
+
+and prior on the heterogeneity parameter:
+\(\sigma_b \sim \text{Half-Normal}(0,1)\)
+
+Here, priors help represent between-subject variability and account for
+correlation among repeated observations.
+
+\subsection{Example: ozone and all-cause mortality in
+Chicago}\label{example-ozone-and-all-cause-mortality-in-chicago}
+
+We fit a simple Bayesian Poisson regression model:
+
+\[
+Y_t \sim \text{Poisson}(\mu_t)
+\]
+
+\[
+\log(\mu_t) = \alpha + \beta x_t
+\]
+
+where:
+
+\begin{itemize}
+\tightlist
+\item
+  \(Y_t\) is daily all-cause mortality
+\item
+  \(x_t\) is daily ozone concentration (scaled)
+\item
+  \(\beta\) is the log-relative risk associated with ozone
+\end{itemize}
+
+\subsection{Example: ozone and all-cause mortality in
+Chicago}\label{example-ozone-and-all-cause-mortality-in-chicago-1}
+
+To illustrate the role of the prior, we fit the same model under three
+different priors for \(\beta\):
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Diffuse prior}: \(N(0, 0.5)\)
+\item
+  \textbf{Weakly informative prior}: \(N(0, 0.1)\)
+\item
+  \textbf{Informative prior}: \(N(0.01, 0.005)\)
+\end{itemize}
+
+\subsection{Prior choice and posterior
+inference}\label{prior-choice-and-posterior-inference}
+
+\pandocbounded{\includegraphics[keepaspectratio]{figures/chicogo_priors.png}}
+
+\subsection{Example: summer temperature and
+mortality}\label{example-summer-temperature-and-mortality}
+
+In many environmental health settings, the effect of temperature may
+become stronger only above a critical level.
+
+For summer mortality, a simple scientific question is:
+
+\begin{quote}
+At what temperature does risk begin to increase, and how steep is the
+increase above that point?
+\end{quote}
+
+\subsection{Example: summer temperature and
+mortality}\label{example-summer-temperature-and-mortality-1}
+
+A Bayesian threshold model allows us to estimate both:
+
+\begin{itemize}
+\tightlist
+\item
+  the \textbf{threshold temperature}
+\item
+  the \textbf{slope above the threshold}
+\end{itemize}
+
+\subsection{A simple linear-threshold
+model}\label{a-simple-linear-threshold-model}
+
+Let \(Y_t\) denote daily all-cause mortality on day \(t\), and let
+\(T_t\) be summer temperature. We consider the model:
+
+\[
+Y_t \sim \text{Poisson}(\mu_t) \\
+\log(\mu_t) = \alpha + \beta (T_t - \psi)_+ \\
+(T_t - \psi)_+ = \max(T_t - \psi,0)
+\]
+
+\begin{itemize}
+\tightlist
+\item
+  below \(\psi\), temperature has no effect
+\item
+  above \(\psi\), mortality increases linearly
+\item
+  \(\beta\) is the slope above the threshold
+\item
+  \(\psi\) is the unknown threshold
+\end{itemize}
+
+\subsection{Why does the prior on the threshold
+matter?}\label{why-does-the-prior-on-the-threshold-matter}
+
+The prior matters because:
+
+\begin{itemize}
+\tightlist
+\item
+  the threshold may be only weakly identified by the data
+\item
+  different values of \(\psi\) imply different effective
+  exposure-response shapes
+\item
+  \(\psi\) and \(\beta\) are estimated jointly
+\end{itemize}
+
+\subsection{Why does the prior on the threshold
+matter?}\label{why-does-the-prior-on-the-threshold-matter-1}
+
+As a result, the prior on \(\psi\) can affect:
+
+\begin{itemize}
+\tightlist
+\item
+  the posterior of the threshold
+\item
+  the posterior of the slope above threshold
+\end{itemize}
+
+\subsection{Result}\label{result}
+
+\pandocbounded{\includegraphics[keepaspectratio]{figures/linearthrchi_priors.png}}
+
+\subsection{Hyperpriors and variance
+parameters}\label{hyperpriors-and-variance-parameters}
+
+In hierarchical Bayesian models, some parameters govern the behavior of
+other parameters.
+
+These are \textbf{hyperparameters}, and priors placed on them are called
+\textbf{hyperpriors}.
+
+Variance hyperparameters are especially important because they control:
+
+\begin{itemize}
+\tightlist
+\item
+  pooling
+\item
+  smoothness
+\item
+  model complexity
+\end{itemize}
+
+\subsection{What is a hyperprior?}\label{what-is-a-hyperprior}
+
+For example, in a hierarchical model:
+
+\[
+b_i \sim N(0,\sigma_b^2)
+\]
+
+the parameter \(\sigma_b\) determines how much the random effects vary.
+
+If we assign a prior to \(\sigma_b\), such as
+
+\[
+\sigma_b \sim \text{Half-Normal}(0,1)
+\]
+
+then this prior is a \textbf{hyperprior}.
+
+\subsection{Variance controls pooling}\label{variance-controls-pooling}
+
+In a hierarchical prior:
+
+\[
+b_i \sim N(0,\sigma_b^2)
+\]
+
+\begin{itemize}
+\tightlist
+\item
+  small \(\sigma_b\) implies stronger shrinkage toward zero
+\item
+  large \(\sigma_b\) allows more heterogeneity across groups
+\end{itemize}
+
+So the hyperprior on \(\sigma_b\) controls the amount of \textbf{partial
+pooling}.
+
+\subsection{Variance controls
+smoothness}\label{variance-controls-smoothness}
+
+In a smoothing model, for example
+
+\[
+f_t \sim N(f_{t-1}, \sigma_f^2)
+\]
+
+the variance parameter \(\sigma_f^2\) controls how much the function can
+change over time.
+
+\begin{itemize}
+\tightlist
+\item
+  small \(\sigma_f\) gives a smoother function
+\item
+  large \(\sigma_f\) allows a rougher function
+\end{itemize}
+
+A prior on \(\sigma_f\) is therefore a prior on \textbf{roughness}.
+
+\subsection{Hyperpriors in Gaussian
+processes}\label{hyperpriors-in-gaussian-processes}
+
+For a Gaussian process,
+
+\[
+f(\cdot) \sim GP(0,K(\cdot,\cdot))
+\]
+
+the covariance kernel often depends on hyperparameters such as:
+
+\begin{itemize}
+\tightlist
+\item
+  a variance parameter
+\item
+  a length-scale parameter
+\end{itemize}
+
+\subsection{Hyperpriors in Gaussian
+processes}\label{hyperpriors-in-gaussian-processes-1}
+
+For example:
+
+\[
+K(x,x') = \sigma^2 \exp\left(-\frac{(x-x')^2}{2\ell^2}\right)
+\]
+
+Here \(\sigma^2\) controls variability and \(\ell\) controls smoothness.
+
+\subsection{Positivity and
+parameterization}\label{positivity-and-parameterization}
+
+Variance and scale parameters must be positive:
+
+\[
+\sigma > 0, \qquad \sigma^2 > 0
+\]
+
+Common parameterizations include:
+
+\begin{itemize}
+\tightlist
+\item
+  variance \(\sigma^2\)
+\item
+  standard deviation \(\sigma\)
+\item
+  precision \(\tau = 1/\sigma^2\)
+\end{itemize}
+
+In practice, priors on the standard deviation are often easier to
+interpret.
+
+\subsection{\texorpdfstring{Common prior choices for
+\(\sigma\)}{Common prior choices for \textbackslash sigma}}\label{common-prior-choices-for-sigma}
+
+Common priors for scale parameters include:
+
+\begin{itemize}
+\tightlist
+\item
+  half-normal
+\item
+  half-Student-\(t\)
+\item
+  bounded uniform priors
+\end{itemize}
+
+Examples:
+
+\[
+\sigma \sim \text{Half-Normal}(0,1)
+\]
+
+\[
+\sigma \sim \text{Half-}t(\nu,0,s)
+\]
+
+\subsection{The old Gamma prior on
+precision}\label{the-old-gamma-prior-on-precision}
+
+Historically, one often used:
+
+\[
+\tau = \frac{1}{\sigma^2} \sim \text{Gamma}(0.001,0.001)
+\]
+
+as a supposedly vague prior.
+
+But this can be misleading.
+
+A prior that looks diffuse on the precision scale may be highly
+informative on the variance scale, leading to undesirable behavior in
+hierarchical models.
+
+\subsection{Example: regional mortality in
+Italy}\label{example-regional-mortality-in-italy}
+
+Suppose we observe mortality counts across Italian regions, together
+with expected counts based on a reference population.
+
+A natural question is whether mortality risk varies across regions after
+accounting for the expected number of deaths.
+
+To model this heterogeneity, we introduce a region-specific random
+intercept.
+
+This provides a simple example for studying how the prior on a variance
+parameter affects \textbf{pooling}.
+
+\subsection{Hierarchical model}\label{hierarchical-model}
+
+Let \(Y_i\) be the observed deaths in region \(i\) and \(E_i\) the
+expected deaths.
+
+We model:
+
+\[
+Y_i \sim \text{Poisson}(\mu_i) \\
+\mu_i = E_i \lambda_i \\
+\log(\lambda_i) = \alpha + b_i \\
+b_i \sim N(0,\sigma_b^2)
+\]
+
+\begin{itemize}
+\tightlist
+\item
+  \(\lambda_i\) is the region-specific relative risk
+\item
+  \(b_i\) is the region-specific deviation on the log scale
+\item
+  \(\sigma_b\) controls the heterogeneity across regions
+\end{itemize}
+
+\subsection{\texorpdfstring{The prior on \(\sigma_b\) controls
+pooling}{The prior on \textbackslash sigma\_b controls pooling}}\label{the-prior-on-sigma_b-controls-pooling}
+
+The parameter \(\sigma_b\) determines how much the regional effects
+\(b_i\) are allowed to vary.
+
+\begin{itemize}
+\tightlist
+\item
+  small \(\sigma_b\) implies stronger shrinkage toward the overall mean
+\item
+  large \(\sigma_b\) allows more regional heterogeneity
+\end{itemize}
+
+\subsection{\texorpdfstring{The prior on \(\sigma_b\) controls
+pooling}{The prior on \textbackslash sigma\_b controls pooling}}\label{the-prior-on-sigma_b-controls-pooling-1}
+
+So the prior on \(\sigma_b\) directly influences the amount of
+\textbf{partial pooling}:
+
+\begin{itemize}
+\tightlist
+\item
+  stronger concentration near zero \(\rightarrow\) more pooling
+\item
+  broader support for larger values \(\rightarrow\) less pooling
+\end{itemize}
+
+\(\sigma_b\) important in hierarchical models.
+
+\subsection{Results}\label{results}
+
+\pandocbounded{\includegraphics[keepaspectratio]{figures/iidItaly_priors.png}}
+
+\subsection{How should we tune the variance
+prior?}\label{how-should-we-tune-the-variance-prior}
+
+A useful strategy is:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  think on the scale of \(\sigma\)
+\item
+  ask what amount of heterogeneity or roughness is plausible
+\item
+  choose a weakly informative prior that respects that scale
+\item
+  use prior predictive checks
+\item
+  examine sensitivity to alternative priors
+\end{enumerate}
+
+Variance priors should be scientifically interpretable, not chosen only
+for convenience.
+
+\subsection{What we have seen}\label{what-we-have-seen}
+
+\begin{itemize}
+\tightlist
+\item
+  Priors are a central part of Bayesian inference. Different priors
+  serve different purposes:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    conjugate and default priors
+  \item
+    informative priors based on existing evidence
+  \item
+    hyperpriors for hierarchical and smoothing models
+  \end{itemize}
+\item
+  Priors on variance parameters are especially important because they
+  control:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    pooling
+  \item
+    smoothness
+  \item
+    model complexity
+  \end{itemize}
+\end{itemize}
+
+\subsection{Key messages and next
+step}\label{key-messages-and-next-step}
+
+\subsubsection{Good practice}\label{good-practice}
+
+\begin{itemize}
+\tightlist
+\item
+  choose priors on an interpretable scale
+\item
+  respect parameter constraints, such as positivity
+\item
+  use prior predictive thinking
+\item
+  assess sensitivity to alternative reasonable priors :::
+\end{itemize}
+
+\section{Getting ready for the lab}\label{getting-ready-for-the-lab}
+
+\subsection{The lab for this session}\label{the-lab-for-this-session}
+
+\begin{itemize}
+\item
+  This lab will involve taking some models and concepts from the Priors
+  lecture and exploring how different prior choices affect posterior
+  inference in \texttt{NIMBLE}.
+\item
+  During this lab session, we will:
+\end{itemize}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Fit a Bayesian Poisson regression model for ozone and all-cause
+  mortality in Chicago;
+\item
+  Compare posterior inference for the ozone effect under diffuse, weakly
+  informative, and informative priors;
+\item
+  Fit a linear-threshold model for summer temperature and mortality, and
+  see how the prior on the threshold affects both the threshold and the
+  slope above it; and
+\item
+  Use basic MCMC diagnostics to assess convergence and sampling quality.
+\end{enumerate}
+
+\section{Questions?}\label{questions}
+
+
+
+
+\end{document}

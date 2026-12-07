@@ -5,7 +5,7 @@ author:
  - name: "Robbie M. Parks"
    email: "robbie.parks@columbia.edu"
 institute: "Environmental Health Sciences, Columbia University"
-date: 2026-08-19
+date: 2027-01-18
 date-format: medium
 title-slide-attributes:
   data-background-color: "#f3f4f4"
@@ -14,15 +14,10 @@ title-slide-attributes:
   data-background-position: 60% 120%
   subparagraph: yes
 format:
-  revealjs:
-    slide-number: true
-    embed-resources: true
-    preview-links: auto
-    logo: "assets/bmeh_normal.png"
-    theme: [default, ../../assets/style.scss]
-editor: 
-  markdown: 
-    wrap: 72
+  pdf:
+    pdf-engine: xelatex
+    keep-tex: true
+    toc: false
 ---
 
 ```{r}
@@ -323,6 +318,7 @@ for (n in c(1e2, 1e3, 1e4, 1e5, 1e6)) {
 ```{r}
 #| echo: false
 #| cache: false
+#| eval: false
 #| animation.hook: gifski
 #| interval: 1.2
 #| fig-align: center
