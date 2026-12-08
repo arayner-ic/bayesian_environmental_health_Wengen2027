@@ -2,7 +2,7 @@
 title: "INLA and R-INLA"
 subtitle: "Bayesian Modeling for Environmental Health Workshop"
 author: "Robbie M. Parks"
-date: "August 20 2026"
+date: "January 20 2027"
 format: html
 ---
 

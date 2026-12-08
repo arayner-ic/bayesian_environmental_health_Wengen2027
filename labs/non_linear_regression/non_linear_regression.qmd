@@ -2,7 +2,7 @@
 title: "Regression with non-linear terms"
 subtitle: "Bayesian Modeling for Environmental Health Workshop"
 author: "Garyfallos Konstantinoudis, Robbie M. Parks"
-date: "August 20 2026"
+date: "January 19 2027"
 format: html
 editor:
   markdown:

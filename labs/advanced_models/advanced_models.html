@@ -2,19 +2,25 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.27">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Garyfallos Konstantinoudis, Ellen Steward">
-<meta name="dcterms.date" content="2026-08-07">
+<meta name="dcterms.date" content="2026-08-21">
 
 <title>Advanced Environmental Modelling</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -63,15 +69,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="advanced_models_files/libs/clipboard/clipboard.min.js"></script>
 <script src="advanced_models_files/libs/quarto-html/quarto.js" type="module"></script>
 <script src="advanced_models_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="advanced_models_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="advanced_models_files/libs/quarto-html/popper.min.js"></script>
 <script src="advanced_models_files/libs/quarto-html/tippy.umd.min.js"></script>
 <script src="advanced_models_files/libs/quarto-html/anchor.min.js"></script>
 <link href="advanced_models_files/libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="advanced_models_files/libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="advanced_models_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="advanced_models_files/libs/bootstrap/bootstrap.min.js"></script>
 <link href="advanced_models_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="advanced_models_files/libs/bootstrap/bootstrap-6a8e6d95bfcd174082ff54166b04dcf7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="advanced_models_files/libs/bootstrap/bootstrap-215b371544c282197b31c8aa00ce3677.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 
 
 </head>
@@ -85,7 +90,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Advanced Environmental Modelling</h1>
-<p class="subtitle lead">SHARP Bayesian Modeling for Environmental Health Workshop</p>
+<p class="subtitle lead">Bayesian Modeling for Environmental Health Workshop</p>
 </div>
 
 
@@ -102,7 +107,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">August 7, 2026</p>
+      <p class="date">August 21, 2026</p>
     </div>
   </div>
   
@@ -170,13 +175,13 @@ $ tp_sum     &lt;dbl&gt; 2.85076539, 2.38263208, 1.04218140, 0.26160240, 0.17708
  Mean   :   66601   Mean   :68.81   Mean   :30.05   Mean   :22.35  
  3rd Qu.:   38522   3rd Qu.:77.74   3rd Qu.:31.82   3rd Qu.:24.70  
  Max.   :11485082   Max.   :92.98   Max.   :39.73   Max.   :30.02  
-    t2m_min           tp_sum         
- Min.   : 3.637   Min.   :0.0002282  
- 1st Qu.:13.253   1st Qu.:0.3740005  
- Median :16.354   Median :0.9037318  
- Mean   :16.043   Mean   :1.1338902  
- 3rd Qu.:18.980   3rd Qu.:1.7042767  
- Max.   :24.378   Max.   :8.4716119  </code></pre>
+    t2m_min           tp_sum        
+ Min.   : 3.637   Min.   :0.000228  
+ 1st Qu.:13.253   1st Qu.:0.374000  
+ Median :16.354   Median :0.903732  
+ Mean   :16.043   Mean   :1.133890  
+ 3rd Qu.:18.980   3rd Qu.:1.704277  
+ Max.   :24.378   Max.   :8.471612  </code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(data_Brazil)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -276,15 +281,15 @@ if this sub-graph count seems unexpected, try increasing the snap argument.</cod
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>mod1_res<span class="sc">$</span>summary.fixed</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                    mean           sd   0.025quant     0.5quant   0.975quant
-(Intercept) -6.621484386 0.0322405438 -6.684674690 -6.621484386 -6.558294081
-rh          -0.008651711 0.0001496098 -0.008944941 -0.008651711 -0.008358481
-t2m_max     -0.069369625 0.0007251869 -0.070790965 -0.069369625 -0.067948284
-tp_sum       0.135675609 0.0009235734  0.133865438  0.135675609  0.137485779
+(Intercept) -6.621482891 0.0322376557 -6.684667535 -6.621482891 -6.558298247
+rh          -0.008651715 0.0001496098 -0.008944945 -0.008651715 -0.008358486
+t2m_max     -0.069369675 0.0007251870 -0.070791016 -0.069369675 -0.067948335
+tp_sum       0.135675579 0.0009235735  0.133865408  0.135675579  0.137485750
                     mode kld
-(Intercept) -6.621484386   0
-rh          -0.008651711   0
-t2m_max     -0.069369625   0
-tp_sum       0.135675609   0</code></pre>
+(Intercept) -6.621482891   0
+rh          -0.008651715   0
+t2m_max     -0.069369675   0
+tp_sum       0.135675579   0</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># seasonal terms</span></span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -389,15 +394,15 @@ tp_sum       0.135675609   0</code></pre>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>mod2_res<span class="sc">$</span>summary.fixed</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                    mean           sd   0.025quant     0.5quant   0.975quant
-(Intercept) -6.889347210 0.1286406768 -7.141478304 -6.889347210 -6.637216117
-rh          -0.008245371 0.0001499581 -0.008539283 -0.008245371 -0.007951458
-t2m_max     -0.061484651 0.0042837668 -0.069880679 -0.061484651 -0.053088622
-tp_sum       0.124872256 0.0009483050  0.123013612  0.124872256  0.126730900
+(Intercept) -6.889397476 0.1283424957 -7.140944146 -6.889397476 -6.637850807
+rh          -0.008245365 0.0001499581 -0.008539277 -0.008245365 -0.007951452
+t2m_max     -0.061483610 0.0042775082 -0.069867372 -0.061483610 -0.053099848
+tp_sum       0.124872252 0.0009483049  0.123013608  0.124872252  0.126730895
                     mode kld
-(Intercept) -6.889347210   0
-rh          -0.008245371   0
-t2m_max     -0.061484651   0
-tp_sum       0.124872256   0</code></pre>
+(Intercept) -6.889397476   0
+rh          -0.008245365   0
+t2m_max     -0.061483610   0
+tp_sum       0.124872252   0</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># seasonal terms</span></span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -431,9 +436,50 @@ tp_sum       0.124872256   0</code></pre>
 <ol type="a">
 <li>Modify the formula to add a spatially varying term for the rainfall. (HINT: don’t forget to create a new ID)</li>
 </ol>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>data_Brazil<span class="sc">$</span>id_space3 <span class="ot">&lt;-</span> data_Brazil<span class="sc">$</span>id_space</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>mod3 <span class="ot">=</span> cases <span class="sc">~</span> <span class="dv">1</span> <span class="sc">+</span> </span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">offset</span>(<span class="fu">log</span>(population)) <span class="sc">+</span>  </span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>  <span class="co"># long-term trends</span></span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">f</span>(id_year, <span class="at">model =</span> <span class="st">"rw1"</span>, <span class="at">hyper =</span> hyper.iid, <span class="at">constr =</span> <span class="cn">TRUE</span>) <span class="sc">+</span> </span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>  <span class="co"># seasonality</span></span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">f</span>(id_seasonal, <span class="at">model =</span> <span class="st">"rw2"</span>, <span class="at">hyper =</span> hyper.iid, <span class="at">constr =</span> <span class="cn">TRUE</span>) <span class="sc">+</span> </span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a>  <span class="co"># spatial effect</span></span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">f</span>(id_space, <span class="at">model =</span> <span class="st">"bym2"</span>, <span class="at">graph=</span><span class="st">'W.adj'</span>, <span class="at">hyper =</span> hyper.bym, <span class="at">constr =</span> <span class="cn">TRUE</span>) <span class="sc">+</span> </span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a>  <span class="co"># meteorological linear terms</span></span>
+<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a>  rh <span class="sc">+</span> t2m_max <span class="sc">+</span> tp_sum <span class="sc">+</span></span>
+<span id="cb27-16"><a href="#cb27-16" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb27-17"><a href="#cb27-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">f</span>(id_space2, t2m_max, <span class="at">model =</span> <span class="st">"bym2"</span>, <span class="at">graph=</span><span class="st">'W.adj'</span>, <span class="at">hyper =</span> hyper.bym, <span class="at">constr =</span> <span class="cn">TRUE</span>) <span class="sc">+</span> </span>
+<span id="cb27-18"><a href="#cb27-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">f</span>(id_space3, tp_sum, <span class="at">model =</span> <span class="st">"bym2"</span>, <span class="at">graph=</span><span class="st">'W.adj'</span>, <span class="at">hyper =</span> hyper.bym, <span class="at">constr =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <ol start="2" type="a">
 <li>Run <code>INLA</code> with the updated formula.</li>
 </ol>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">inla</span>(<span class="at">formula =</span> <span class="fu">as.formula</span>(mod3),</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>            <span class="at">data=</span>data_Brazil,</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>            <span class="at">family=</span><span class="st">"poisson"</span>,</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>            <span class="at">verbose =</span> <span class="cn">TRUE</span>, </span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>            </span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>            <span class="co"># priors fixed effects</span></span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>            <span class="at">control.fixed =</span> <span class="fu">list</span>(</span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a>              </span>
+<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a>              <span class="at">mean =</span> <span class="fu">list</span>(<span class="at">rh =</span> <span class="dv">0</span>, <span class="at">t2m_max =</span> <span class="dv">0</span>, <span class="at">tp_sum =</span> <span class="dv">0</span>), </span>
+<span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a>              <span class="at">prec =</span> <span class="fu">list</span>(<span class="at">rh =</span> <span class="fl">0.01</span>, <span class="at">t2m_max =</span> <span class="fl">0.01</span>, <span class="at">tp_sum =</span> <span class="fl">0.01</span>),</span>
+<span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a>              <span class="at">prec.intercept =</span> <span class="fl">0.001</span>, <span class="at">mean.intercept =</span> <span class="dv">0</span>),</span>
+<span id="cb28-12"><a href="#cb28-12" aria-hidden="true" tabindex="-1"></a>            </span>
+<span id="cb28-13"><a href="#cb28-13" aria-hidden="true" tabindex="-1"></a>            <span class="at">control.compute=</span><span class="fu">list</span>(<span class="at">dic=</span><span class="cn">TRUE</span>, <span class="at">cpo=</span><span class="cn">TRUE</span>, <span class="at">config =</span> <span class="cn">TRUE</span>), </span>
+<span id="cb28-14"><a href="#cb28-14" aria-hidden="true" tabindex="-1"></a>            <span class="at">control.inla=</span><span class="fu">list</span>(<span class="at">strategy=</span><span class="st">"simplified.laplace"</span>, <span class="at">int.strategy=</span><span class="st">"eb"</span>),</span>
+<span id="cb28-15"><a href="#cb28-15" aria-hidden="true" tabindex="-1"></a>            <span class="at">control.mode=</span><span class="fu">list</span>(<span class="at">restart =</span> T), </span>
+<span id="cb28-16"><a href="#cb28-16" aria-hidden="true" tabindex="-1"></a>            <span class="at">num.threads =</span> <span class="dv">1</span></span>
+<span id="cb28-17"><a href="#cb28-17" aria-hidden="true" tabindex="-1"></a>  ) <span class="ot">-&gt;</span> mod3_res <span class="co"># 52 seconds</span></span>
+<span id="cb28-18"><a href="#cb28-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-19"><a href="#cb28-19" aria-hidden="true" tabindex="-1"></a><span class="fu">saveRDS</span>(mod3_res, <span class="at">file =</span> <span class="st">"data/mod3.rds"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <ol start="3" type="a">
 <li>Extract the spatial varying rainfall and plot it together with the exceedance probability. What do you observe?</li>
 </ol>
@@ -443,30 +489,30 @@ tp_sum       0.124872256   0</code></pre>
 <p>In this subsection, we will fit a DLNM to allow for the effect of temperature to be non-linear and lagged.</p>
 <p>First we need to define the basis function:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>n.lags <span class="ot">&lt;-</span> <span class="dv">12</span> <span class="co"># 12 months lags</span></span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="co"># non-linear lag effect</span></span>
-<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>blag.args <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
-<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">fun =</span> <span class="st">"bs"</span>,</span>
-<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">df =</span> <span class="dv">4</span>, <span class="co">#lags </span></span>
-<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">degree =</span> <span class="dv">2</span></span>
-<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>blag.args<span class="sc">$</span>knots <span class="ot">&lt;-</span> <span class="fu">do.call</span>(</span>
-<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a>  <span class="st">"equalknots"</span>, <span class="fu">c</span>(<span class="fu">list</span>(<span class="at">x =</span> <span class="dv">0</span><span class="sc">:</span>n.lags), blag.args)) </span>
-<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a>blag.args<span class="sc">$</span>knots </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>n.lags <span class="ot">&lt;-</span> <span class="dv">12</span> <span class="co"># 12 months lags</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="co"># non-linear lag effect</span></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>blag.args <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">fun =</span> <span class="st">"bs"</span>,</span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">df =</span> <span class="dv">4</span>, <span class="co">#lags </span></span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">degree =</span> <span class="dv">2</span></span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a>blag.args<span class="sc">$</span>knots <span class="ot">&lt;-</span> <span class="fu">do.call</span>(</span>
+<span id="cb29-11"><a href="#cb29-11" aria-hidden="true" tabindex="-1"></a>  <span class="st">"equalknots"</span>, <span class="fu">c</span>(<span class="fu">list</span>(<span class="at">x =</span> <span class="dv">0</span><span class="sc">:</span>n.lags), blag.args)) </span>
+<span id="cb29-12"><a href="#cb29-12" aria-hidden="true" tabindex="-1"></a>blag.args<span class="sc">$</span>knots </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 4 8</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="do">## temperature basis functions argument list</span></span>
-<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>btemp.args <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
-<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">fun =</span> <span class="st">"bs"</span>,</span>
-<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">df =</span> <span class="dv">4</span>,</span>
-<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">degree =</span> <span class="dv">2</span>)</span>
-<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>btemp.args<span class="sc">$</span>knots <span class="ot">&lt;-</span> <span class="fu">quantile</span>(data_Brazil<span class="sc">$</span>t2m_mean, </span>
-<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a>                             <span class="at">probs =</span> <span class="fu">c</span>(<span class="fl">0.20</span>, <span class="fl">0.80</span>), </span>
-<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a>                             <span class="at">na.rm =</span> <span class="cn">TRUE</span>) </span>
-<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a>btemp.args<span class="sc">$</span>knots</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="do">## temperature basis functions argument list</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>btemp.args <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">fun =</span> <span class="st">"bs"</span>,</span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">df =</span> <span class="dv">4</span>,</span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">degree =</span> <span class="dv">2</span>)</span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>btemp.args<span class="sc">$</span>knots <span class="ot">&lt;-</span> <span class="fu">quantile</span>(data_Brazil<span class="sc">$</span>t2m_mean, </span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>                             <span class="at">probs =</span> <span class="fu">c</span>(<span class="fl">0.20</span>, <span class="fl">0.80</span>), </span>
+<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a>                             <span class="at">na.rm =</span> <span class="cn">TRUE</span>) </span>
+<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a>btemp.args<span class="sc">$</span>knots</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>     20%      80% 
 19.64040 25.08128 </code></pre>
@@ -474,26 +520,26 @@ tp_sum       0.124872256   0</code></pre>
 </div>
 <p>Calculate the crossbasis by region.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># define the chronological sequence to calculate lags</span></span>
-<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>data_Brazil<span class="sc">$</span>c_lags <span class="ot">&lt;-</span> <span class="fu">paste</span>(data_Brazil<span class="sc">$</span>year, <span class="fu">sprintf</span>(<span class="st">"%02d"</span>, data_Brazil<span class="sc">$</span>month), <span class="at">sep =</span> <span class="st">"-"</span>) <span class="sc">%&gt;%</span> </span>
-<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.factor</span>() <span class="sc">%&gt;%</span> </span>
-<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.numeric</span>()</span>
-<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>btemp.locs <span class="ot">&lt;-</span> <span class="fu">lapply</span>(</span>
-<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">split</span>(<span class="at">x =</span> data_Brazil[<span class="fu">c</span>(<span class="st">"c_lags"</span>, <span class="st">"code_muni"</span>, <span class="st">"t2m_mean"</span>)], </span>
-<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a>          <span class="at">f =</span> data_Brazil<span class="sc">$</span>code_muni), <span class="cf">function</span>(d) {</span>
-<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a>            <span class="fu">data.frame</span>(</span>
-<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a>              d,</span>
-<span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a>              <span class="fu">crossbasis</span>(d<span class="sc">$</span>t2m_mean,</span>
-<span id="cb31-12"><a href="#cb31-12" aria-hidden="true" tabindex="-1"></a>                         <span class="at">lag =</span> n.lags,</span>
-<span id="cb31-13"><a href="#cb31-13" aria-hidden="true" tabindex="-1"></a>                         <span class="at">argvar =</span> btemp.args,</span>
-<span id="cb31-14"><a href="#cb31-14" aria-hidden="true" tabindex="-1"></a>                         <span class="at">arglag =</span> blag.args)</span>
-<span id="cb31-15"><a href="#cb31-15" aria-hidden="true" tabindex="-1"></a>            )</span>
-<span id="cb31-16"><a href="#cb31-16" aria-hidden="true" tabindex="-1"></a>          }</span>
-<span id="cb31-17"><a href="#cb31-17" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb31-18"><a href="#cb31-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-19"><a href="#cb31-19" aria-hidden="true" tabindex="-1"></a>btemp1 <span class="ot">&lt;-</span> <span class="fu">do.call</span>(<span class="st">"rbind"</span>, btemp.locs) <span class="co">#joins all of the split regions together </span></span>
-<span id="cb31-20"><a href="#cb31-20" aria-hidden="true" tabindex="-1"></a>btemp1 <span class="sc">%&gt;%</span> <span class="fu">head</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># define the chronological sequence to calculate lags</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>data_Brazil<span class="sc">$</span>c_lags <span class="ot">&lt;-</span> <span class="fu">paste</span>(data_Brazil<span class="sc">$</span>year, <span class="fu">sprintf</span>(<span class="st">"%02d"</span>, data_Brazil<span class="sc">$</span>month), <span class="at">sep =</span> <span class="st">"-"</span>) <span class="sc">%&gt;%</span> </span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.factor</span>() <span class="sc">%&gt;%</span> </span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.numeric</span>()</span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>btemp.locs <span class="ot">&lt;-</span> <span class="fu">lapply</span>(</span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">split</span>(<span class="at">x =</span> data_Brazil[<span class="fu">c</span>(<span class="st">"c_lags"</span>, <span class="st">"code_muni"</span>, <span class="st">"t2m_mean"</span>)], </span>
+<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a>          <span class="at">f =</span> data_Brazil<span class="sc">$</span>code_muni), <span class="cf">function</span>(d) {</span>
+<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a>            <span class="fu">data.frame</span>(</span>
+<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a>              d,</span>
+<span id="cb33-11"><a href="#cb33-11" aria-hidden="true" tabindex="-1"></a>              <span class="fu">crossbasis</span>(d<span class="sc">$</span>t2m_mean,</span>
+<span id="cb33-12"><a href="#cb33-12" aria-hidden="true" tabindex="-1"></a>                         <span class="at">lag =</span> n.lags,</span>
+<span id="cb33-13"><a href="#cb33-13" aria-hidden="true" tabindex="-1"></a>                         <span class="at">argvar =</span> btemp.args,</span>
+<span id="cb33-14"><a href="#cb33-14" aria-hidden="true" tabindex="-1"></a>                         <span class="at">arglag =</span> blag.args)</span>
+<span id="cb33-15"><a href="#cb33-15" aria-hidden="true" tabindex="-1"></a>            )</span>
+<span id="cb33-16"><a href="#cb33-16" aria-hidden="true" tabindex="-1"></a>          }</span>
+<span id="cb33-17"><a href="#cb33-17" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb33-18"><a href="#cb33-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-19"><a href="#cb33-19" aria-hidden="true" tabindex="-1"></a>btemp1 <span class="ot">&lt;-</span> <span class="fu">do.call</span>(<span class="st">"rbind"</span>, btemp.locs) <span class="co">#joins all of the split regions together </span></span>
+<span id="cb33-20"><a href="#cb33-20" aria-hidden="true" tabindex="-1"></a>btemp1 <span class="sc">%&gt;%</span> <span class="fu">head</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>          c_lags code_muni t2m_mean v1.l1 v1.l2 v1.l3 v1.l4 v1.l5 v2.l1 v2.l2
 3500105.1      1   3500105 24.99386    NA    NA    NA    NA    NA    NA    NA
@@ -520,115 +566,85 @@ tp_sum       0.124872256   0</code></pre>
 </div>
 <p>Join the crossbasis results to main dataset:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>data_Brazil <span class="ot">&lt;-</span> <span class="fu">left_join</span>(data_Brazil, btemp1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>data_Brazil <span class="ot">&lt;-</span> <span class="fu">left_join</span>(data_Brazil, btemp1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>Joining with `by = join_by(code_muni, t2m_mean, c_lags)`</code></pre>
 </div>
 </div>
 <p>Update the formula:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>mod4 <span class="ot">=</span> cases <span class="sc">~</span> <span class="dv">1</span> <span class="sc">+</span> </span>
-<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">offset</span>(<span class="fu">log</span>(population)) <span class="sc">+</span>  </span>
-<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>  <span class="co"># long-term trends</span></span>
-<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">f</span>(id_year, <span class="at">model =</span> <span class="st">"rw1"</span>, <span class="at">hyper =</span> hyper.iid, <span class="at">constr =</span> <span class="cn">TRUE</span>) <span class="sc">+</span> </span>
-<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>  <span class="co"># seasonality</span></span>
-<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">f</span>(id_seasonal, <span class="at">model =</span> <span class="st">"rw2"</span>, <span class="at">hyper =</span> hyper.iid, <span class="at">constr =</span> <span class="cn">TRUE</span>) <span class="sc">+</span> </span>
-<span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-9"><a href="#cb35-9" aria-hidden="true" tabindex="-1"></a>  <span class="co"># spatial effect</span></span>
-<span id="cb35-10"><a href="#cb35-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">f</span>(id_space, <span class="at">model =</span> <span class="st">"bym2"</span>, <span class="at">graph=</span><span class="st">'W.adj'</span>, <span class="at">hyper =</span> hyper.bym, <span class="at">constr =</span> <span class="cn">TRUE</span>) <span class="sc">+</span> </span>
-<span id="cb35-11"><a href="#cb35-11" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb35-12"><a href="#cb35-12" aria-hidden="true" tabindex="-1"></a>  <span class="co"># meteorological linear terms</span></span>
-<span id="cb35-13"><a href="#cb35-13" aria-hidden="true" tabindex="-1"></a>  rh <span class="sc">+</span> tp_sum <span class="sc">+</span></span>
-<span id="cb35-14"><a href="#cb35-14" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb35-15"><a href="#cb35-15" aria-hidden="true" tabindex="-1"></a>  <span class="co"># temperature DLNM</span></span>
-<span id="cb35-16"><a href="#cb35-16" aria-hidden="true" tabindex="-1"></a>  v1.l1 <span class="sc">+</span> v1.l2 <span class="sc">+</span> v1.l3 <span class="sc">+</span> v1.l4 <span class="sc">+</span> v1.l5 <span class="sc">+</span> </span>
-<span id="cb35-17"><a href="#cb35-17" aria-hidden="true" tabindex="-1"></a>  v2.l1 <span class="sc">+</span> v2.l2 <span class="sc">+</span> v2.l3 <span class="sc">+</span> v2.l4 <span class="sc">+</span> v2.l5 <span class="sc">+</span></span>
-<span id="cb35-18"><a href="#cb35-18" aria-hidden="true" tabindex="-1"></a>  v3.l1 <span class="sc">+</span> v3.l2 <span class="sc">+</span> v3.l3 <span class="sc">+</span> v3.l4 <span class="sc">+</span> v3.l5 <span class="sc">+</span></span>
-<span id="cb35-19"><a href="#cb35-19" aria-hidden="true" tabindex="-1"></a>  v4.l1 <span class="sc">+</span> v4.l2 <span class="sc">+</span> v4.l3 <span class="sc">+</span> v4.l4 <span class="sc">+</span> v4.l5 </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>mod4 <span class="ot">=</span> cases <span class="sc">~</span> <span class="dv">1</span> <span class="sc">+</span> </span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">offset</span>(<span class="fu">log</span>(population)) <span class="sc">+</span>  </span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>  <span class="co"># long-term trends</span></span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">f</span>(id_year, <span class="at">model =</span> <span class="st">"rw1"</span>, <span class="at">hyper =</span> hyper.iid, <span class="at">constr =</span> <span class="cn">TRUE</span>) <span class="sc">+</span> </span>
+<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>  <span class="co"># seasonality</span></span>
+<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">f</span>(id_seasonal, <span class="at">model =</span> <span class="st">"rw2"</span>, <span class="at">hyper =</span> hyper.iid, <span class="at">constr =</span> <span class="cn">TRUE</span>) <span class="sc">+</span> </span>
+<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-9"><a href="#cb37-9" aria-hidden="true" tabindex="-1"></a>  <span class="co"># spatial effect</span></span>
+<span id="cb37-10"><a href="#cb37-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">f</span>(id_space, <span class="at">model =</span> <span class="st">"bym2"</span>, <span class="at">graph=</span><span class="st">'W.adj'</span>, <span class="at">hyper =</span> hyper.bym, <span class="at">constr =</span> <span class="cn">TRUE</span>) <span class="sc">+</span> </span>
+<span id="cb37-11"><a href="#cb37-11" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb37-12"><a href="#cb37-12" aria-hidden="true" tabindex="-1"></a>  <span class="co"># meteorological linear terms</span></span>
+<span id="cb37-13"><a href="#cb37-13" aria-hidden="true" tabindex="-1"></a>  rh <span class="sc">+</span> tp_sum <span class="sc">+</span></span>
+<span id="cb37-14"><a href="#cb37-14" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb37-15"><a href="#cb37-15" aria-hidden="true" tabindex="-1"></a>  <span class="co"># temperature DLNM</span></span>
+<span id="cb37-16"><a href="#cb37-16" aria-hidden="true" tabindex="-1"></a>  v1.l1 <span class="sc">+</span> v1.l2 <span class="sc">+</span> v1.l3 <span class="sc">+</span> v1.l4 <span class="sc">+</span> v1.l5 <span class="sc">+</span> </span>
+<span id="cb37-17"><a href="#cb37-17" aria-hidden="true" tabindex="-1"></a>  v2.l1 <span class="sc">+</span> v2.l2 <span class="sc">+</span> v2.l3 <span class="sc">+</span> v2.l4 <span class="sc">+</span> v2.l5 <span class="sc">+</span></span>
+<span id="cb37-18"><a href="#cb37-18" aria-hidden="true" tabindex="-1"></a>  v3.l1 <span class="sc">+</span> v3.l2 <span class="sc">+</span> v3.l3 <span class="sc">+</span> v3.l4 <span class="sc">+</span> v3.l5 <span class="sc">+</span></span>
+<span id="cb37-19"><a href="#cb37-19" aria-hidden="true" tabindex="-1"></a>  v4.l1 <span class="sc">+</span> v4.l2 <span class="sc">+</span> v4.l3 <span class="sc">+</span> v4.l4 <span class="sc">+</span> v4.l5 </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Run <code>INLA</code>:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">inla</span>(<span class="at">formula =</span> <span class="fu">as.formula</span>(mod4),</span>
-<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>            <span class="at">data=</span>data_Brazil,</span>
-<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>            <span class="at">family=</span><span class="st">"poisson"</span>,</span>
-<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>            <span class="at">verbose =</span> <span class="cn">TRUE</span>, </span>
-<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>            </span>
-<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a>            <span class="co"># priors fixed effects</span></span>
-<span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a>            <span class="at">control.fixed =</span> <span class="fu">list</span>(</span>
-<span id="cb36-8"><a href="#cb36-8" aria-hidden="true" tabindex="-1"></a>              <span class="at">correlation.matrix =</span> <span class="cn">TRUE</span>, <span class="co"># we add this to get the vcov, see bellow</span></span>
-<span id="cb36-9"><a href="#cb36-9" aria-hidden="true" tabindex="-1"></a>              <span class="at">mean =</span> <span class="fu">list</span>(<span class="at">rh =</span> <span class="dv">0</span>, <span class="at">t2m_max =</span> <span class="dv">0</span>, <span class="at">tp_sum =</span> <span class="dv">0</span>), </span>
-<span id="cb36-10"><a href="#cb36-10" aria-hidden="true" tabindex="-1"></a>              <span class="at">prec =</span> <span class="fu">list</span>(<span class="at">rh =</span> <span class="fl">0.01</span>, <span class="at">t2m_max =</span> <span class="fl">0.01</span>, <span class="at">tp_sum =</span> <span class="fl">0.01</span>),</span>
-<span id="cb36-11"><a href="#cb36-11" aria-hidden="true" tabindex="-1"></a>              <span class="at">prec.intercept =</span> <span class="fl">0.001</span>, <span class="at">mean.intercept =</span> <span class="dv">0</span>),</span>
-<span id="cb36-12"><a href="#cb36-12" aria-hidden="true" tabindex="-1"></a>            </span>
-<span id="cb36-13"><a href="#cb36-13" aria-hidden="true" tabindex="-1"></a>            <span class="at">control.compute=</span><span class="fu">list</span>(<span class="at">dic=</span><span class="cn">TRUE</span>, <span class="at">cpo=</span><span class="cn">TRUE</span>, <span class="at">config =</span> <span class="cn">TRUE</span>), </span>
-<span id="cb36-14"><a href="#cb36-14" aria-hidden="true" tabindex="-1"></a>            <span class="at">control.inla=</span><span class="fu">list</span>(<span class="at">strategy=</span><span class="st">"simplified.laplace"</span>, <span class="at">int.strategy=</span><span class="st">"eb"</span>),</span>
-<span id="cb36-15"><a href="#cb36-15" aria-hidden="true" tabindex="-1"></a>            <span class="at">control.mode=</span><span class="fu">list</span>(<span class="at">restart =</span> T), </span>
-<span id="cb36-16"><a href="#cb36-16" aria-hidden="true" tabindex="-1"></a>            <span class="at">num.threads =</span> <span class="dv">1</span></span>
-<span id="cb36-17"><a href="#cb36-17" aria-hidden="true" tabindex="-1"></a>  ) <span class="ot">-&gt;</span> mod4_res <span class="co"># 52 seconds</span></span>
-<span id="cb36-18"><a href="#cb36-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-19"><a href="#cb36-19" aria-hidden="true" tabindex="-1"></a><span class="fu">saveRDS</span>(mod4_res, <span class="at">file =</span> <span class="st">"data/mod4.rds"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">inla</span>(<span class="at">formula =</span> <span class="fu">as.formula</span>(mod4),</span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>            <span class="at">data=</span>data_Brazil,</span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>            <span class="at">family=</span><span class="st">"poisson"</span>,</span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>            <span class="at">verbose =</span> <span class="cn">TRUE</span>, </span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>            </span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a>            <span class="co"># priors fixed effects</span></span>
+<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a>            <span class="at">control.fixed =</span> <span class="fu">list</span>(</span>
+<span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a>              <span class="at">correlation.matrix =</span> <span class="cn">TRUE</span>, <span class="co"># we add this to get the vcov, see bellow</span></span>
+<span id="cb38-9"><a href="#cb38-9" aria-hidden="true" tabindex="-1"></a>              <span class="at">mean =</span> <span class="fu">list</span>(<span class="at">rh =</span> <span class="dv">0</span>, <span class="at">t2m_max =</span> <span class="dv">0</span>, <span class="at">tp_sum =</span> <span class="dv">0</span>), </span>
+<span id="cb38-10"><a href="#cb38-10" aria-hidden="true" tabindex="-1"></a>              <span class="at">prec =</span> <span class="fu">list</span>(<span class="at">rh =</span> <span class="fl">0.01</span>, <span class="at">t2m_max =</span> <span class="fl">0.01</span>, <span class="at">tp_sum =</span> <span class="fl">0.01</span>),</span>
+<span id="cb38-11"><a href="#cb38-11" aria-hidden="true" tabindex="-1"></a>              <span class="at">prec.intercept =</span> <span class="fl">0.001</span>, <span class="at">mean.intercept =</span> <span class="dv">0</span>),</span>
+<span id="cb38-12"><a href="#cb38-12" aria-hidden="true" tabindex="-1"></a>            </span>
+<span id="cb38-13"><a href="#cb38-13" aria-hidden="true" tabindex="-1"></a>            <span class="at">control.compute=</span><span class="fu">list</span>(<span class="at">dic=</span><span class="cn">TRUE</span>, <span class="at">cpo=</span><span class="cn">TRUE</span>, <span class="at">config =</span> <span class="cn">TRUE</span>), </span>
+<span id="cb38-14"><a href="#cb38-14" aria-hidden="true" tabindex="-1"></a>            <span class="at">control.inla=</span><span class="fu">list</span>(<span class="at">strategy=</span><span class="st">"simplified.laplace"</span>, <span class="at">int.strategy=</span><span class="st">"eb"</span>),</span>
+<span id="cb38-15"><a href="#cb38-15" aria-hidden="true" tabindex="-1"></a>            <span class="at">control.mode=</span><span class="fu">list</span>(<span class="at">restart =</span> T), </span>
+<span id="cb38-16"><a href="#cb38-16" aria-hidden="true" tabindex="-1"></a>            <span class="at">num.threads =</span> <span class="dv">1</span></span>
+<span id="cb38-17"><a href="#cb38-17" aria-hidden="true" tabindex="-1"></a>  ) <span class="ot">-&gt;</span> mod4_res <span class="co"># 52 seconds</span></span>
+<span id="cb38-18"><a href="#cb38-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-19"><a href="#cb38-19" aria-hidden="true" tabindex="-1"></a><span class="fu">saveRDS</span>(mod4_res, <span class="at">file =</span> <span class="st">"data/mod4.rds"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Extract the DLNM:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Extract the fixed effects</span></span>
-<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>fixedeffects <span class="ot">&lt;-</span> mod4_res<span class="sc">$</span>summary.fixed</span>
-<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Extract the variance-covariance matrix</span></span>
-<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>vcov_matrix <span class="ot">&lt;-</span> mod4_res<span class="sc">$</span>misc<span class="sc">$</span>lincomb.derived.covariance.matrix</span>
-<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a><span class="co">#find indices of the DLNM</span></span>
-<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a>v_names <span class="ot">&lt;-</span> <span class="fu">grep</span>(<span class="st">"^v"</span>, mod4_res<span class="sc">$</span>names.fixed, <span class="at">value =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb37-9"><a href="#cb37-9" aria-hidden="true" tabindex="-1"></a>indt <span class="ot">&lt;-</span> <span class="fu">grep</span>(<span class="st">"^v"</span>, mod4_res<span class="sc">$</span>names.fixed)</span>
-<span id="cb37-10"><a href="#cb37-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-11"><a href="#cb37-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Define temperature range for prediction</span></span>
-<span id="cb37-12"><a href="#cb37-12" aria-hidden="true" tabindex="-1"></a>temp_grid <span class="ot">&lt;-</span> <span class="fu">quantile</span>(data_Brazil<span class="sc">$</span>t2m_mean, </span>
-<span id="cb37-13"><a href="#cb37-13" aria-hidden="true" tabindex="-1"></a>                       <span class="at">probs =</span> <span class="fu">seq</span>(<span class="fl">0.01</span>, <span class="fl">0.99</span>, <span class="at">by =</span> <span class="fl">0.01</span>), </span>
-<span id="cb37-14"><a href="#cb37-14" aria-hidden="true" tabindex="-1"></a>                       <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb37-15"><a href="#cb37-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-16"><a href="#cb37-16" aria-hidden="true" tabindex="-1"></a><span class="co"># the basis function on the prediction points</span></span>
-<span id="cb37-17"><a href="#cb37-17" aria-hidden="true" tabindex="-1"></a>basis_tmean <span class="ot">&lt;-</span> <span class="fu">crossbasis</span>(temp_grid,</span>
-<span id="cb37-18"><a href="#cb37-18" aria-hidden="true" tabindex="-1"></a>                          <span class="at">lag =</span> n.lags,      </span>
-<span id="cb37-19"><a href="#cb37-19" aria-hidden="true" tabindex="-1"></a>                          <span class="at">argvar =</span> btemp.args, </span>
-<span id="cb37-20"><a href="#cb37-20" aria-hidden="true" tabindex="-1"></a>                          <span class="at">arglag =</span> blag.args)   </span>
-<span id="cb37-21"><a href="#cb37-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb37-22"><a href="#cb37-22" aria-hidden="true" tabindex="-1"></a><span class="co"># and predict</span></span>
-<span id="cb37-23"><a href="#cb37-23" aria-hidden="true" tabindex="-1"></a>predt <span class="ot">&lt;-</span> <span class="fu">crosspred</span>(basis_tmean, <span class="at">coef =</span> fixedeffects<span class="sc">$</span>mean[indt], <span class="at">vcov =</span> vcov_matrix[indt,indt],</span>
-<span id="cb37-24"><a href="#cb37-24" aria-hidden="true" tabindex="-1"></a>                   <span class="at">model.link =</span> <span class="st">"log"</span>, <span class="at">bylag =</span> <span class="fl">0.25</span>, <span class="at">cen =</span> <span class="fu">mean</span>(data_Brazil<span class="sc">$</span>t2m_mean))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Extract the fixed effects</span></span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>fixedeffects <span class="ot">&lt;-</span> mod4_res<span class="sc">$</span>summary.fixed</span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Extract the variance-covariance matrix</span></span>
+<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a>vcov_matrix <span class="ot">&lt;-</span> mod4_res<span class="sc">$</span>misc<span class="sc">$</span>lincomb.derived.covariance.matrix</span>
+<span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-7"><a href="#cb39-7" aria-hidden="true" tabindex="-1"></a><span class="co">#find indices of the DLNM</span></span>
+<span id="cb39-8"><a href="#cb39-8" aria-hidden="true" tabindex="-1"></a>v_names <span class="ot">&lt;-</span> <span class="fu">grep</span>(<span class="st">"^v"</span>, mod4_res<span class="sc">$</span>names.fixed, <span class="at">value =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb39-9"><a href="#cb39-9" aria-hidden="true" tabindex="-1"></a>indt <span class="ot">&lt;-</span> <span class="fu">grep</span>(<span class="st">"^v"</span>, mod4_res<span class="sc">$</span>names.fixed)</span>
+<span id="cb39-10"><a href="#cb39-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-11"><a href="#cb39-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Define temperature range for prediction</span></span>
+<span id="cb39-12"><a href="#cb39-12" aria-hidden="true" tabindex="-1"></a>temp_grid <span class="ot">&lt;-</span> <span class="fu">quantile</span>(data_Brazil<span class="sc">$</span>t2m_mean, </span>
+<span id="cb39-13"><a href="#cb39-13" aria-hidden="true" tabindex="-1"></a>                       <span class="at">probs =</span> <span class="fu">seq</span>(<span class="fl">0.01</span>, <span class="fl">0.99</span>, <span class="at">by =</span> <span class="fl">0.01</span>), </span>
+<span id="cb39-14"><a href="#cb39-14" aria-hidden="true" tabindex="-1"></a>                       <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb39-15"><a href="#cb39-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-16"><a href="#cb39-16" aria-hidden="true" tabindex="-1"></a><span class="co"># the basis function on the prediction points</span></span>
+<span id="cb39-17"><a href="#cb39-17" aria-hidden="true" tabindex="-1"></a>basis_tmean <span class="ot">&lt;-</span> <span class="fu">crossbasis</span>(temp_grid,</span>
+<span id="cb39-18"><a href="#cb39-18" aria-hidden="true" tabindex="-1"></a>                          <span class="at">lag =</span> n.lags,      </span>
+<span id="cb39-19"><a href="#cb39-19" aria-hidden="true" tabindex="-1"></a>                          <span class="at">argvar =</span> btemp.args, </span>
+<span id="cb39-20"><a href="#cb39-20" aria-hidden="true" tabindex="-1"></a>                          <span class="at">arglag =</span> blag.args)   </span>
+<span id="cb39-21"><a href="#cb39-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-22"><a href="#cb39-22" aria-hidden="true" tabindex="-1"></a><span class="co"># and predict</span></span>
+<span id="cb39-23"><a href="#cb39-23" aria-hidden="true" tabindex="-1"></a>predt <span class="ot">&lt;-</span> <span class="fu">crosspred</span>(basis_tmean, <span class="at">coef =</span> fixedeffects<span class="sc">$</span>mean[indt], <span class="at">vcov =</span> vcov_matrix[indt,indt],</span>
+<span id="cb39-24"><a href="#cb39-24" aria-hidden="true" tabindex="-1"></a>                   <span class="at">model.link =</span> <span class="st">"log"</span>, <span class="at">bylag =</span> <span class="fl">0.25</span>, <span class="at">cen =</span> <span class="fu">mean</span>(data_Brazil<span class="sc">$</span>t2m_mean))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Cummulative across the lags</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(predt, <span class="st">"overall"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="advanced_models_files/figure-html/unnamed-chunk-26-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>Contour plot</p>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>nlag <span class="ot">&lt;-</span> n.lags</span>
-<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> predt<span class="sc">$</span>predvar</span>
-<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, nlag, <span class="fl">0.25</span>)</span>
-<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a>z <span class="ot">&lt;-</span> <span class="fu">t</span>(predt<span class="sc">$</span>matRRfit)</span>
-<span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb39-7"><a href="#cb39-7" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(RColorBrewer)</span>
-<span id="cb39-8"><a href="#cb39-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb39-9"><a href="#cb39-9" aria-hidden="true" tabindex="-1"></a>pal <span class="ot">&lt;-</span> <span class="fu">rev</span>(<span class="fu">brewer.pal</span>(<span class="dv">11</span>, <span class="st">"PRGn"</span>))</span>
-<span id="cb39-10"><a href="#cb39-10" aria-hidden="true" tabindex="-1"></a>levels <span class="ot">&lt;-</span> <span class="fu">pretty</span>(z, <span class="dv">20</span>)</span>
-<span id="cb39-11"><a href="#cb39-11" aria-hidden="true" tabindex="-1"></a>col1 <span class="ot">&lt;-</span> <span class="fu">colorRampPalette</span>(pal[<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>])</span>
-<span id="cb39-12"><a href="#cb39-12" aria-hidden="true" tabindex="-1"></a>col2 <span class="ot">&lt;-</span> <span class="fu">colorRampPalette</span>(pal[<span class="dv">6</span><span class="sc">:</span><span class="dv">11</span>])</span>
-<span id="cb39-13"><a href="#cb39-13" aria-hidden="true" tabindex="-1"></a>cols <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">col1</span>(<span class="fu">sum</span>(levels <span class="sc">&lt;</span> <span class="dv">1</span>)), <span class="fu">col2</span>(<span class="fu">sum</span>(levels <span class="sc">&gt;</span> <span class="dv">1</span>)))</span>
-<span id="cb39-14"><a href="#cb39-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb39-15"><a href="#cb39-15" aria-hidden="true" tabindex="-1"></a><span class="fu">filled.contour</span>(x,y,z,</span>
-<span id="cb39-16"><a href="#cb39-16" aria-hidden="true" tabindex="-1"></a>               <span class="at">xlab =</span> <span class="st">"Lag"</span>, <span class="at">ylab =</span> <span class="fu">expression</span>(<span class="fu">paste</span>(<span class="st">"Mean Temperature ("</span>,degree,<span class="st">"C)"</span>)), <span class="at">main =</span> <span class="st">""</span>,</span>
-<span id="cb39-17"><a href="#cb39-17" aria-hidden="true" tabindex="-1"></a>               <span class="at">col =</span> cols,<span class="at">levels =</span> levels,</span>
-<span id="cb39-18"><a href="#cb39-18" aria-hidden="true" tabindex="-1"></a>               <span class="at">plot.axes =</span> { <span class="fu">axis</span>(<span class="dv">1</span>, <span class="at">at =</span> <span class="dv">0</span><span class="sc">:</span>nlag, <span class="fu">c</span>(<span class="dv">0</span><span class="sc">:</span>nlag)) </span>
-<span id="cb39-19"><a href="#cb39-19" aria-hidden="true" tabindex="-1"></a>                 <span class="fu">axis</span>(<span class="dv">2</span>)})</span>
-<span id="cb39-20"><a href="#cb39-20" aria-hidden="true" tabindex="-1"></a><span class="fu">mtext</span>(<span class="at">side =</span> <span class="dv">2</span>, <span class="at">at =</span> <span class="fu">max</span>(y)<span class="sc">*</span><span class="fl">1.1</span>, <span class="at">text =</span> <span class="st">"a"</span>, <span class="at">las =</span> <span class="dv">2</span>, <span class="at">cex =</span> <span class="fl">1.2</span>, <span class="at">line =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(predt, <span class="st">"overall"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -637,15 +653,45 @@ tp_sum       0.124872256   0</code></pre>
 </div>
 </div>
 </div>
+<p>Contour plot</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(plotly)</span>
-<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">plot_ly</span>()</span>
-<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">add_surface</span>(p, <span class="at">x=</span><span class="dv">0</span><span class="sc">:</span><span class="dv">12</span>, <span class="at">y=</span><span class="sc">-</span><span class="dv">20</span><span class="sc">:</span><span class="dv">30</span>, <span class="at">z=</span>predt<span class="sc">$</span>matRRfit)</span>
-<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a><span class="fu">layout</span>(p, <span class="at">scene =</span> <span class="fu">list</span>(</span>
-<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">xaxis =</span> <span class="fu">list</span>(<span class="at">title =</span> <span class="st">"Lag"</span>),</span>
-<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">yaxis =</span> <span class="fu">list</span>(<span class="at">title =</span> <span class="st">"Temperature"</span>, <span class="at">range =</span> <span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">25</span>)),</span>
-<span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">zaxis =</span> <span class="fu">list</span>(<span class="at">title =</span> <span class="st">"Relative risk"</span>)</span>
-<span id="cb40-8"><a href="#cb40-8" aria-hidden="true" tabindex="-1"></a>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>nlag <span class="ot">&lt;-</span> n.lags</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> predt<span class="sc">$</span>predvar</span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, nlag, <span class="fl">0.25</span>)</span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>z <span class="ot">&lt;-</span> <span class="fu">t</span>(predt<span class="sc">$</span>matRRfit)</span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(RColorBrewer)</span>
+<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a>pal <span class="ot">&lt;-</span> <span class="fu">rev</span>(<span class="fu">brewer.pal</span>(<span class="dv">11</span>, <span class="st">"PRGn"</span>))</span>
+<span id="cb41-10"><a href="#cb41-10" aria-hidden="true" tabindex="-1"></a>levels <span class="ot">&lt;-</span> <span class="fu">pretty</span>(z, <span class="dv">20</span>)</span>
+<span id="cb41-11"><a href="#cb41-11" aria-hidden="true" tabindex="-1"></a>col1 <span class="ot">&lt;-</span> <span class="fu">colorRampPalette</span>(pal[<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>])</span>
+<span id="cb41-12"><a href="#cb41-12" aria-hidden="true" tabindex="-1"></a>col2 <span class="ot">&lt;-</span> <span class="fu">colorRampPalette</span>(pal[<span class="dv">6</span><span class="sc">:</span><span class="dv">11</span>])</span>
+<span id="cb41-13"><a href="#cb41-13" aria-hidden="true" tabindex="-1"></a>cols <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">col1</span>(<span class="fu">sum</span>(levels <span class="sc">&lt;</span> <span class="dv">1</span>)), <span class="fu">col2</span>(<span class="fu">sum</span>(levels <span class="sc">&gt;</span> <span class="dv">1</span>)))</span>
+<span id="cb41-14"><a href="#cb41-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-15"><a href="#cb41-15" aria-hidden="true" tabindex="-1"></a><span class="fu">filled.contour</span>(x,y,z,</span>
+<span id="cb41-16"><a href="#cb41-16" aria-hidden="true" tabindex="-1"></a>               <span class="at">xlab =</span> <span class="st">"Lag"</span>, <span class="at">ylab =</span> <span class="fu">expression</span>(<span class="fu">paste</span>(<span class="st">"Mean Temperature ("</span>,degree,<span class="st">"C)"</span>)), <span class="at">main =</span> <span class="st">""</span>,</span>
+<span id="cb41-17"><a href="#cb41-17" aria-hidden="true" tabindex="-1"></a>               <span class="at">col =</span> cols,<span class="at">levels =</span> levels,</span>
+<span id="cb41-18"><a href="#cb41-18" aria-hidden="true" tabindex="-1"></a>               <span class="at">plot.axes =</span> { <span class="fu">axis</span>(<span class="dv">1</span>, <span class="at">at =</span> <span class="dv">0</span><span class="sc">:</span>nlag, <span class="fu">c</span>(<span class="dv">0</span><span class="sc">:</span>nlag)) </span>
+<span id="cb41-19"><a href="#cb41-19" aria-hidden="true" tabindex="-1"></a>                 <span class="fu">axis</span>(<span class="dv">2</span>)})</span>
+<span id="cb41-20"><a href="#cb41-20" aria-hidden="true" tabindex="-1"></a><span class="fu">mtext</span>(<span class="at">side =</span> <span class="dv">2</span>, <span class="at">at =</span> <span class="fu">max</span>(y)<span class="sc">*</span><span class="fl">1.1</span>, <span class="at">text =</span> <span class="st">"a"</span>, <span class="at">las =</span> <span class="dv">2</span>, <span class="at">cex =</span> <span class="fl">1.2</span>, <span class="at">line =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="advanced_models_files/figure-html/unnamed-chunk-28-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(plotly)</span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">plot_ly</span>()</span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">add_surface</span>(p, <span class="at">x=</span><span class="dv">0</span><span class="sc">:</span><span class="dv">12</span>, <span class="at">y=</span><span class="sc">-</span><span class="dv">20</span><span class="sc">:</span><span class="dv">30</span>, <span class="at">z=</span>predt<span class="sc">$</span>matRRfit)</span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a><span class="fu">layout</span>(p, <span class="at">scene =</span> <span class="fu">list</span>(</span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">xaxis =</span> <span class="fu">list</span>(<span class="at">title =</span> <span class="st">"Lag"</span>),</span>
+<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">yaxis =</span> <span class="fu">list</span>(<span class="at">title =</span> <span class="st">"Temperature"</span>, <span class="at">range =</span> <span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">25</span>)),</span>
+<span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">zaxis =</span> <span class="fu">list</span>(<span class="at">title =</span> <span class="st">"Relative risk"</span>)</span>
+<span id="cb42-8"><a href="#cb42-8" aria-hidden="true" tabindex="-1"></a>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="closing-remarks" class="level2">

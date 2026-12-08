@@ -2,7 +2,7 @@
 title: "Principles of Bayesian statistics"
 subtitle: "Bayesian Modeling for Environmental Health Workshop"
 author: "Robbie M. Parks, Theo Rashid"
-date: "August 19 2026"
+date: "January 18 2027"
 format: html
 execute:
   freeze: auto

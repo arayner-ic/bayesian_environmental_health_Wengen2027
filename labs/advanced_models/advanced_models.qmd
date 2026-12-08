@@ -260,7 +260,7 @@ Your turn!
 Following the previous steps: 
 
 a. Modify the formula to add a spatially varying term for the rainfall. (HINT: don't forget to create a new ID)
-```{r echo = FALSE, eval = FALSE, warning=FALSE}
+```{r echo = TRUE, eval = FALSE, warning=FALSE}
 data_Brazil$id_space3 <- data_Brazil$id_space
 
 mod3 = cases ~ 1 + 
@@ -283,7 +283,7 @@ mod3 = cases ~ 1 +
 
 
 b. Run `INLA` with the updated formula.
-```{r echo = FALSE, eval = FALSE, warning=FALSE}
+```{r echo = TRUE, eval = FALSE, warning=FALSE}
 inla(formula = as.formula(mod3),
             data=data_Brazil,
             family="poisson",
@@ -305,6 +305,9 @@ inla(formula = as.formula(mod3),
 saveRDS(mod3_res, file = "data/mod3.rds")
 ```
 
+```{r, echo = FALSE, eval = TRUE}
+mod3_res <- readRDS("data/mod3.rds")
+```
 
 c. Extract the spatial varying rainfall and plot it together with the exceedance probability. What do you observe?
 ```{r echo = FALSE, eval = FALSE, warning=FALSE, fig.width=12}

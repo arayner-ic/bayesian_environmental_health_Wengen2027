@@ -2,7 +2,7 @@
 title: "Hierarchical modelling"
 subtitle: "Bayesian Modeling for Environmental Health Workshop"
 author: "Theo Rashid, Elizaveta Semenova, Robbie M. Parks"
-date: "August 19 2026"
+date: "January 19 2027"
 format: html
 ---
 

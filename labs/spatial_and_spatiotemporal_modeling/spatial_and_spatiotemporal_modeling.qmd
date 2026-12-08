@@ -2,7 +2,7 @@
 title: "Spatial and Spatio-temporal Modelling"
 subtitle: "Bayesian Modeling for Environmental Health Workshop"
 author: "Garyfallos Konstantinoudis"
-date: "August 20 2026"
+date: "January 19 2027"
 format: html
 ---
 
