@@ -1,0 +1,523 @@
+---
+title: "Hands-on tutorial: Excess mortality in Portugal"
+subtitle: "Bayesian Modeling for Environmental Health Workshop"
+author: "Garyfallos Konstantinoudis, Robbie M. Parks"
+date: "January 20 2027"
+format: html
+execute:
+  echo: false
+  eval: false
+---
+
+```{r, echo=FALSE, warning=FALSE, message=FALSE, eval=TRUE}
+library(here)
+library(tidyverse)
+library(nimble)
+library(bayesplot)
+library(posterior)
+library(hrbrthemes)
+library(sf)
+library(INLA)
+
+extrafont::loadfonts()
+theme_set(theme_ipsum())
+
+color_scheme_set(scheme = "viridis")
+
+set.seed(2)
+```
+
+## Goal of this computing lab session
+
+This goal of this lab is to use the INLA (and a bit of NIMBLE) to model and predict the excess deaths in 2025 in Portugal.
+
+## What's going to happen in this lab session?
+
+During this lab session, we will:
+
+1. Write different hierarchical models in `INLA`;
+2. Compare the different models; 
+3. Extract the different features of these models.
+4. Perform cross-validation and posterior predictive checks
+
+## Introduction
+The dataset of this paper was used to predict excess mortality in the Iberian peninsula during the 2025 blackout:
+
+Konstantinoudis G, Riou J. Excess mortality attributable to the 2025 Iberian Peninsula blackout. Nat Commun. 2026 Jul 20;17(1):8805. doi: 10.1038/s41467-026-75581-w. PMID: 42477331; PMCID: PMC13493769.
+
+The dataset contains number of deaths, population by date, age, sex and NUTSII region in Portugal during 2010-2025. For more information, you can explore the features of the data in the exploratory analysis. 
+
+## 1. Exploratory data analysis
+
+Let's load in the data.
+```{r echo=TRUE, eval=TRUE}
+# Mortality data
+dat <- readRDS(paste0("data/Data_PRT.rds"))
+dat <- dat[!is.na(dat$deaths),]
+glimpse(dat)
+```
+
+```{r echo=TRUE, eval=TRUE}
+shp <- read_sf("data/shp_PRT.shp")
+shp %>% dplyr::rename("NUTS_NAME" = "n2_L_20") -> shp
+shp$NUTS_NAME[shp$NUTS_NAME %in% "Centro (PT)"] <- "Centro"
+shp |> 
+  ggplot() + 
+  geom_sf(fill=NA) + 
+  theme_bw()
+```
+
+Q1.1: Plot the mortality time series in Alentejo for males older than 85 years:
+```{r}
+dat |> 
+  dplyr::filter(NUTSII %in% "Alentejo", age %in% "85+", sex %in% "male") |> 
+  ggplot(aes(x=date, y=deaths)) + 
+  geom_line() + 
+  theme_bw()
+```
+
+Q1.2: Add a new column to the dataset called `mort.rate` and calculate the mortality rate (deaths/population). Do a map plotting the mean mortality rate across the study period for females older than 85 years.
+```{r}
+dat <- 
+  dat |> 
+  dplyr::mutate(mort.rate = deaths/pop)
+
+
+mean.rate85f <- 
+  dat |> 
+  dplyr::filter(age %in% "85+", sex %in% "female") |> 
+  dplyr::group_by(NUTSII) |> 
+  dplyr::summarise(mort.rate = mean(mort.rate)*100000)
+
+
+shp |>
+  left_join(mean.rate85f, by = c("NUTS_NAME" = "NUTSII")) |> 
+  ggplot(aes(fill=mort.rate)) + 
+  geom_sf() + 
+  theme_bw() + 
+  scale_fill_viridis_c()
+
+```
+
+Q1.3: Do a spaghetti plot for total age, where the xaxis are the different weeks, y axis the mortality rate and the different colours are the NUTSII regions. 
+```{r}
+dat.tots.rate <- 
+  dat |> 
+  dplyr::group_by(date, NUTSII) |> 
+  dplyr::summarise(deaths = sum(deaths), 
+                   pop = sum(pop)) |> 
+  dplyr::mutate(mort.rate = deaths/pop*100000)
+
+dat.tots.rate |> 
+  ggplot() + 
+  geom_line(aes(x=date, y=mort.rate, group=NUTSII, col=NUTSII), alpha = 0.5) + 
+  theme_bw() + 
+  scale_color_viridis_d()
+
+```
+
+## 2. Model fit with INLA
+Q2.1: Prepare the data for the `inla()` call. (attach space, week, year and temperature ID in the dataset and create the neighboring matrix). For temperature use the function `inla.group()` with 30 categories. 
+```{r}
+# arrange shp
+shp <- shp %>% dplyr::filter(NUTS_NAME %in% (dat$NUTSII %>% unique()))
+shp$id.space <- shp$NUTS_NAME %>% as.factor() %>% as.numeric()
+shp <- shp %>% dplyr::arrange(id.space)
+
+W.nb <- spdep::poly2nb(shp)
+spdep::nb2INLA("data/W.adj", W.nb) 
+
+dat$space_id <- dat$NUTSII %>% as.factor() %>% as.numeric()
+dat$week_id <- dat$isoweek |> as.factor() |> as.numeric()
+dat$year_id <- dat$year |> as.factor() |> as.numeric()
+dat$temp_id <- inla.group(dat$temperature_lag0, n = 30)
+```
+
+Q2.2: Fit a  model in inla with `deaths` as the main outcome, `log(pop)` as an offset, an `iid` for year, a `bym2` for space, a `rw1` for week and a `rw2` for the temperature. Model age and sex as categorical variables. Use the default priors and sum-to-zero constraints for all the random effects (takes ~1 minute). 
+```{r}
+
+form <- 
+  deaths ~ 
+  1 + age + sex + 
+  offset(log(pop)) + 
+  # day of the week
+  f(year_id, model='iid', constr = TRUE) + 
+  # seasonality
+  f(week_id, model='rw1', constr = TRUE) + 
+  # temperature effect
+  f(temp_id, model='rw2', constr = TRUE) + 
+  # space
+  f(space_id, model='bym2', graph = "data/W.adj", constr = TRUE) 
+ 
+  
+ mod <- inla(as.formula(form), 
+                  data = dat, 
+                  family = "poisson", 
+                  verbose = FALSE, 
+                  control.compute=list(config = TRUE), 
+                  control.mode=list(restart=TRUE),
+                  num.threads = 1, 
+                  control.predictor = list(link = 1))
+```
+
+Q2.3: Check the model output: (i) access the summary of the fixed effects and interpret the effect of age. (ii) access the summary of the random effects and plot the effect of temperature (median and 95%CrI). 
+
+```{r}
+mod$summary.fixed
+
+mod$summary.random$temp_id |>
+  as.data.frame() |>
+  ggplot(aes(x = ID, y = `0.5quant`)) +
+  geom_ribbon(
+    aes(ymin = `0.025quant`, ymax = `0.975quant`),
+    alpha = 0.2
+  ) +
+  geom_line() +
+  theme_minimal(base_family = "sans")
+
+```
+
+Q2.4: Do a map of the median relative mortality risk and estimate the probability that this risk is larger than the average risk. Use the `marginals.random`, together with `inla.qmarginal()` and `inla.pmarginal()`.
+
+```{r}
+
+space_marginals <- mod$marginals.random$space_id
+
+
+# Posterior median spatial relative risk
+shp$rr <- sapply(
+  space_marginals[1:nrow(shp)], 
+  function(m) {
+    inla.qmarginal(0.5, inla.tmarginal(exp, m))
+  }
+)
+
+# Posterior probability that RR > 1
+shp$exc_prob <- sapply(
+  space_marginals[1:nrow(shp)],
+  function(m) {
+    1 - inla.pmarginal(
+      q = 0,
+      marginal = m
+    )
+  }
+)
+
+library(patchwork)
+(ggplot(data = shp) +
+  geom_sf(aes(fill=rr))  +
+  theme_minimal(base_family = "sans"))|
+  (ggplot(data = shp) +
+  geom_sf(aes(fill=exc_prob))  +
+  theme_minimal(base_family = "sans"))
+  
+
+```
+
+Q2.4: (Soft) Cross validation. In this question, you will assess the model’s predictive performance by leaving out all observations from 2025 and using the fitted model to predict them.
+
+1. Create a new column in `INLA` called truth, containing the observed values of deaths.
+2. Create a modified version of the `deaths` variable in which observations from 2025 are replaced with NA. INLA will then treat these observations as missing and generate posterior predictions for them.
+3. Fit the same model as in Q2.2 using this modified outcome variable.
+4. Compare the predictions for 2025 with the observed values by plotting the median predicted deaths against the corresponding values in truth. The posterior summaries of the fitted values are available in `summary.fitted.values`.
+
+What do you observe? Which other metrics could you use to assess model predictive performance and validity? Consider, for example, the mean absolute error, root mean squared error, correlation, prediction-interval coverage, and calibration.
+
+
+```{r}
+dat$truth <- dat$deaths
+dat$deaths[dat$year == "2025"] <- NA
+
+mod_pred <- inla(as.formula(form), 
+                data = dat, 
+                family = "poisson", 
+                verbose = FALSE, 
+                control.compute=list(config = TRUE), 
+                control.mode=list(restart=TRUE),
+                num.threads = 1, 
+                control.predictor = list(link = 1))
+
+
+data.frame(
+  truth = dat$truth[dat$year == "2025"],
+  med_pred = mod_pred$summary.fitted.values$`0.5quant`[dat$year == "2025"]
+) |> 
+  ggplot() + 
+  geom_point(aes(x=truth,y=med_pred)) + 
+  geom_abline(slope = 1, intercept = 0, col = "red") + 
+  ylim(c(0, 52)) + xlim(c(0, 52)) + 
+  theme_bw()
+
+
+
+```
+
+Q2.5 (HARD!): Posterior predictive checks: Estimate the median and 95% credible interval (CrI) of the posterior distribution of the weekly number of deaths across Portugal, and plot these estimates together with the observed number of deaths in each week. Use `inla.posterior.sample()` to obtain 200 joint posterior samples from the fitted model. For each posterior sample:
+
+1. Extract the fitted linear predictor for every observation;
+2. Transform it to the expected number of deaths using exp(linear predictor);
+3. Sum the fitted deaths across all observations within each week;
+4. Calculate the posterior median and 95% CrI of the resulting weekly totals.
+
+Compare these posterior summaries with the observed weekly number of deaths across Portugal. To get `inla.posterior.sample()` to work you need to have specified `control.compute = list(config = TRUE)` in Q2.2. The result of `inla.posterior.sample()` is a large list of length equal to the number of samples. Explore the elements of each sample, what do you think they are?
+
+```{r}
+sams <- inla.posterior.sample(result = mod, n = 200)
+
+# Identify the posterior samples of the linear predictor
+pred_names <- grep(
+  "^Predictor",
+  rownames(sams[[1]]$latent),
+  value = TRUE
+)
+
+LP <- do.call(
+  cbind,
+  lapply(
+    sams,
+    function(s) {
+      s$latent[pred_names, 1]
+    }
+  )
+)
+
+dim(LP)
+# nrow(dat) 200
+
+fitted_deaths <- exp(LP)
+
+week_levels <- sort(unique(dat$week_id))
+week_factor <- factor(dat$week_id, levels = week_levels)
+
+weekly_deaths <- sapply(
+  seq_len(ncol(fitted_deaths)),
+  function(j) {
+    tapply(
+      fitted_deaths[, j],
+      week_factor,
+      sum
+    )
+  }
+)
+
+weekly_deaths <- as.matrix(weekly_deaths)
+
+weekly_deaths_Q <- apply(
+  weekly_deaths,
+  1,
+  quantile,
+  probs = c(0.025, 0.5, 0.975),
+  na.rm = TRUE
+) |>
+  t() |>
+  as.data.frame()
+
+names(weekly_deaths_Q) <- c("lower", "median", "upper")
+weekly_deaths_Q$week_id <- week_levels
+
+# and plot
+ggplot() +
+  geom_ribbon(
+    data = weekly_deaths_Q,
+    aes(
+      x = week_id,
+      ymin = lower,
+      ymax = upper
+    ),
+    alpha = 0.4
+  ) +
+  geom_line(
+    data = weekly_deaths_Q,
+    aes(
+      x = week_id,
+      y = median
+    ),
+    linewidth = 0.8
+  ) +
+  geom_point(
+    data = 
+      dat |>
+      dplyr::group_by(week_id) |>
+      dplyr::summarise(
+        deaths = sum(deaths, na.rm = TRUE),
+        .groups = "drop"
+  ),
+    aes(
+      x = week_id,
+      y = deaths
+    ),
+    colour = "red",
+    size = 1.5
+  ) +
+  labs(
+    x = "Week",
+    y = "Number of deaths"
+  ) +
+  theme_minimal(base_family = "sans")
+
+
+```
+
+
+## 3. Model fit with NIMBLE
+
+Q3.1. Prepare the data for NIMBLE (data and constants). You can use the same IDs as INLA above, but age and sex need to be included as dummies. 
+
+```{r}
+# Ensure treatment coding: first level is the reference category
+dat$age <- factor(dat$age)
+dat$sex <- factor(dat$sex)
+
+age_matrix <- model.matrix(~ age, data = dat)[, -1, drop = FALSE]
+sex_matrix <- model.matrix(~ sex, data = dat)[, -1, drop = FALSE]
+
+n_age_dummy <- ncol(age_matrix)
+n_sex_dummy <- ncol(sex_matrix)
+
+# Spatial adjacency structure
+adj <- unlist(W.nb)
+weights <- rep(1, length(adj))
+num <- as.integer(vapply(W.nb, length, integer(1)))
+
+nimble_data <- list(
+  deaths = dat$deaths,
+  pop = dat$pop,
+  age_dummy = age_matrix,
+  sex_dummy = sex_matrix,
+  space_id = dat$space_id,
+  week_id = dat$week_id,
+  year_id = dat$year_id,
+  temp_id = dat$temp_id
+)
+
+nimble_constants <- list(
+  n_obs = nrow(dat),
+  n_space = length(num),
+  n_week = max(dat$week_id),
+  n_year = max(dat$year_id),
+  n_temp = length(dat$temp_id),
+  n_age_dummy = n_age_dummy,
+  n_sex_dummy = n_sex_dummy,
+  adj = adj,
+  weights = weights,
+  num = num
+)
+
+```
+
+
+Q3.2. Specify the hierarchical model in NIMBLE. (You can use the BYM or ICAR for space instead)
+
+```{r}
+code <- nimbleCode({
+
+  # Fixed effects
+  beta0 ~ dnorm(0, 0.001)
+
+  for (k in 1:n_age_dummy) {
+    beta_age[k] ~ dnorm(0, 0.001)
+  }
+
+  for (k in 1:n_sex_dummy) {
+    beta_sex[k] ~ dnorm(0, 0.001)
+  }
+
+  # Hyperparameters
+  tau_year ~ dgamma(1, 0.01)
+  tau_week ~ dgamma(1, 0.01)
+  tau_temp ~ dgamma(1, 0.01)
+  tau_space ~ dgamma(1, 0.01)
+  tau_space_iid ~ dgamma(1, 0.01)
+
+  # Structured spatial effect
+  spatial[1:n_space] ~ dcar_normal(
+    adj[1:length(adj)],
+    weights[1:length(weights)],
+    num[1:n_space],
+    tau_space,
+    zero_mean = 1
+  )
+
+  # Unstructured spatial effect
+  for (j in 1:n_space) {
+    space_iid_raw[j] ~ dnorm(0, tau_space_iid)
+  }
+
+  mean_space_iid <- sum(space_iid_raw[1:n_space]) / n_space
+
+  for (j in 1:n_space) {
+    space_iid[j] <- space_iid_raw[j] - mean_space_iid
+    space_effect[j] <- spatial[j] + space_iid[j]
+  }
+
+  # Year-specific iid effects
+  for (y in 1:n_year) {
+    year_raw[y] ~ dnorm(0, tau_year)
+  }
+
+  mean_year <- sum(year_raw[1:n_year]) / n_year
+
+  for (y in 1:n_year) {
+    year_effect[y] <- year_raw[y] - mean_year
+  }
+
+  # First-order random walk for week
+  week_raw[1] ~ dnorm(0, tau_week)
+
+  for (w in 2:n_week) {
+    week_raw[w] ~ dnorm(week_raw[w - 1], tau_week)
+  }
+
+  mean_week <- sum(week_raw[1:n_week]) / n_week
+
+  for (w in 1:n_week) {
+    week_effect[w] <- week_raw[w] - mean_week
+  }
+
+  # Second-order random walk for temperature
+  temp_raw[1] ~ dnorm(0, 0.001)
+  temp_raw[2] ~ dnorm(0, 0.001)
+
+  for (t in 3:n_temp) {
+    temp_raw[t] ~ dnorm(
+      2 * temp_raw[t - 1] - temp_raw[t - 2],
+      tau_temp
+    )
+  }
+
+  mean_temp <- sum(temp_raw[1:n_temp]) / n_temp
+
+  for (t in 1:n_temp) {
+    temp_effect[t] <- temp_raw[t] - mean_temp
+  }
+
+  # Poisson likelihood
+  for (i in 1:n_obs) {
+
+    log(mu[i]) <-
+      beta0 +
+      inprod(age_dummy[i, 1:n_age_dummy],
+             beta_age[1:n_age_dummy]) +
+      inprod(sex_dummy[i, 1:n_sex_dummy],
+             beta_sex[1:n_sex_dummy]) +
+      log(pop[i]) +
+      year_effect[year_id[i]] +
+      week_effect[week_id[i]] +
+      temp_effect[temp_id[i]] +
+      space_effect[space_id[i]]
+
+    deaths[i] ~ dpois(mu[i])
+  }
+})
+```
+
+
+
+## Closing remarks
+
+In this hands-on session, we used Bayesian hierarchical models to analyse mortality across Portugal. We began by exploring spatial and temporal patterns in the data, then fitted increasingly complex models in INLA, including age and sex effects, temporal trends, temperature effects, and spatial variation.
+
+We also used the fitted model to assess predictive performance through cross-validation and explored posterior predictive checks by reconstructing weekly deaths across Portugal. Finally, we specified the same model in NIMBLE.
+
+The models considered here could be extended in several ways—for example, by incorporating delayed or nonlinear temperature effects, modelling overdispersion, allowing spatial effects to vary over time, or extending the analysis to hospital admissions and other health outcomes. The central principle remains the same: hierarchical models allow us to combine information across regions, time periods, and population groups while propagating uncertainty through the analysis.
+
