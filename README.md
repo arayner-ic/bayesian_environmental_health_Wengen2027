@@ -1,9 +1,9 @@
-# Bayesian Modelling for Environmental Health Workshop 
+# Bayesian Modelling for Environmental Health Workshop
 # 18th Swiss Epidemiology Winter School in Wengen, Switzerland 2027
 
 ## Introduction
 
-GitHub repo through which we're developing and sharing materials for the Bayesian Modelling for Environmental Health Workshop, taking place in person during the 18th Swiss Epidemiology Winter School in Wengen, Switzerland 18th – 23rd January 2027. 
+GitHub repo through which we're developing and sharing materials for the Bayesian Modelling for Environmental Health Workshop, taking place in person during the 18th Swiss Epidemiology Winter School in Wengen, Switzerland 18th – 23rd January 2027.
 
 The material here builds from Columbia University's [SHARP: Bayesian Modeling for Environmental Health Workshop](https://github.com/sparklabnyc/sharp_bayesian_environmental_health_2026).
 
@@ -67,7 +67,7 @@ Run `pre-commit install` to install the hooks. You now won't be able to commit u
 
 ### Working on `Linux`
 
-When working on a Linux machine (This includes setting up a Posit Cloud project) you need to manually set the correct `R-INLA` binary for your distribution. Run `source("setup.R")` instead of `renv::restore()`, this script automatically restores the renv and sets the `R-INLA` binary for your Linux distribution. If the short test fit fails, you may need to check your OS type and set interactively via `INLA::inla.binary.install()` (or `INLA::inla.binary.install(os = "Ubuntu-22.04")` where `INLA::inla.binary.install(list.only = TRUE)` provides all possible options). For more details, see the [docs](https://www.r-inla.org/download/?googsrc=ai-uk).
+When working on a Linux machine (This includes setting up a Posit Cloud project) you need to manually set the correct `R-INLA` binary for your distribution. Run `source("setup.R")` instead of `renv::restore()`, this script automatically restores the renv and sets the `R-INLA` binary for your Linux distribution. If the short test fit fails, you may need to check your OS type and set interactively via `INLA::inla.binary.install()` (or `INLA::inla.binary.install(os = "Ubuntu-22.04")`). For more details, see the [docs](https://www.r-inla.org/download).
 
 ### Using `Quarto` for presentations
 
