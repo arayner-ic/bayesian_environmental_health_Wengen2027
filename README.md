@@ -63,7 +63,9 @@ Run `pre-commit install` to install the hooks. You now won't be able to commit u
 
 ### Using `renv`
 
-`renv` maintains consistency between users' `R` environments. Run `renv::restore()` and the environment will be downloaded into the repository based on the `renv.lock` file. If you want to add a packages to the lockfile, install the package and then run `renv::snapshot()`. On a Linux machine (e.g. setting up the Posit Cloud project), run `source("setup.R")` instead of `renv::restore()`: it also installs the `R-INLA` binary for your Linux distribution and finishes with a short test fit. For more details, see the [docs](https://rstudio.github.io/renv/articles/renv.html).
+`renv` maintains consistency between users' `R` environments. Run `renv::restore()` and the environment will be downloaded into the repository based on the `renv.lock` file. If you want to add a packages to the lockfile, install the package and then run `renv::snapshot()`. 
+
+When working on a Linux machine (This includes setting up a Posit Cloud project), run `source("setup.R")` instead of `renv::restore()`, it also installs the `R-INLA` binary for your Linux distribution and finishes with a short test fit. For more details, see the [docs](https://rstudio.github.io/renv/articles/renv.html).
 
 ### Using `Quarto` for presentations
 
