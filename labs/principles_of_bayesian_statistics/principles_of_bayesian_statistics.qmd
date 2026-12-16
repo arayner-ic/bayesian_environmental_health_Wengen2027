@@ -92,7 +92,7 @@ df <- tibble(y = y, x1 = x1, x2 = x2, x3 = x3)
 df |> head()
 ```
 
-What does equivalent frequentist model output look like for reference? 
+What does equivalent frequentist model output look like for reference?
 
 By the way, what's the interpretation of the 95% CI in this frequentist world?
 ```{r}
@@ -136,9 +136,9 @@ If all four chains end up in the same place, that is good evidence the sampler h
 ```{r}
 inits <- list(
   list(alpha = -1, beta1 = -1, beta2 = -1, beta3 = -1, sigma = 0.5),
-  list(alpha =  0, beta1 =  0, beta2 =  0, beta3 =  0, sigma = 1),
-  list(alpha =  1, beta1 =  1, beta2 =  1, beta3 =  1, sigma = 2),
-  list(alpha =  2, beta1 = -2, beta2 =  2, beta3 = -2, sigma = 3)
+  list(alpha = 0, beta1 = 0, beta2 = 0, beta3 = 0, sigma = 1),
+  list(alpha = 1, beta1 = 1, beta2 = 1, beta3 = 1, sigma = 2),
+  list(alpha = 2, beta1 = -2, beta2 = 2, beta3 = -2, sigma = 3)
 )
 ```
 
@@ -159,7 +159,7 @@ nimbleMCMC_samples_initial <- nimbleMCMC(
   inits = inits,
   niter = 2000, # run 2000 samples per chain
   nchains = 4, # four chains, one per set of initial values
-  setSeed = c(1,2,3,4),
+  setSeed = c(1, 2, 3, 4),
   samplesAsCodaMCMC = TRUE,
   progressBar = FALSE
 )
@@ -240,7 +240,7 @@ nimbleMCMC_samples_burnin <- nimbleMCMC(
   niter = 2000, # collect 2000 samples per chain
   nburnin = 1000, # burn in for 1000 iterations
   nchains = 4, # four chains, one per set of initial values
-  setSeed = c(1,2,3,4),
+  setSeed = c(1, 2, 3, 4),
   samplesAsCodaMCMC = TRUE,
   progressBar = FALSE
 )
@@ -291,7 +291,7 @@ code_conjugate_sigma <- nimbleCode({
   beta2 ~ dnorm(0, sd = 100) # prior for beta2
   beta3 ~ dnorm(0, sd = 100) # prior for beta3
   sigma2 ~ dinvgamma(shape = 0.01, scale = 0.01) # prior on the variance this time
-  
+
   sigma <- sqrt(sigma2) # recover the standard deviation for comparability
 
   # regression formula
@@ -308,9 +308,9 @@ Initial values again, this time squared versions of the ones we used before so t
 ```{r}
 inits_conjugate_sigma <- list(
   list(alpha = -1, beta1 = -1, beta2 = -1, beta3 = -1, sigma2 = 0.25),
-  list(alpha =  0, beta1 =  0, beta2 =  0, beta3 =  0, sigma2 = 1),
-  list(alpha =  1, beta1 =  1, beta2 =  1, beta3 =  1, sigma2 = 4),
-  list(alpha =  2, beta1 = -2, beta2 =  2, beta3 = -2, sigma2 = 9)
+  list(alpha = 0, beta1 = 0, beta2 = 0, beta3 = 0, sigma2 = 1),
+  list(alpha = 1, beta1 = 1, beta2 = 1, beta3 = 1, sigma2 = 4),
+  list(alpha = 2, beta1 = -2, beta2 = 2, beta3 = -2, sigma2 = 9)
 )
 ```
 
@@ -333,7 +333,7 @@ nimbleMCMC_samples_conjugate_sigma <- nimbleMCMC(
   niter = 2000,
   nburnin = 1000,
   nchains = 4,
-  setSeed = c(1,2,3,4),
+  setSeed = c(1, 2, 3, 4),
   samplesAsCodaMCMC = TRUE,
   progressBar = FALSE
 )
@@ -388,7 +388,7 @@ nimbleMCMC_samples_worse_priors <- nimbleMCMC(
   niter = 2000,
   nburnin = 1000,
   nchains = 4,
-  setSeed = c(1,2,3,4),
+  setSeed = c(1, 2, 3, 4),
   samplesAsCodaMCMC = TRUE,
   progressBar = FALSE
 )
@@ -454,7 +454,7 @@ nimbleMCMC_samples_beta12_diff <- nimbleMCMC(
   niter = 2000,
   nburnin = 1000,
   nchains = 4,
-  setSeed = c(1,2,3,4),
+  setSeed = c(1, 2, 3, 4),
   samplesAsCodaMCMC = TRUE,
   progressBar = FALSE
 )
@@ -564,9 +564,9 @@ Set initial values for MCMC samples, one set per chain.
 ```{r}
 inits <- list(
   list(alpha = -1, beta1 = -1, beta2 = -1, beta3 = -1),
-  list(alpha =  0, beta1 =  0, beta2 =  0, beta3 =  0),
-  list(alpha =  1, beta1 =  1, beta2 =  1, beta3 =  1),
-  list(alpha =  2, beta1 = -2, beta2 =  2, beta3 = -2)
+  list(alpha = 0, beta1 = 0, beta2 = 0, beta3 = 0),
+  list(alpha = 1, beta1 = 1, beta2 = 1, beta3 = 1),
+  list(alpha = 2, beta1 = -2, beta2 = 2, beta3 = -2)
 )
 ```
 
@@ -588,7 +588,7 @@ nimbleMCMC_samples_binomial <- nimbleMCMC(
   niter = 2000,
   nburnin = 1000,
   nchains = 4,
-  setSeed = c(1,2,3,4),
+  setSeed = c(1, 2, 3, 4),
   samplesAsCodaMCMC = TRUE,
   progressBar = FALSE
 )
@@ -687,9 +687,9 @@ Set initial values for MCMC samples, one set per chain
 ```{r}
 inits <- list(
   list(alpha = -1, beta1 = -1, beta2 = -1, beta3 = -1),
-  list(alpha =  0, beta1 =  0, beta2 =  0, beta3 =  0),
-  list(alpha =  1, beta1 =  1, beta2 =  1, beta3 =  1),
-  list(alpha =  2, beta1 = -2, beta2 =  2, beta3 = -2)
+  list(alpha = 0, beta1 = 0, beta2 = 0, beta3 = 0),
+  list(alpha = 1, beta1 = 1, beta2 = 1, beta3 = 1),
+  list(alpha = 2, beta1 = -2, beta2 = 2, beta3 = -2)
 )
 ```
 
@@ -710,7 +710,7 @@ nimbleMCMC_samples_poisson <- nimbleMCMC(
   niter = 2000,
   nburnin = 1000,
   nchains = 4,
-  setSeed = c(1,2,3,4),
+  setSeed = c(1, 2, 3, 4),
   samplesAsCodaMCMC = TRUE,
   progressBar = FALSE
 )

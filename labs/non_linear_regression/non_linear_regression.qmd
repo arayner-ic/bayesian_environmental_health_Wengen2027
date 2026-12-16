@@ -101,14 +101,13 @@ We will first write the model in `NIMBLE`.
 
 ```{r eval=TRUE, echo = TRUE}
 Model1_ecoCode <- nimbleCode({
-  
   # likelihood
   for (i in 1:N) {
     O[i] ~ dpois(mu[i]) # Poisson likelihood for observed counts
-    log(mu[i]) <- log(E[i]) + alpha +  inprod(beta[], X[i, ])
+    log(mu[i]) <- log(E[i]) + alpha + inprod(beta[], X[i, ])
     # the inprod is equivalent to beta[1]*X1[i] + beta[2]*X2[i] + beta[3]*X32[i] + beta[4]*X33[i] + beta[5]*X34[i] + beta[6]*X35[i]
   }
-  
+
   # priors
   alpha ~ dflat() # vague prior (Unif(-inf, +inf))
   overallRR <- exp(alpha) # overall RR across study region
@@ -178,7 +177,7 @@ Set these before running `NIMBLE`.
 Call this object `parameters_to_monitor`.
 
 ```{r}
-parameters_to_monitor <- c("overallRR",  "beta", "RR.beta", "alpha", "RR.beta1_1NO2")
+parameters_to_monitor <- c("overallRR", "beta", "RR.beta", "alpha", "RR.beta1_1NO2")
 ```
 
 Run the MCMC simulations using the function `nimbleMCMC()`.
@@ -262,19 +261,21 @@ model1$summary$all.chains[paste0("RR.beta1_1NO2"), c("Median", "95%CI_low", "95%
 
 ## 2. Categorical transformation
 
-We now transform the continuous NO2 to a categorical variable to allow for some flexibility in the trend. 
+We now transform the continuous NO2 to a categorical variable to allow for some flexibility in the trend.
 ```{r warning = FALSE}
 # check the distribution
-ggplot() + 
+ggplot() +
   geom_histogram(data = data_england, aes(x = NO2))
 
 # use quintiles
-data_england$NO2cat <- 
-  cut(data_england$NO2, breaks = quantile(data_england$NO2, probs = seq(from = 0, to = 1, by = 0.2)), 
-      labels = paste0("Q", 1:5), include.lowest = TRUE)
+data_england$NO2cat <-
+  cut(data_england$NO2,
+    breaks = quantile(data_england$NO2, probs = seq(from = 0, to = 1, by = 0.2)),
+    labels = paste0("Q", 1:5), include.lowest = TRUE
+  )
 
 # create the dummy variable
-data_england <- 
+data_england <-
   data_england |>
   mutate(NO2cat = as_factor(NO2cat)) |>
   mutate(as.data.frame(model.matrix(~ 0 + NO2cat, data = pick(everything()))))
@@ -301,23 +302,22 @@ Model2_ecoCode <- nimbleCode({
     O[i] ~ dpois(mu[i]) # Poisson likelihood for observed counts
     log(mu[i]) <- log(E[i]) + alpha + inprod(beta[], X[i, ])
   }
-  
+
   # priors
-  alpha ~ dflat() 
-  overallRR <- exp(alpha) 
+  alpha ~ dflat()
+  overallRR <- exp(alpha)
 
   for (j in 1:K) {
     beta[j] ~ dnorm(0, tau = 1)
     RR.beta[j] <- exp(beta[j])
   }
-
 })
 ```
 
-Create data object as required for `NIMBLE`, this time we need to replace `Xmat` as it includes the dummy variables for NO2. We also need to update constants, as K is now different. 
+Create data object as required for `NIMBLE`, this time we need to replace `Xmat` as it includes the dummy variables for NO2. We also need to update constants, as K is now different.
 
 ```{r eval=TRUE}
-K = ncol(Xmat)
+K <- ncol(Xmat)
 
 # Format the data for NIMBLE in a list
 covid_data <- list(
@@ -330,7 +330,6 @@ covid_constants <- list(
   N = n.LTLA, # number of data points
   E = data_england$expectd # expected number of deaths
 )
-
 ```
 
 Create the initial values for ALL the unknown parameters (Note this is the same as before, as it only depends on K):
@@ -414,8 +413,9 @@ model2eco.sim$summary$all.chains[paste0("RR.beta[", 1:K, "]"), ] |>
   as_tibble() |>
   select(Median, `95%CI_low`, `95%CI_upp`) |>
   mutate(
-    covariate = factor(c(paste0("NO2_", 2:5), "ICU", paste0("IMD", 2:5)), 
-                       levels = c(paste0("NO2_", 2:5), "ICU", paste0("IMD", 2:5)))
+    covariate = factor(c(paste0("NO2_", 2:5), "ICU", paste0("IMD", 2:5)),
+      levels = c(paste0("NO2_", 2:5), "ICU", paste0("IMD", 2:5))
+    )
   ) -> cov.eff
 
 cov.eff |> head()
@@ -439,9 +439,9 @@ Model3_ecoCode <- nimbleCode({
   # likelihood
   for (i in 1:N) {
     O[i] ~ dpois(mu[i]) # Poisson likelihood for observed counts
-    log(mu[i]) <- log(E[i]) + alpha + inprod(beta[], X[i, ]) 
+    log(mu[i]) <- log(E[i]) + alpha + inprod(beta[], X[i, ])
   }
-  
+
   # priors
   alpha ~ dflat() # vague prior (Unif(-inf, +inf))
   overallRR <- exp(alpha) # overall RR across study region
@@ -449,17 +449,16 @@ Model3_ecoCode <- nimbleCode({
   for (j in 1:K) {
     beta[j] ~ dnorm(0, tau = 1)
   }
-
 })
 ```
 
-Define the basis function for NO2. We will use natural splines with 2 knots. There is no uniform way of selecting knots, you want to put them somewhere in the lower and upper tail, to capture the whole distribution. 
+Define the basis function for NO2. We will use natural splines with 2 knots. There is no uniform way of selecting knots, you want to put them somewhere in the lower and upper tail, to capture the whole distribution.
 ```{r warning = FALSE}
-ggplot() + 
+ggplot() +
   geom_histogram(data = data_england, aes(x = NO2))
 
-#X_basis <- splines::ns(data_england$NO2, knots = c(10, 20))
-#head(X_basis)
+# X_basis <- splines::ns(data_england$NO2, knots = c(10, 20))
+# head(X_basis)
 ```
 
 You can also visualise the basis function:
@@ -469,14 +468,13 @@ colnames(X_basis) <- paste0("X", 1:3)
 head(X_basis)
 
 data.frame(
-  X = rep(data_england$NO2, times = 3), 
+  X = rep(data_england$NO2, times = 3),
   type = rep(paste0("basis_", 1:3), each = nrow(X_basis)),
-  basis = c(X_basis[,1], X_basis[,2], X_basis[,3])
-) %>% 
-  ggplot() + 
-  geom_line(aes(x = X, y = basis)) + 
+  basis = c(X_basis[, 1], X_basis[, 2], X_basis[, 3])
+) %>%
+  ggplot() +
+  geom_line(aes(x = X, y = basis)) +
   facet_grid(cols = vars(type))
-
 ```
 
 Create data object as required for `NIMBLE`, this time processing the $NO_2$ data to be used in a non-linear model:
@@ -504,8 +502,7 @@ K <- ncol(Xmat)
 covid_constants <- list(
   N = n.LTLA,
   K = K, # number of covariates
-  E = data_england$expectd 
-
+  E = data_england$expectd
 )
 ```
 
@@ -581,12 +578,13 @@ mcmc_trace(model3eco.sim$samples, pars = c("alpha", paste0("beta[", 1:K, "]")))
 Plot the non-linear $NO_2$ association
 ```{r warning=FALSE, message=FALSE}
 # The samples of the coeficients of the basis function
-X_coef_basis <-model3eco.sim$samples[,c("beta[6]", "beta[7]", "beta[8]")] %>% as.matrix()
+X_coef_basis <- model3eco.sim$samples[, c("beta[6]", "beta[7]", "beta[8]")] %>% as.matrix()
 dim(X_coef_basis)
 
 # create a grid based on percentiles to plot
-no2_grid <- quantile(data_england$NO2, 
-                     probs = seq(from = 0.01, to = 0.99, by = 0.01))
+no2_grid <- quantile(data_england$NO2,
+  probs = seq(from = 0.01, to = 0.99, by = 0.01)
+)
 
 # use the basis function parametrisation for the grid
 X_basis_pred <- splines::ns(no2_grid, knots = c(10, 20))
@@ -594,35 +592,42 @@ dim(X_basis_pred)
 
 # Apply the basis function to the samples of the coefficients of the basis function
 samples2plot <- X_coef_basis %*% t(X_basis_pred)
-head(samples2plot[,1:10])
+head(samples2plot[, 1:10])
 
 samples2plot <- exp(samples2plot)
 
 # lets plot 100 samples, together with their mean
-samples2plot <- samples2plot[1:100,]
+samples2plot <- samples2plot[1:100, ]
 samples2plot <- samples2plot %>% as.data.frame()
 samples2plot$sample <- 1:100
 
-data_long <- tidyr::gather(samples2plot, 
-                           no2, RR, `1%`:`99%`, factor_key=TRUE)
+data_long <- tidyr::gather(samples2plot,
+  no2, RR, `1%`:`99%`,
+  factor_key = TRUE
+)
 no2_grid_dat <- as.data.frame(no2_grid)
 no2_grid_dat$no2 <- rownames(no2_grid_dat)
 
 data_long <- left_join(data_long, no2_grid_dat)
 
 # and the mean:
-data_mean <- data_long %>% group_by(sample, no2_grid) %>% mutate(RR=mean(RR))
+data_mean <- data_long %>%
+  group_by(sample, no2_grid) %>%
+  mutate(RR = mean(RR))
 
-ggplot() + 
-  geom_line(data = data_long, 
-            aes(x=no2_grid, y=RR, group = sample), col = "grey", alpha = 0.5) + 
-  geom_line(data = data_long %>% dplyr::group_by(no2_grid) %>% summarise(RR=mean(RR)), 
-            aes(x=no2_grid, y=RR), lwd = 1)
-
+ggplot() +
+  geom_line(
+    data = data_long,
+    aes(x = no2_grid, y = RR, group = sample), col = "grey", alpha = 0.5
+  ) +
+  geom_line(
+    data = data_long %>% dplyr::group_by(no2_grid) %>% summarise(RR = mean(RR)),
+    aes(x = no2_grid, y = RR), lwd = 1
+  )
 ```
 
 ## Homework
-Expand the model developed on Section 2, to incorporate ICU categories. HINT: Use quintiles and do not forget to exclude one of the categories, based on what you want to have a baseline. 
+Expand the model developed on Section 2, to incorporate ICU categories. HINT: Use quintiles and do not forget to exclude one of the categories, based on what you want to have a baseline.
 
 
 ## Closing remarks
@@ -632,4 +637,3 @@ We fitted several models, with either linear or non-linear models.
 We reported evidence of an increased COVID-19 mortality for increasing levels of NO$_2$.
 
 It should be noted that this model is not fully adjusted, and that the actual analysis from the paper was at a higher resolution and with full adjustment by potential confounders via covariates. The data from that paper is sensitive and cannot be shared publicly. Nevertheless, this lab shows the basic mechanics of how to create linear and non-linear exposure-response analyses in a Bayesian framework.
-

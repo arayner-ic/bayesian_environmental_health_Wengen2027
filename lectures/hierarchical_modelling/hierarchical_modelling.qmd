@@ -20,8 +20,8 @@ format:
     preview-links: auto
     logo: "assets/bmeh_normal.png"
     theme: [default, ../../assets/style.scss]
-editor: 
-  markdown: 
+editor:
+  markdown:
     wrap: 72
 ---
 
@@ -356,7 +356,7 @@ $$
     $\sigma^2_\phi$ is the variance of these effects.
 -   This allows us to capture individual-level variability while still
     accounting for regional effects.
-      
+
 ## Two-level IID hierarchical model {.smaller}
 
 - A natural extension: data measured **repeatedly over time** within **multiple areas**.

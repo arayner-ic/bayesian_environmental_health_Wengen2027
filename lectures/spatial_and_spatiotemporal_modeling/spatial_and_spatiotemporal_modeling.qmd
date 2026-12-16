@@ -20,8 +20,8 @@ format:
     preview-links: auto
     logo: "assets/bmeh_normal.png"
     theme: [default, ../../assets/style.scss]
-editor: 
-  markdown: 
+editor:
+  markdown:
     wrap: 72
 ---
 

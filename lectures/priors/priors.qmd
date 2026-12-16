@@ -20,8 +20,8 @@ format:
     preview-links: auto
     logo: "assets/bmeh_normal.png"
     theme: [default, ../../assets/style.scss]
-editor: 
-  markdown: 
+editor:
+  markdown:
     wrap: 72
 ---
 
@@ -78,9 +78,9 @@ $$
 p(\theta \mid y) \propto p(y \mid \theta)p(\theta)
 $$
 
-- $p(\theta)$: prior distribution  
-- $p(y \mid \theta)$: likelihood  
-- $p(\theta \mid y)$: posterior distribution  
+- $p(\theta)$: prior distribution
+- $p(y \mid \theta)$: likelihood
+- $p(\theta \mid y)$: posterior distribution
 
 The posterior combines prior information with information from the observed data.
 
@@ -111,7 +111,7 @@ Some of the most commonly discussed classes are:
 - Jeffreys priors
 - vague or noninformative priors
 - informative priors
-::: 
+:::
 
 ## Conjugate priors
 
@@ -577,7 +577,7 @@ Variance priors should be scientifically interpretable, not chosen only for conv
   - pooling
   - smoothness
   - model complexity
-  
+
 ## Key messages and next step
 
 ### Good practice
@@ -586,7 +586,7 @@ Variance priors should be scientifically interpretable, not chosen only for conv
 - respect parameter constraints, such as positivity
 - use prior predictive thinking
 - assess sensitivity to alternative reasonable priors
-::: 
+:::
 
 # Getting ready for the lab
 

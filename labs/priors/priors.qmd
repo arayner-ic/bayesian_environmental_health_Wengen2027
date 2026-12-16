@@ -3,7 +3,7 @@ title: "Priors in Bayesian Environmental Health Models"
 subtitle: "Bayesian Modeling for Environmental Health Workshop"
 author: "Garyfallos Konstantinoudis"
 date: "January 18 2027"
-format: html 
+format: html
 
 ---
 
@@ -100,7 +100,7 @@ airpoll_code <- nimbleCode({
   }
 
   alpha ~ dnorm(0, sd = 100)
-  beta  ~ dnorm(beta_mean, sd = beta_sd)
+  beta ~ dnorm(beta_mean, sd = beta_sd)
 })
 ```
 
@@ -116,7 +116,6 @@ We compare:
 fit_nimble_model <- function(beta_mean, beta_sd,
                              niter = 12000, nburnin = 2000, nthin = 10,
                              nchains = 2, seed = 2) {
-
   constants <- list(
     n = n,
     x = x,
@@ -161,19 +160,19 @@ fit_nimble_model <- function(beta_mean, beta_sd,
 ```
 
 ```{r eval=FALSE}
-fit_diffuse <- fit_nimble_model(beta_mean = 0,    beta_sd = 0.5,   seed = 11)
-fit_weak    <- fit_nimble_model(beta_mean = 0,    beta_sd = 0.1,   seed = 12)
-fit_info    <- fit_nimble_model(beta_mean = 0.01, beta_sd = 0.005, seed = 13)
+fit_diffuse <- fit_nimble_model(beta_mean = 0, beta_sd = 0.5, seed = 11)
+fit_weak <- fit_nimble_model(beta_mean = 0, beta_sd = 0.1, seed = 12)
+fit_info <- fit_nimble_model(beta_mean = 0.01, beta_sd = 0.005, seed = 13)
 
-saveRDS(fit_diffuse, here::here('labs','priors','model_fits',"fit_diffuse.rds"))
-saveRDS(fit_weak, here::here('labs','priors','model_fits',"fit_weak.rds"))
-saveRDS(fit_info, here::here('labs','priors','model_fits',"fit_info.rds"))
+saveRDS(fit_diffuse, here::here("labs", "priors", "model_fits", "fit_diffuse.rds"))
+saveRDS(fit_weak, here::here("labs", "priors", "model_fits", "fit_weak.rds"))
+saveRDS(fit_info, here::here("labs", "priors", "model_fits", "fit_info.rds"))
 ```
 
 ```{r echo = FALSE}
-fit_diffuse <- readRDS(here::here('labs','priors','model_fits',"fit_diffuse.rds"))
-fit_weak    <- readRDS(here::here('labs','priors','model_fits',"fit_weak.rds"))
-fit_info    <- readRDS(here::here('labs','priors','model_fits',"fit_info.rds"))
+fit_diffuse <- readRDS(here::here("labs", "priors", "model_fits", "fit_diffuse.rds"))
+fit_weak <- readRDS(here::here("labs", "priors", "model_fits", "fit_weak.rds"))
+fit_info <- readRDS(here::here("labs", "priors", "model_fits", "fit_info.rds"))
 ```
 
 ### Posterior summaries
@@ -198,8 +197,8 @@ mcmc_trace(fit_info$samples, pars = "beta")
 
 ```{r}
 beta_diffuse <- as.matrix(fit_diffuse$samples)[, "beta"]
-beta_weak    <- as.matrix(fit_weak$samples)[, "beta"]
-beta_info    <- as.matrix(fit_info$samples)[, "beta"]
+beta_weak <- as.matrix(fit_weak$samples)[, "beta"]
+beta_info <- as.matrix(fit_info$samples)[, "beta"]
 ```
 
 ### Compare prior and posterior distributions
@@ -210,7 +209,6 @@ setxlim <- c(setxlim[1] - 0.01, setxlim[2] + 0.01)
 
 make_density_df <- function(samples, mean_prior, sd_prior, label,
                             xlim = setxlim, n_grid = 500) {
-
   grid <- seq(xlim[1], xlim[2], length.out = n_grid)
 
   prior_df <- data.frame(
@@ -233,16 +231,16 @@ make_density_df <- function(samples, mean_prior, sd_prior, label,
 }
 
 plot_df_o3 <- bind_rows(
-  make_density_df(beta_diffuse, mean_prior = 0,    sd_prior = 0.5,   label = "Diffuse"),
-  make_density_df(beta_weak,    mean_prior = 0,    sd_prior = 0.1,   label = "Weakly informative"),
-  make_density_df(beta_info,    mean_prior = 0.01, sd_prior = 0.005, label = "Informative")
+  make_density_df(beta_diffuse, mean_prior = 0, sd_prior = 0.5, label = "Diffuse"),
+  make_density_df(beta_weak, mean_prior = 0, sd_prior = 0.1, label = "Weakly informative"),
+  make_density_df(beta_info, mean_prior = 0.01, sd_prior = 0.005, label = "Informative")
 )
 ```
 
 ```{r}
 ggplot(plot_df_o3, aes(x = beta, y = density, color = prior_type)) +
   geom_line(linewidth = 1, alpha = 0.6) +
-  facet_wrap(~ distribution, scales = "free_y", ncol = 2) +
+  facet_wrap(~distribution, scales = "free_y", ncol = 2) +
   scale_color_manual(values = c(
     "Diffuse" = "#E69F00",
     "Weakly informative" = "#0072B2",
@@ -308,9 +306,9 @@ dat_summer <- dat2 %>%
   select(date, death, temp) %>%
   na.omit()
 
-y2   <- dat_summer$death
+y2 <- dat_summer$death
 temp <- dat_summer$temp
-n2   <- length(y2)
+n2 <- length(y2)
 
 glimpse(dat_summer)
 summary(dat_summer)
@@ -327,8 +325,8 @@ threshold_code_unif <- nimbleCode({
   }
 
   alpha ~ dnorm(0, sd = 100)
-  beta  ~ dnorm(0, sd = 0.1)
-  psi   ~ dunif(psi_lower, psi_upper)
+  beta ~ dnorm(0, sd = 0.1)
+  psi ~ dunif(psi_lower, psi_upper)
 })
 ```
 
@@ -347,7 +345,6 @@ fit_threshold_uniform <- function(psi_lower, psi_upper,
                                   nthin = 10,
                                   nchains = 2,
                                   seed = 2) {
-
   constants <- list(
     n2 = n2,
     temp = temp,
@@ -395,18 +392,18 @@ fit_threshold_uniform <- function(psi_lower, psi_upper,
 
 ```{r eval=FALSE}
 fit_psi_broad <- fit_threshold_uniform(psi_lower = 20, psi_upper = 35, seed = 21)
-fit_psi_low   <- fit_threshold_uniform(psi_lower = 24, psi_upper = 28, seed = 22)
-fit_psi_high  <- fit_threshold_uniform(psi_lower = 29, psi_upper = 31, seed = 23)
+fit_psi_low <- fit_threshold_uniform(psi_lower = 24, psi_upper = 28, seed = 22)
+fit_psi_high <- fit_threshold_uniform(psi_lower = 29, psi_upper = 31, seed = 23)
 
-saveRDS(fit_psi_broad, here::here('labs','priors','model_fits',"fit_psi_broad.rds"))
-saveRDS(fit_psi_low,   here::here('labs','priors','model_fits',"fit_psi_low.rds"))
-saveRDS(fit_psi_high,  here::here('labs','priors','model_fits',"fit_psi_high.rds"))
+saveRDS(fit_psi_broad, here::here("labs", "priors", "model_fits", "fit_psi_broad.rds"))
+saveRDS(fit_psi_low, here::here("labs", "priors", "model_fits", "fit_psi_low.rds"))
+saveRDS(fit_psi_high, here::here("labs", "priors", "model_fits", "fit_psi_high.rds"))
 ```
 
 ```{r echo = FALSE}
-fit_psi_broad <- readRDS(here::here('labs','priors','model_fits',"fit_psi_broad.rds"))
-fit_psi_low   <- readRDS(here::here('labs','priors','model_fits',"fit_psi_low.rds"))
-fit_psi_high  <- readRDS(here::here('labs','priors','model_fits',"fit_psi_high.rds"))
+fit_psi_broad <- readRDS(here::here("labs", "priors", "model_fits", "fit_psi_broad.rds"))
+fit_psi_low <- readRDS(here::here("labs", "priors", "model_fits", "fit_psi_low.rds"))
+fit_psi_high <- readRDS(here::here("labs", "priors", "model_fits", "fit_psi_high.rds"))
 ```
 
 ### Diagnostics
@@ -415,27 +412,25 @@ Threshold models can mix more slowly than simple regression models, so it is use
 
 
 ```{r}
-
 mcmc_trace(fit_psi_broad$samples, pars = c("beta", "psi"))
 mcmc_trace(fit_psi_low$samples, pars = c("beta", "psi"))
 mcmc_trace(fit_psi_high$samples, pars = c("beta", "psi"))
-
 ```
 
 ### Extract posterior samples
 
 ```{r}
 samp_broad <- as.matrix(fit_psi_broad$samples)
-samp_low   <- as.matrix(fit_psi_low$samples)
-samp_high  <- as.matrix(fit_psi_high$samples)
+samp_low <- as.matrix(fit_psi_low$samples)
+samp_high <- as.matrix(fit_psi_high$samples)
 
-psi_broad  <- samp_broad[, "psi"]
-psi_low    <- samp_low[, "psi"]
-psi_high   <- samp_high[, "psi"]
+psi_broad <- samp_broad[, "psi"]
+psi_low <- samp_low[, "psi"]
+psi_high <- samp_high[, "psi"]
 
 beta_broad <- samp_broad[, "beta"]
-beta_low   <- samp_low[, "beta"]
-beta_high  <- samp_high[, "beta"]
+beta_low <- samp_low[, "beta"]
+beta_high <- samp_high[, "beta"]
 ```
 
 ### Prepare summaries for plotting
@@ -443,7 +438,6 @@ beta_high  <- samp_high[, "beta"]
 ```{r}
 make_psi_df <- function(samples, lower, upper, label,
                         xlim = range(temp), n_grid = 500) {
-
   grid <- seq(xlim[1], xlim[2], length.out = n_grid)
 
   prior_df <- data.frame(
@@ -468,7 +462,6 @@ make_psi_df <- function(samples, lower, upper, label,
 }
 
 make_beta_df <- function(samples, label, xlim = NULL, n_grid = 500) {
-
   if (is.null(xlim)) {
     xlim <- range(samples)
   }
@@ -488,29 +481,29 @@ make_beta_df <- function(samples, label, xlim = NULL, n_grid = 500) {
 ```{r}
 psi_df <- bind_rows(
   make_psi_df(psi_broad, 20, 35, "Broad prior"),
-  make_psi_df(psi_low,   24, 28, "Lower prior"),
-  make_psi_df(psi_high,  29, 31, "Higher prior")
+  make_psi_df(psi_low, 24, 28, "Lower prior"),
+  make_psi_df(psi_high, 29, 31, "Higher prior")
 )
 
 beta_xlim <- range(c(beta_broad, beta_low, beta_high))
 
 beta_df <- bind_rows(
   make_beta_df(beta_broad, "Broad prior", beta_xlim),
-  make_beta_df(beta_low,   "Lower prior", beta_xlim),
-  make_beta_df(beta_high,  "Higher prior", beta_xlim)
+  make_beta_df(beta_low, "Lower prior", beta_xlim),
+  make_beta_df(beta_high, "Higher prior", beta_xlim)
 )
 ```
 
 ### Plot the threshold prior sensitivity analysis
 
 ```{r}
-mean_psi_broad  <- mean(psi_broad)
-mean_psi_low    <- mean(psi_low)
-mean_psi_high   <- mean(psi_high)
+mean_psi_broad <- mean(psi_broad)
+mean_psi_low <- mean(psi_low)
+mean_psi_high <- mean(psi_high)
 
 mean_beta_broad <- mean(beta_broad)
-mean_beta_low   <- mean(beta_low)
-mean_beta_high  <- mean(beta_high)
+mean_beta_low <- mean(beta_low)
+mean_beta_high <- mean(beta_high)
 
 temp_grid <- seq(min(temp), max(temp), length.out = 200)
 

@@ -37,7 +37,7 @@ format:
 
 ## Overview of summer school
 
-The **Advanced methods for climate and health attribution Summer School** is a five-day intensive course of seminars and hands-on sessions to provide an *approachable* and *practical* overview of **concepts**, **techniques**, and **data analysis methods** used in climate attribution and Bayesian statistics for environmental health. 
+The **Advanced methods for climate and health attribution Summer School** is a five-day intensive course of seminars and hands-on sessions to provide an *approachable* and *practical* overview of **concepts**, **techniques**, and **data analysis methods** used in climate attribution and Bayesian statistics for environmental health.
 
 ## Overview of workshop
 
@@ -114,11 +114,13 @@ library(readxl)
 library(patchwork)
 
 # Load dataset
-df <- 
+df <-
   read_excel("../../participants/Advanced Methods Pre-course questionnaire reponses @10.8.xlsx") |>
   mutate(experience_level_r = as.factor(`9. How confident are you in using R?`)) |>
-  mutate(experience_level_r = fct_relevel(experience_level_r, 
-                                          c("Not confident", "Slightly confident", "Somewhat confident", "Fairly confident", "Completely confident"))) |>  
+  mutate(experience_level_r = fct_relevel(
+    experience_level_r,
+    c("Not confident", "Slightly confident", "Somewhat confident", "Fairly confident", "Completely confident")
+  )) |>
   mutate(experience_level_python = as.factor(`10. How confident are you in using Python?`)) |>
   mutate(experience_level_python = fct_relevel(experience_level_python, c("Not confident", "Slightly confident", "Somewhat confident", "Fairly confident", "Completely confident")))
 
@@ -128,20 +130,21 @@ p1 <- (ggplot(df, aes(x = experience_level_r)) +
   geom_bar() +
   xlab("Experience level with R") +
   scale_y_continuous(breaks = function(x) unique(floor(pretty(x)))) +
-  theme_ipsum() + theme(axis.text = element_text(angle = 20)))|
+  theme_ipsum() +
+  theme(axis.text = element_text(angle = 20))) |
   (ggplot(df, aes(x = experience_level_python)) +
-  geom_bar() +
-  xlab("Experience level with Python") +
-  scale_y_continuous(breaks = function(x) unique(floor(pretty(x)))) +
-  theme_ipsum() + theme(axis.text = element_text(angle = 20)))
+    geom_bar() +
+    xlab("Experience level with Python") +
+    scale_y_continuous(breaks = function(x) unique(floor(pretty(x)))) +
+    theme_ipsum() +
+    theme(axis.text = element_text(angle = 20)))
 
 plot(p1)
-
 ```
 
 ## Logistics {.smaller}
 
--   **Wi-Fi** Network: The Cloud. 
+-   **Wi-Fi** Network: The Cloud.
 -   **Restrooms**. Building next door (will show you a map on the next slide).
 -   **Course materials**. All material (lectures/labs) is located on Posit Cloud. You were invited to the ‘probabilistic_climate_attribution’ and ‘bayesian_environmental_health_London2026’ workspaces via email a few days ago.
 -   Contact me **g.konstantinoudis@imperial.ac.uk** for any assistance.

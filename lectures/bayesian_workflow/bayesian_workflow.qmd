@@ -20,8 +20,8 @@ format:
     preview-links: auto
     logo: "assets/bmeh_normal.png"
     theme: [default, ../../assets/style.scss]
-editor: 
-  markdown: 
+editor:
+  markdown:
     wrap: 72
 ---
 
@@ -205,7 +205,6 @@ p2 <- ggplot(df2) +
   ggtitle("Traceplot of the posterior")
 
 p1 | p2
-
 ```
 
 ## Example 2: Respect the nature of the random variable
@@ -220,43 +219,53 @@ How should we model probabilities and variances?
 
 beta.plots <-
   data.frame(
-    x = rep(seq(from = 0, to = 1, length.out = 100), times = 3), 
+    x = rep(seq(from = 0, to = 1, length.out = 100), times = 3),
     beta = c(
-      dbeta(x = x, shape1 = 0.1, shape2 = 0.1), 
-      dbeta(x = x, shape1 = 1, shape2 = 1), 
+      dbeta(x = x, shape1 = 0.1, shape2 = 0.1),
+      dbeta(x = x, shape1 = 1, shape2 = 1),
       dbeta(x = x, shape1 = 5, shape2 = 2)
-    ), 
-    type = rep(c("beta:0.1-0.1", "beta:1-1", "beta:5-2"), 
-               each = 100)
+    ),
+    type = rep(c("beta:0.1-0.1", "beta:1-1", "beta:5-2"),
+      each = 100
+    )
   )
 
 beta.plots$type <- as.factor(beta.plots$type)
 
-ggplot() + 
-  geom_line(data = beta.plots, 
-            aes(x=x, y=beta, group = type, col = type)) + 
-  ggtitle("Priors for probabilities") + theme_bw() -> p3
+ggplot() +
+  geom_line(
+    data = beta.plots,
+    aes(x = x, y = beta, group = type, col = type)
+  ) +
+  ggtitle("Priors for probabilities") +
+  theme_bw() -> p3
 
 variance.plots <-
   data.frame(
-    x = rep(seq(from = 0.001, to = 10, 
-                length.out = 100), times = 3), 
+    x = rep(seq(
+      from = 0.001, to = 10,
+      length.out = 100
+    ), times = 3),
     beta = c(
-      dgamma(x = x, shape = 0.1, rate = 0.1), 
-      dgamma(x = x, shape = 1, rate = 1), 
+      dgamma(x = x, shape = 0.1, rate = 0.1),
+      dgamma(x = x, shape = 1, rate = 1),
       dgamma(x = x, shape = 10, rate = 100)
-    ), 
-    type = rep(c("gamma:0.1-0.1", "gamma:1-1", "gamma:10-100"), 
-               each = 100)
+    ),
+    type = rep(c("gamma:0.1-0.1", "gamma:1-1", "gamma:10-100"),
+      each = 100
+    )
   )
 
 variance.plots$type <- as.factor(variance.plots$type)
-ggplot() + 
-  geom_line(data = variance.plots, 
-            aes(x=x, y=beta, group = type, col = type)) + 
-  ggtitle("Priors for variances") + theme_bw() -> p4
+ggplot() +
+  geom_line(
+    data = variance.plots,
+    aes(x = x, y = beta, group = type, col = type)
+  ) +
+  ggtitle("Priors for variances") +
+  theme_bw() -> p4
 
-p3|p4
+p3 | p4
 
 ggsave("variance.png", width = 20, height = 8, units = "cm", dpi = 300)
 ```
@@ -345,7 +354,7 @@ code <- nimbleCode({
 
 ![](assets/data3.png){fig-align="center" width="45%"}
 
-Better: now the range of prior predictive draws is covering the data. 
+Better: now the range of prior predictive draws is covering the data.
 
 ## Posterior checks (MCMC output)
 
@@ -411,7 +420,7 @@ Having chosen priors and fitted a model, the last question of the workflow is wh
 
     -   How do you select the *missing* data and what does *well* mean?
 
--   Information criteria -- Penalise complexity over the fit. The smaller the better. 
+-   Information criteria -- Penalise complexity over the fit. The smaller the better.
     -  Examples: DIC, WAIC, AIC, BIC, etc.
 
 -   Deviance + effective number of parameters -- the quantity most information criteria are built from.

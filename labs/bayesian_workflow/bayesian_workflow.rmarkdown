@@ -758,4 +758,3 @@ Two things worth remembering when you apply this to real data:
 - Prior predictive checks are cheap. They cost no MCMC time at all, and they catch problems that are hard to diagnose once the sampler is already struggling.
 
 We will meet these same checks again later in the workshop with more complex spatial and temporal models, where the priors matter considerably more than they do here.
-

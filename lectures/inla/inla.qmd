@@ -20,8 +20,8 @@ format:
     preview-links: auto
     logo: "assets/bmeh_normal.png"
     theme: [default, ../../assets/style.scss]
-editor: 
-  markdown: 
+editor:
+  markdown:
     wrap: 72
 ---
 
@@ -79,12 +79,12 @@ $$P(\theta|y) \propto P(y|\theta) P(\theta)$$
     effective sample size can be a small fraction of the nominal one.
 -   **Iteration cost.** Every time you change a prior or add a covariate,
     you wait again.
-    
+
 ## What MCMC costs
 
 -   Model development is where the pain really is: you may fit a model
     thirty times before you fit it once for real.
--   When models are complex, particularly with hierarchical structures or 
+-   When models are complex, particularly with hierarchical structures or
     with massive datasets, MCMC can become unfeasible.
 
 ## Where MCMC starts to become strained
@@ -589,7 +589,8 @@ $$
 #| label: laplace-setup
 #| echo: true
 #| eval: false
-shape <- 5; rate <- 1
+shape <- 5
+rate <- 1
 
 # log density, up to a constant
 lf <- function(x) (shape - 1) * log(x) - rate * x
@@ -601,14 +602,20 @@ mode <- optimise(lf, c(1e-6, 50), maximum = TRUE)$maximum
 prec <- (shape - 1) / mode^2
 sdev <- 1 / sqrt(prec)
 
-curve(dgamma(x, shape, rate), 0, 14, n = 400, lwd = 2.5, bty = "n",
-      xlab = "x", ylab = "density")
-curve(dnorm(x, mode, sdev), add = TRUE, n = 400, lwd = 2.5,
-      lty = 2, col = "#c0392b")
+curve(dgamma(x, shape, rate), 0, 14,
+  n = 400, lwd = 2.5, bty = "n",
+  xlab = "x", ylab = "density"
+)
+curve(dnorm(x, mode, sdev),
+  add = TRUE, n = 400, lwd = 2.5,
+  lty = 2, col = "#c0392b"
+)
 abline(v = mode, lty = 3, col = "grey60")
-legend("topright", bty = "n", lwd = 2.5, lty = c(1, 2),
-       col = c("black", "#c0392b"),
-       legend = c("Gamma(5, 1)", "Laplace approximation"))
+legend("topright",
+  bty = "n", lwd = 2.5, lty = c(1, 2),
+  col = c("black", "#c0392b"),
+  legend = c("Gamma(5, 1)", "Laplace approximation")
+)
 ```
 
 Two numbers do all the work: where the peak is, and how sharply it falls away.
@@ -621,28 +628,35 @@ Two numbers do all the work: where the peak is, and how sharply it falls away.
 #| fig-width: 9
 #| fig-height: 4.2
 #| fig-align: center
-shape <- 5; rate <- 1
+shape <- 5
+rate <- 1
 lf <- function(x) (shape - 1) * log(x) - rate * x
 mode <- optimise(lf, c(1e-6, 50), maximum = TRUE)$maximum
 prec <- (shape - 1) / mode^2
 sdev <- 1 / sqrt(prec)
 
 par(mar = c(4, 4, 1, 1))
-curve(dgamma(x, shape, rate), 0, 14, n = 400, lwd = 2.5, bty = "n",
-      xlab = "x", ylab = "density")
-curve(dnorm(x, mode, sdev), add = TRUE, n = 400, lwd = 2.5,
-      lty = 2, col = "#c0392b")
+curve(dgamma(x, shape, rate), 0, 14,
+  n = 400, lwd = 2.5, bty = "n",
+  xlab = "x", ylab = "density"
+)
+curve(dnorm(x, mode, sdev),
+  add = TRUE, n = 400, lwd = 2.5,
+  lty = 2, col = "#c0392b"
+)
 abline(v = mode, lty = 3, col = "grey60")
-legend("topright", bty = "n", lwd = 2.5, lty = c(1, 2),
-       col = c("black", "#c0392b"),
-       legend = c("Gamma(5, 1)", "Laplace approximation"))
+legend("topright",
+  bty = "n", lwd = 2.5, lty = c(1, 2),
+  col = c("black", "#c0392b"),
+  legend = c("Gamma(5, 1)", "Laplace approximation")
+)
 ```
 
 . . .
 
 The peak is matched exactly as per matching at the mode. What it misses is
 the **skew**: the target leans right, so its mean sits above its mode, and a
-symmetric curve cannot follow. 
+symmetric curve cannot follow.
 
 
 
@@ -654,15 +668,17 @@ $\theta \sim \text{Gamma}(2,2)$ — so $\theta$ is a precision, as in our models
 ```{r}
 #| echo: true
 #| eval: false
-a <- 2; b <- 2; K <- 7
+a <- 2
+b <- 2
+K <- 7
 
 # 1. scan theta — a grid on the log scale, as INLA does
 theta <- exp(seq(log(0.03), log(12), length.out = K))
-w     <- dgamma(theta, a, b) * theta      # Jacobian for the log scale
-w     <- w / sum(w)                       # plausibility weights
+w <- dgamma(theta, a, b) * theta # Jacobian for the log scale
+w <- w / sum(w) # plausibility weights
 
 # 2. the conditional for x at each value of theta
-x    <- seq(-7, 7, length.out = 400)
+x <- seq(-7, 7, length.out = 400)
 cond <- sapply(theta, \(t) dnorm(x, 0, 1 / sqrt(t)))
 
 # 3. integrate: the weighted sum
@@ -679,9 +695,12 @@ marg <- as.vector(cond %*% w)
 #| fig-width: 10
 #| fig-height: 5
 #| fig-align: center
-a <- 2; b <- 2; K <- 7
+a <- 2
+b <- 2
+K <- 7
 theta <- exp(seq(log(0.03), log(12), length.out = K))
-w <- dgamma(theta, a, b) * theta; w <- w / sum(w)
+w <- dgamma(theta, a, b) * theta
+w <- w / sum(w)
 x <- seq(-7, 7, length.out = 400)
 cond <- sapply(theta, \(t) dnorm(x, 0, 1 / sqrt(t)))
 marg <- as.vector(cond %*% w)
@@ -689,21 +708,29 @@ marg <- as.vector(cond %*% w)
 par(mfrow = c(1, 3), mar = c(4, 4, 3, 1), cex = 0.95)
 
 tt <- exp(seq(log(0.03), log(12), length.out = 300))
-plot(tt, dgamma(tt, a, b), type = "l", log = "x", lwd = 2.5, bty = "n",
-     xlab = expression(theta), ylab = "density", main = "1. scan the hyperparameter")
+plot(tt, dgamma(tt, a, b),
+  type = "l", log = "x", lwd = 2.5, bty = "n",
+  xlab = expression(theta), ylab = "density", main = "1. scan the hyperparameter"
+)
 points(theta, dgamma(theta, a, b), pch = 19, col = "#c0392b", cex = 0.5 + 4 * w)
 
-matplot(x, cond, type = "l", lty = 1, bty = "n", lwd = 1 + 7 * w,
-        col = adjustcolor("#2980b9", alpha.f = 0.75),
-        xlab = "x", ylab = "density", main = "2. one conditional each")
+matplot(x, cond,
+  type = "l", lty = 1, bty = "n", lwd = 1 + 7 * w,
+  col = adjustcolor("#2980b9", alpha.f = 0.75),
+  xlab = "x", ylab = "density", main = "2. one conditional each"
+)
 
-plot(x, dt(x, 4), type = "l", lwd = 4, col = "grey65", bty = "n",
-     xlab = "x", ylab = "density", main = "3. the weighted sum")
+plot(x, dt(x, 4),
+  type = "l", lwd = 4, col = "grey65", bty = "n",
+  xlab = "x", ylab = "density", main = "3. the weighted sum"
+)
 lines(x, marg, lwd = 2, lty = 2, col = "#16a085")
 lines(x, dnorm(x, 0, 1 / sqrt((a - 1) / b)), lwd = 2, lty = 3, col = "#c0392b")
-legend("topright", bty = "n", lwd = c(4, 2, 2), lty = c(1, 2, 3), cex = 0.9,
-       col = c("grey65", "#16a085", "#c0392b"),
-       legend = c("truth", "integrated", "fixed theta"))
+legend("topright",
+  bty = "n", lwd = c(4, 2, 2), lty = c(1, 2, 3), cex = 0.9,
+  col = c("grey65", "#16a085", "#c0392b"),
+  legend = c("truth", "integrated", "fixed theta")
+)
 ```
 
 ## Integrating nested Laplace Approximation: a worked example
@@ -896,7 +923,7 @@ three hyperparameters — and we do not know those either.
 </svg>
 ```
 
-. . . 
+. . .
 
 - Sparseness (GMRF) property allows super fast calculation of latent field from each combination of the hyperparameters (step 1).
 - Integrated Nested Laplace Approximation (INLA) needed to estimate weighted average ofthese (step 2).
@@ -1368,13 +1395,13 @@ ggplot(re, aes(x = ID, y = mean)) +
 -   Provinces with small expected counts shrink most — adaptive
     regularisation, estimated from the data.
 
-## Priors: what INLA does by default 
+## Priors: what INLA does by default
 
 -   Intercept: $N(0, 1000^2)$ — effectively flat.
 -   Other fixed effects: $N(0, 1000^2)$ by default; set via
     `control.fixed = list(mean = 0, prec = 0.000001)`.
 -   Random effect precisions: `loggamma(1, 5e-5)` on the log-precision.
--   Always state your priors in the paper. 
+-   Always state your priors in the paper.
 -   Always run a sensitivity analysis of priors.
 
 ## PC priors
@@ -1470,7 +1497,7 @@ m_bym2 <- inla(
 -   Model does not converge: try
     `control.inla = list(strategy = "gaussian", int.strategy = "eb")`
     first to check the model runs, then tighten.
-    
+
 ## Practical tips and common errors
 
 -   `control.inla = list(h = 0.01)` if the numerical Hessian misbehaves.
@@ -1490,7 +1517,7 @@ m_bym2 <- inla(
 | Best for | Bespoke, non-standard models | Standard hierarchical/spatial models, model development |
 
 
-- We will see models in `INLA` going forward 
+- We will see models in `INLA` going forward
 
 ## An illustrative example (again){.smaller}
 
@@ -1659,4 +1686,3 @@ the priors has gone.
 <!-- several times and combine, so that uncertainty carried in step 1 reaches the -->
 <!-- final answer. Step 2, however, was stated loosely — there is a choice inside -->
 <!-- it. -->
-

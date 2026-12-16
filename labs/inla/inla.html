@@ -25,7 +25,7 @@ div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
   width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
   vertical-align: middle;
 }
 /* CSS for syntax highlighting */
@@ -133,17 +133,17 @@ window.Quarto = {
              <p>Robbie M. Parks </p>
           </div>
   </div>
-    
+
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
       <p class="date">January 20, 2027</p>
     </div>
   </div>
-  
-    
+
+
   </div>
-  
+
 
 
 </header>
@@ -499,13 +499,13 @@ y_i &amp;\sim \text{Pois}(\mu_i) \quad i = 1,..., N \\
 <span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>t_full_inla</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>   user  system elapsed 
+<pre><code>   user  system elapsed
    0.32    0.14    0.74 </code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(m_pooled)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Time used:
-    Pre = 0.387, Running = 0.231, Post = 0.067, Total = 0.685 
+    Pre = 0.387, Running = 0.231, Post = 0.067, Total = 0.685
 Fixed effects:
               mean    sd 0.025quant 0.5quant 0.975quant   mode kld
 (Intercept) -0.109 0.005     -0.118   -0.109       -0.1 -0.109   0
@@ -517,8 +517,8 @@ Effective number of parameters .....................: 1.00
 Watanabe-Akaike information criterion (WAIC) ...: 17275.99
 Effective number of parameters .................: 1.23
 
-Marginal log-Likelihood:  -8643.87 
-CPO, PIT is computed 
+Marginal log-Likelihood:  -8643.87
+CPO, PIT is computed
 Posterior summaries for the linear predictor and the fitted values are computed
 (Posterior marginals needs also 'control.compute=list(return.marginals.predictor=TRUE)')</code></pre>
 </div>
@@ -539,12 +539,12 @@ Posterior summaries for the linear predictor and the fitted values are computed
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>smr_marg_pooled <span class="ot">&lt;-</span> <span class="fu">inla.tmarginal</span>(exp, m_pooled<span class="sc">$</span>marginals.fixed<span class="sc">$</span><span class="st">`</span><span class="at">(Intercept)</span><span class="st">`</span>)</span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="fu">inla.zmarginal</span>(smr_marg_pooled)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Mean            0.896415 
-Stdev           0.00409979 
-Quantile  0.025 0.888384 
-Quantile  0.25  0.893624 
-Quantile  0.5   0.896399 
-Quantile  0.75  0.899182 
+<pre><code>Mean            0.896415
+Stdev           0.00409979
+Quantile  0.025 0.888384
+Quantile  0.25  0.893624
+Quantile  0.5   0.896399
+Quantile  0.75  0.899182
 Quantile  0.975 0.904486 </code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>SMR_full_pooling <span class="ot">&lt;-</span> <span class="fu">inla.emarginal</span>(<span class="cf">function</span>(x) x, smr_marg_pooled)</span>
@@ -594,7 +594,7 @@ y_i &amp;\sim \text{Pois}(\mu_i) \\
 <span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a>t_no_inla</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>   user  system elapsed 
+<pre><code>   user  system elapsed
    0.35    0.89    2.35 </code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>SMR_no_pooling <span class="ot">&lt;-</span> <span class="fu">exp</span>(m_unpooled<span class="sc">$</span>summary.fixed<span class="sc">$</span><span class="st">`</span><span class="at">0.5quant</span><span class="st">`</span>)</span>
@@ -650,13 +650,13 @@ y_i &amp;\sim \text{Pois}(\mu_i) \quad i = 1,..., N \\
 <span id="cb28-13"><a href="#cb28-13" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb28-14"><a href="#cb28-14" aria-hidden="true" tabindex="-1"></a>t_partial_inla</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>   user  system elapsed 
+<pre><code>   user  system elapsed
    0.19    0.24    0.76 </code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(m_partial)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Time used:
-    Pre = 0.269, Running = 0.375, Post = 0.0783, Total = 0.722 
+    Pre = 0.269, Running = 0.375, Post = 0.0783, Total = 0.722
 Fixed effects:
               mean    sd 0.025quant 0.5quant 0.975quant   mode kld
 (Intercept) -0.111 0.008     -0.128   -0.111     -0.095 -0.111   0
@@ -676,8 +676,8 @@ Effective number of parameters .....................: 64.21
 Watanabe-Akaike information criterion (WAIC) ...: 17125.59
 Effective number of parameters .................: 68.02
 
-Marginal log-Likelihood:  -8587.93 
-CPO, PIT is computed 
+Marginal log-Likelihood:  -8587.93
+CPO, PIT is computed
 Posterior summaries for the linear predictor and the fitted values are computed
 (Posterior marginals needs also 'control.compute=list(return.marginals.predictor=TRUE)')</code></pre>
 </div>
@@ -860,12 +860,12 @@ Precision for provincia_id 213.9839</code></pre>
 <span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a><span class="fu">inla.zmarginal</span>(sd_marg)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Mean            0.066876 
-Stdev           0.00739973 
-Quantile  0.025 0.0532498 
-Quantile  0.25  0.0617098 
-Quantile  0.5   0.0665431 
-Quantile  0.75  0.0716697 
+<pre><code>Mean            0.066876
+Stdev           0.00739973
+Quantile  0.025 0.0532498
+Quantile  0.25  0.0617098
+Quantile  0.5   0.0665431
+Quantile  0.75  0.0716697
 Quantile  0.975 0.0823236 </code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="fu">inla.emarginal</span>(<span class="cf">function</span>(x) x, sd_marg)   <span class="co"># posterior mean of sigma_p</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1614,9 +1614,9 @@ if this sub-graph count seems unexpected, try increasing the snap argument.</cod
 <span id="cb83-3"><a href="#cb83-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb83-4"><a href="#cb83-4" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(g)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>    n =  107 
-    ncc =  3 
-    nnbs = (names)  1 2 3 4 5 6 7 8 9 
+<pre><code>    n =  107
+    ncc =  3
+    nnbs = (names)  1 2 3 4 5 6 7 8 9
            (count)   2 11 19 22 27 14  9  2  1 </code></pre>
 </div>
 </div>
@@ -1704,7 +1704,7 @@ if this sub-graph count seems unexpected, try increasing the snap argument.</cod
 <span id="cb87-15"><a href="#cb87-15" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb87-16"><a href="#cb87-16" aria-hidden="true" tabindex="-1"></a>t_bym2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>   user  system elapsed 
+<pre><code>   user  system elapsed
    1.68    2.36   16.11 </code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb89"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb89-1"><a href="#cb89-1" aria-hidden="true" tabindex="-1"></a>m_bym2<span class="sc">$</span>summary.hyperpar</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1803,12 +1803,12 @@ font family not found in Windows font database</code></pre>
 <span id="cb95-2"><a href="#cb95-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb95-3"><a href="#cb95-3" aria-hidden="true" tabindex="-1"></a><span class="fu">inla.zmarginal</span>(phi_marg)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Mean            0.249157 
-Stdev           0.150371 
-Quantile  0.025 0.0392893 
-Quantile  0.25  0.13024 
-Quantile  0.5   0.222463 
-Quantile  0.75  0.3417 
+<pre><code>Mean            0.249157
+Stdev           0.150371
+Quantile  0.025 0.0392893
+Quantile  0.25  0.13024
+Quantile  0.5   0.222463
+Quantile  0.75  0.3417
 Quantile  0.975 0.599201 </code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb97"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb97-1"><a href="#cb97-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">as.data.frame</span>(phi_marg), <span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> y)) <span class="sc">+</span></span>
@@ -1939,7 +1939,7 @@ font family not found in Windows font database</code></pre>
     anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {                     
+        if (clz.startsWith('code-annotation-')) {
           return true;
         }
       }
@@ -1959,11 +1959,11 @@ font family not found in Windows font database</code></pre>
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
         button.setAttribute("data-bs-title", "Copied!");
-        tooltip = new bootstrap.Tooltip(button, 
-          { trigger: "manual", 
+        tooltip = new bootstrap.Tooltip(button,
+          { trigger: "manual",
             customClass: "code-copy-button-tooltip",
             offset: [0, -8]});
-        tooltip.show();    
+        tooltip.show();
       }
       setTimeout(function() {
         if (tooltip) {
@@ -2040,7 +2040,7 @@ font family not found in Windows font database</code></pre>
       if (onUntriggerFn) {
         config.onUntrigger = onUntriggerFn;
       }
-      window.tippy(el, config); 
+      window.tippy(el, config);
     }
     const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
     for (var i=0; i<noterefs.length; i++) {
@@ -2115,7 +2115,7 @@ font family not found in Windows font database</code></pre>
       tippyHover(xref, undefined, function(instance) {
         instance.disable();
         let url = xref.getAttribute('href');
-        let hash = undefined; 
+        let hash = undefined;
         if (url.startsWith('#')) {
           hash = url;
         } else {
@@ -2143,7 +2143,7 @@ font family not found in Windows font database</code></pre>
               if (note !== null) {
                 const html = processXRef(id, note);
                 instance.setContent(html);
-              } 
+              }
             }).finally(() => {
               instance.enable();
               instance.show();
@@ -2167,7 +2167,7 @@ font family not found in Windows font database</code></pre>
               }
               const html = processXRef(null, note);
               instance.setContent(html);
-            } 
+            }
           }).finally(() => {
             instance.enable();
             instance.show();
@@ -2207,7 +2207,7 @@ font family not found in Windows font database</code></pre>
               height = bottom - top;
             }
             if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
+              // cook up a div (if necessary) and position it
               let div = window.document.getElementById("code-annotation-line-highlight");
               if (div === null) {
                 div = window.document.createElement("div");

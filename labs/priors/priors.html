@@ -25,7 +25,7 @@ div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
   width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
   vertical-align: middle;
 }
 /* CSS for syntax highlighting */
@@ -132,17 +132,17 @@ window.Quarto = {
              <p>Garyfallos Konstantinoudis </p>
           </div>
   </div>
-    
+
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
       <p class="date">January 18, 2027</p>
     </div>
   </div>
-  
-    
+
+
   </div>
-  
+
 
 
 </header>
@@ -217,12 +217,12 @@ $ x_o3  &lt;dbl&gt; 0.4376079, 0.4929803, 0.3751079, 0.4292746, 0.4751079, 0.633
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(dat)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>      date                death             o3              x_o3        
- Min.   :1987-01-01   Min.   : 69.0   Min.   :-0.832   Min.   :-0.0832  
- 1st Qu.:1990-07-02   1st Qu.:105.0   1st Qu.:11.960   1st Qu.: 1.1960  
- Median :1993-12-31   Median :114.0   Median :19.045   Median : 1.9045  
- Mean   :1993-12-31   Mean   :115.4   Mean   :20.143   Mean   : 2.0143  
- 3rd Qu.:1997-07-01   3rd Qu.:124.0   3rd Qu.:26.624   3rd Qu.: 2.6624  
+<pre><code>      date                death             o3              x_o3
+ Min.   :1987-01-01   Min.   : 69.0   Min.   :-0.832   Min.   :-0.0832
+ 1st Qu.:1990-07-02   1st Qu.:105.0   1st Qu.:11.960   1st Qu.: 1.1960
+ Median :1993-12-31   Median :114.0   Median :19.045   Median : 1.9045
+ Mean   :1993-12-31   Mean   :115.4   Mean   :20.143   Mean   : 2.0143
+ 3rd Qu.:1997-07-01   3rd Qu.:124.0   3rd Qu.:26.624   3rd Qu.: 2.6624
  Max.   :2000-12-31   Max.   :411.0   Max.   :65.808   Max.   : 6.5808  </code></pre>
 </div>
 </div>
@@ -318,7 +318,7 @@ $ x_o3  &lt;dbl&gt; 0.4376079, 0.4929803, 0.3751079, 0.4292746, 0.4751079, 0.633
 <pre><code># A tibble: 2 × 7
   variable    mean  median      sd     mad      q5     q95
   &lt;chr&gt;      &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;
-1 alpha     4.79    4.79   0.00272 0.00270  4.79    4.80  
+1 alpha     4.79    4.79   0.00272 0.00270  4.79    4.80
 2 beta     -0.0214 -0.0214 0.00123 0.00123 -0.0235 -0.0194</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summarise_draws</span>(fit_diffuse<span class="sc">$</span>samples, <span class="fu">default_convergence_measures</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -487,12 +487,12 @@ $ temp  &lt;dbl&gt; 23.61111, 22.22222, 20.55556, 17.22222, 21.11111, 21.66667, 
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(dat_summer)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>      date                death            temp       
- Min.   :1987-06-01   Min.   : 69.0   Min.   : 9.444  
- 1st Qu.:1990-07-16   1st Qu.: 99.0   1st Qu.:19.722  
- Median :1994-01-15   Median :107.0   Median :22.222  
- Mean   :1994-01-15   Mean   :108.2   Mean   :22.192  
- 3rd Qu.:1997-07-16   3rd Qu.:115.0   3rd Qu.:25.000  
+<pre><code>      date                death            temp
+ Min.   :1987-06-01   Min.   : 69.0   Min.   : 9.444
+ 1st Qu.:1990-07-16   1st Qu.: 99.0   1st Qu.:19.722
+ Median :1994-01-15   Median :107.0   Median :22.222
+ Mean   :1994-01-15   Mean   :108.2   Mean   :22.192
+ 3rd Qu.:1997-07-16   3rd Qu.:115.0   3rd Qu.:25.000
  Max.   :2000-08-31   Max.   :411.0   Max.   :33.333  </code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">range</span>(temp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -834,7 +834,7 @@ $ temp  &lt;dbl&gt; 23.61111, 22.22222, 20.55556, 17.22222, 21.11111, 21.66667, 
     anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {                     
+        if (clz.startsWith('code-annotation-')) {
           return true;
         }
       }
@@ -854,11 +854,11 @@ $ temp  &lt;dbl&gt; 23.61111, 22.22222, 20.55556, 17.22222, 21.11111, 21.66667, 
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
         button.setAttribute("data-bs-title", "Copied!");
-        tooltip = new bootstrap.Tooltip(button, 
-          { trigger: "manual", 
+        tooltip = new bootstrap.Tooltip(button,
+          { trigger: "manual",
             customClass: "code-copy-button-tooltip",
             offset: [0, -8]});
-        tooltip.show();    
+        tooltip.show();
       }
       setTimeout(function() {
         if (tooltip) {
@@ -935,7 +935,7 @@ $ temp  &lt;dbl&gt; 23.61111, 22.22222, 20.55556, 17.22222, 21.11111, 21.66667, 
       if (onUntriggerFn) {
         config.onUntrigger = onUntriggerFn;
       }
-      window.tippy(el, config); 
+      window.tippy(el, config);
     }
     const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
     for (var i=0; i<noterefs.length; i++) {
@@ -1010,7 +1010,7 @@ $ temp  &lt;dbl&gt; 23.61111, 22.22222, 20.55556, 17.22222, 21.11111, 21.66667, 
       tippyHover(xref, undefined, function(instance) {
         instance.disable();
         let url = xref.getAttribute('href');
-        let hash = undefined; 
+        let hash = undefined;
         if (url.startsWith('#')) {
           hash = url;
         } else {
@@ -1038,7 +1038,7 @@ $ temp  &lt;dbl&gt; 23.61111, 22.22222, 20.55556, 17.22222, 21.11111, 21.66667, 
               if (note !== null) {
                 const html = processXRef(id, note);
                 instance.setContent(html);
-              } 
+              }
             }).finally(() => {
               instance.enable();
               instance.show();
@@ -1062,7 +1062,7 @@ $ temp  &lt;dbl&gt; 23.61111, 22.22222, 20.55556, 17.22222, 21.11111, 21.66667, 
               }
               const html = processXRef(null, note);
               instance.setContent(html);
-            } 
+            }
           }).finally(() => {
             instance.enable();
             instance.show();
@@ -1102,7 +1102,7 @@ $ temp  &lt;dbl&gt; 23.61111, 22.22222, 20.55556, 17.22222, 21.11111, 21.66667, 
               height = bottom - top;
             }
             if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
+              // cook up a div (if necessary) and position it
               let div = window.document.getElementById("code-annotation-line-highlight");
               if (div === null) {
                 div = window.document.createElement("div");

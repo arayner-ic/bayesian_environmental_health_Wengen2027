@@ -93,7 +93,8 @@ the curvature $H = -\log f''(x^{*})$.
 We will approximate a $\text{Gamma}(5, 1)$, which is skewed but has a known answer to check against.
 
 ```{r}
-shape <- 5; rate <- 1
+shape <- 5
+rate <- 1
 
 # log density, up to a constant
 lf <- function(x) (shape - 1) * log(x) - rate * x
@@ -118,15 +119,21 @@ The approximation is $N(4, 2^2)$. Plot it against the truth:
 #| fig-height: 4
 #| fig-align: center
 par(mar = c(4, 4, 1, 1))
-curve(dgamma(x, shape, rate), -2, 14, n = 400, lwd = 2.5, bty = "n",
-      xlab = "x", ylab = "density")
-curve(dnorm(x, mode, sdev), add = TRUE, n = 400, lwd = 2.5,
-      lty = 2, col = "#c0392b")
+curve(dgamma(x, shape, rate), -2, 14,
+  n = 400, lwd = 2.5, bty = "n",
+  xlab = "x", ylab = "density"
+)
+curve(dnorm(x, mode, sdev),
+  add = TRUE, n = 400, lwd = 2.5,
+  lty = 2, col = "#c0392b"
+)
 abline(v = mode, lty = 3, col = "grey60")
 abline(h = 0, col = "grey80")
-legend("topright", bty = "n", lwd = 2.5, lty = c(1, 2),
-       col = c("black", "#c0392b"),
-       legend = c("Gamma(5, 1)", "Laplace approximation"))
+legend("topright",
+  bty = "n", lwd = 2.5, lty = c(1, 2),
+  col = c("black", "#c0392b"),
+  legend = c("Gamma(5, 1)", "Laplace approximation")
+)
 ```
 
 The peak is matched exactly, which is all the method promises. But the target leans right, so its **mean** (5) sits above its **mode**
@@ -157,15 +164,17 @@ with $\theta \sim \text{Gamma}(2, 2)$, so $\theta$ is a precision, exactly as
 in our models. The exact marginal for $x$ is a $t_4$.
 
 ```{r}
-a <- 2; b <- 2; K <- 7
+a <- 2
+b <- 2
+K <- 7
 
 # 1. scan theta — a grid on the log scale, as INLA does
 theta <- exp(seq(log(0.03), log(12), length.out = K))
-w     <- dgamma(theta, a, b) * theta      # Jacobian for the log scale
-w     <- w / sum(w)                       # plausibility weights
+w <- dgamma(theta, a, b) * theta # Jacobian for the log scale
+w <- w / sum(w) # plausibility weights
 
 # 2. the conditional for x at each value of theta
-x    <- seq(-7, 7, length.out = 400)
+x <- seq(-7, 7, length.out = 400)
 cond <- sapply(theta, \(t) dnorm(x, 0, 1 / sqrt(t)))
 
 # 3. integrate: the weighted sum
@@ -182,23 +191,33 @@ field has this shape.
 par(mfrow = c(1, 3), mar = c(4, 4, 3, 1), cex = 0.95)
 
 tt <- exp(seq(log(0.03), log(12), length.out = 300))
-plot(tt, dgamma(tt, a, b), type = "l", log = "x", lwd = 2.5, bty = "n",
-     xlab = expression(theta), ylab = "density",
-     main = "1. scan the hyperparameter")
-points(theta, dgamma(theta, a, b), pch = 19, col = "#c0392b",
-       cex = 0.5 + 4 * w)
+plot(tt, dgamma(tt, a, b),
+  type = "l", log = "x", lwd = 2.5, bty = "n",
+  xlab = expression(theta), ylab = "density",
+  main = "1. scan the hyperparameter"
+)
+points(theta, dgamma(theta, a, b),
+  pch = 19, col = "#c0392b",
+  cex = 0.5 + 4 * w
+)
 
-matplot(x, cond, type = "l", lty = 1, bty = "n", lwd = 1 + 7 * w,
-        col = adjustcolor("#2980b9", alpha.f = 0.75),
-        xlab = "x", ylab = "density", main = "2. one conditional each")
+matplot(x, cond,
+  type = "l", lty = 1, bty = "n", lwd = 1 + 7 * w,
+  col = adjustcolor("#2980b9", alpha.f = 0.75),
+  xlab = "x", ylab = "density", main = "2. one conditional each"
+)
 
-plot(x, dt(x, 4), type = "l", lwd = 4, col = "grey65", bty = "n",
-     xlab = "x", ylab = "density", main = "3. the weighted sum")
+plot(x, dt(x, 4),
+  type = "l", lwd = 4, col = "grey65", bty = "n",
+  xlab = "x", ylab = "density", main = "3. the weighted sum"
+)
 lines(x, marg, lwd = 2, lty = 2, col = "#16a085")
 lines(x, dnorm(x, 0, 1 / sqrt((a - 1) / b)), lwd = 2, lty = 3, col = "#c0392b")
-legend("topright", bty = "n", lwd = c(4, 2, 2), lty = c(1, 2, 3), cex = 0.9,
-       col = c("grey65", "#16a085", "#c0392b"),
-       legend = c("truth", "integrated", "fixed theta"))
+legend("topright",
+  bty = "n", lwd = c(4, 2, 2), lty = c(1, 2, 3), cex = 0.9,
+  col = c("grey65", "#16a085", "#c0392b"),
+  legend = c("truth", "integrated", "fixed theta")
+)
 ```
 
 Middle panel is the whole idea in miniature: every blue curve is a *Gaussian*,
@@ -288,9 +307,9 @@ t_full_inla <- system.time(
   m_pooled <- inla(
     deaths ~ 1,
     family = "poisson",
-    E      = expected,
-    data   = data,
-    control.fixed   = list(mean.intercept = 0, prec.intercept = 0.04),
+    E = expected,
+    data = data,
+    control.fixed = list(mean.intercept = 0, prec.intercept = 0.04),
     control.compute = list(dic = TRUE, waic = TRUE, cpo = TRUE, config = TRUE)
   )
 )
@@ -361,9 +380,9 @@ t_no_inla <- system.time(
   m_unpooled <- inla(
     deaths ~ -1 + factor(provincia_id),
     family = "poisson",
-    E      = expected,
-    data   = data,
-    control.fixed   = list(prec = 1),
+    E = expected,
+    data = data,
+    control.fixed = list(prec = 1),
     control.compute = list(dic = TRUE, waic = TRUE, cpo = TRUE)
   )
 )
@@ -420,9 +439,9 @@ t_partial_inla <- system.time(
   m_partial <- inla(
     deaths ~ 1 + f(provincia_id, model = "iid", hyper = pc_prec),
     family = "poisson",
-    E      = expected,
-    data   = data,
-    control.fixed   = list(mean.intercept = 0, prec.intercept = 0.04),
+    E = expected,
+    data = data,
+    control.fixed = list(mean.intercept = 0, prec.intercept = 0.04),
     control.compute = list(dic = TRUE, waic = TRUE, cpo = TRUE, config = TRUE)
   )
 )
@@ -461,7 +480,9 @@ configs <- tibble(
   ) |>
   arrange(log_theta)
 
-configs |> select(k, precision, sigma_p, weight) |> kable(digits = 4)
+configs |>
+  select(k, precision, sigma_p, weight) |>
+  kable(digits = 4)
 ```
 
 Plot it against the posterior marginal to see the correspondence:
@@ -476,12 +497,16 @@ prec_marg <- as.data.frame(
 
 ggplot(prec_marg, aes(x = x, y = y)) +
   geom_line(colour = "darkcyan", linewidth = 1) +
-  geom_point(data = configs,
-             aes(x = precision, y = 0, size = weight),
-             colour = "#c0392b", alpha = 0.8, inherit.aes = FALSE) +
+  geom_point(
+    data = configs,
+    aes(x = precision, y = 0, size = weight),
+    colour = "#c0392b", alpha = 0.8, inherit.aes = FALSE
+  ) +
   scale_size_continuous(range = c(1, 6)) +
-  labs(x = "Precision for provincia_id", y = "Density",
-       size = "Weight")
+  labs(
+    x = "Precision for provincia_id", y = "Density",
+    size = "Weight"
+  )
 ```
 
 ### From precision to standard deviation
@@ -503,15 +528,14 @@ sd_marg <- inla.tmarginal(
 )
 
 inla.zmarginal(sd_marg)
-inla.emarginal(function(x) x, sd_marg)   # posterior mean of sigma_p
-inla.hpdmarginal(0.95, sd_marg)          # 95% HPD interval
+inla.emarginal(function(x) x, sd_marg) # posterior mean of sigma_p
+inla.hpdmarginal(0.95, sd_marg) # 95% HPD interval
 ```
 
 ```{r}
 ggplot(as.data.frame(sd_marg), aes(x = x, y = y)) +
   geom_line(colour = "darkcyan", linewidth = 1) +
-  labs(x = expression(sigma[p]), y = "Density",
-)
+  labs(x = expression(sigma[p]), y = "Density", )
 ```
 
 ### Random effects and shrinkage
@@ -522,7 +546,8 @@ re <- m_partial$summary.random$provincia_id
 ggplot(re, aes(x = ID, y = mean)) +
   geom_hline(yintercept = 0, linetype = 2) +
   geom_pointrange(aes(ymin = `0.025quant`, ymax = `0.975quant`),
-                  linewidth = 0.2, size = 0.2) +
+    linewidth = 0.2, size = 0.2
+  ) +
   labs(x = "Province", y = expression(theta[j]))
 ```
 
@@ -542,9 +567,10 @@ ggplot(shrinkage, aes(x = unpooled, y = partial, size = expected)) +
   geom_abline(slope = 1, intercept = 0, linetype = 2) +
   geom_point(alpha = 0.6, colour = "darkcyan") +
   scale_size_continuous(name = "Expected deaths") +
-  labs(x = expression("Unpooled " * alpha[j]),
-       y = expression("Partially pooled " * alpha + theta[j]),
-)
+  labs(
+    x = expression("Unpooled " * alpha[j]),
+    y = expression("Partially pooled " * alpha + theta[j]),
+  )
 ```
 
 ### Map the partially pooled SMR
@@ -612,32 +638,40 @@ fit_int <- function(strategy) {
     m <- inla(
       deaths ~ 1 + f(provincia_id, model = "iid", hyper = pc_prec),
       family = "poisson",
-      E      = expected,
-      data   = data,
-      control.fixed   = list(mean.intercept = 0, prec.intercept = 0.04),
+      E = expected,
+      data = data,
+      control.fixed = list(mean.intercept = 0, prec.intercept = 0.04),
       control.compute = list(config = TRUE),
-      control.inla    = list(int.strategy = strategy)
+      control.inla = list(int.strategy = strategy)
     )
   ) -> tt
   list(fit = m, time = tt[["elapsed"]])
 }
 
-r_eb   <- fit_int("eb")
-r_ccd  <- fit_int("ccd")
+r_eb <- fit_int("eb")
+r_ccd <- fit_int("ccd")
 r_grid <- fit_int("grid")
 ```
 
 ```{r}
 int_compare <- tibble(
   int.strategy = c("eb", "ccd", "grid"),
-  n_points     = map_dbl(list(r_eb, r_ccd, r_grid),
-                         ~ .x$fit$misc$configs$nconfig),
-  seconds      = map_dbl(list(r_eb, r_ccd, r_grid), ~ .x$time),
-  alpha_sd     = map_dbl(list(r_eb, r_ccd, r_grid),
-                         ~ .x$fit$summary.fixed$sd[1]),
-  ci_width     = map_dbl(list(r_eb, r_ccd, r_grid),
-                         ~ diff(unlist(.x$fit$summary.random$provincia_id[1,
-                             c("0.025quant", "0.975quant")])))
+  n_points = map_dbl(
+    list(r_eb, r_ccd, r_grid),
+    ~ .x$fit$misc$configs$nconfig
+  ),
+  seconds = map_dbl(list(r_eb, r_ccd, r_grid), ~ .x$time),
+  alpha_sd = map_dbl(
+    list(r_eb, r_ccd, r_grid),
+    ~ .x$fit$summary.fixed$sd[1]
+  ),
+  ci_width = map_dbl(
+    list(r_eb, r_ccd, r_grid),
+    ~ diff(unlist(.x$fit$summary.random$provincia_id[
+      1,
+      c("0.025quant", "0.975quant")
+    ]))
+  )
 )
 
 int_compare |> kable(digits = 4)
@@ -667,10 +701,10 @@ fit_strat <- function(strategy) {
     m <- inla(
       deaths ~ 1 + f(provincia_id, model = "iid", hyper = pc_prec),
       family = "poisson",
-      E      = expected,
-      data   = data,
-      control.fixed   = list(mean.intercept = 0, prec.intercept = 0.04),
-      control.inla    = list(strategy = strategy),
+      E = expected,
+      data = data,
+      control.fixed = list(mean.intercept = 0, prec.intercept = 0.04),
+      control.inla = list(strategy = strategy),
       control.compute = list(return.marginals.random = TRUE)
     )
   ) -> tt
@@ -679,17 +713,21 @@ fit_strat <- function(strategy) {
 
 s_gauss <- fit_strat("gaussian")
 s_simpl <- fit_strat("simplified.laplace")
-s_lap   <- fit_strat("laplace")
+s_lap <- fit_strat("laplace")
 ```
 
 ```{r}
 tibble(
-  strategy  = c("gaussian", "simplified.laplace", "laplace"),
-  seconds   = map_dbl(list(s_gauss, s_simpl, s_lap), ~ .x$time),
-  mean_kld  = map_dbl(list(s_gauss, s_simpl, s_lap),
-                      ~ mean(.x$fit$summary.random$provincia_id$kld)),
-  max_kld   = map_dbl(list(s_gauss, s_simpl, s_lap),
-                      ~ max(.x$fit$summary.random$provincia_id$kld))
+  strategy = c("gaussian", "simplified.laplace", "laplace"),
+  seconds = map_dbl(list(s_gauss, s_simpl, s_lap), ~ .x$time),
+  mean_kld = map_dbl(
+    list(s_gauss, s_simpl, s_lap),
+    ~ mean(.x$fit$summary.random$provincia_id$kld)
+  ),
+  max_kld = map_dbl(
+    list(s_gauss, s_simpl, s_lap),
+    ~ max(.x$fit$summary.random$provincia_id$kld)
+  )
 ) |> kable(digits = 6)
 ```
 
@@ -719,7 +757,7 @@ get_marg <- function(res, label) {
 marg_df <- bind_rows(
   get_marg(s_gauss, "gaussian"),
   get_marg(s_simpl, "simplified.laplace"),
-  get_marg(s_lap,   "laplace")
+  get_marg(s_lap, "laplace")
 )
 
 ggplot(marg_df, aes(x = x, y = y, colour = strategy, linetype = strategy)) +
@@ -749,26 +787,28 @@ fit_partial <- function(hyper) {
   inla(
     deaths ~ 1 + f(provincia_id, model = "iid", hyper = hyper),
     family = "poisson",
-    E      = expected,
-    data   = data,
-    control.fixed   = list(mean.intercept = 0, prec.intercept = 0.04),
+    E = expected,
+    data = data,
+    control.fixed = list(mean.intercept = 0, prec.intercept = 0.04),
     control.compute = list(dic = TRUE, waic = TRUE)
   )
 }
 
-m_pc_wide  <- fit_partial(list(prec = list(prior = "pc.prec", param = c(1, 0.01))))
+m_pc_wide <- fit_partial(list(prec = list(prior = "pc.prec", param = c(1, 0.01))))
 m_pc_tight <- fit_partial(list(prec = list(prior = "pc.prec", param = c(0.1, 0.01))))
-m_lgamma   <- fit_partial(list(prec = list(prior = "loggamma", param = c(1, 5e-5))))
+m_lgamma <- fit_partial(list(prec = list(prior = "loggamma", param = c(1, 5e-5))))
 
 sd_of <- function(m) {
-  inla.tmarginal(function(x) 1 / sqrt(x),
-                 m$marginals.hyperpar$`Precision for provincia_id`)
+  inla.tmarginal(
+    function(x) 1 / sqrt(x),
+    m$marginals.hyperpar$`Precision for provincia_id`
+  )
 }
 
 sens <- bind_rows(
-  as.data.frame(sd_of(m_pc_wide))  |> mutate(prior = "PC, U = 1"),
+  as.data.frame(sd_of(m_pc_wide)) |> mutate(prior = "PC, U = 1"),
   as.data.frame(sd_of(m_pc_tight)) |> mutate(prior = "PC, U = 0.1"),
-  as.data.frame(sd_of(m_lgamma))   |> mutate(prior = "loggamma default")
+  as.data.frame(sd_of(m_lgamma)) |> mutate(prior = "loggamma default")
 )
 
 
@@ -832,13 +872,17 @@ And count:
 
 ```{r}
 Q_struct <- inla.graph2matrix(g)
-Np       <- g$n
+Np <- g$n
 
 tibble(
-  quantity = c("elements in the field", "entries in Q", "filled entries",
-               "percentage filled"),
-  value    = c(Np, Np^2, Matrix::nnzero(Q_struct),
-               100 * Matrix::nnzero(Q_struct) / Np^2)
+  quantity = c(
+    "elements in the field", "entries in Q", "filled entries",
+    "percentage filled"
+  ),
+  value = c(
+    Np, Np^2, Matrix::nnzero(Q_struct),
+    100 * Matrix::nnzero(Q_struct) / Np^2
+  )
 ) |> kable(digits = 2)
 ```
 
@@ -881,15 +925,18 @@ interpretable.
 ```{r}
 t_bym2 <- system.time(
   m_bym2 <- inla(
-    deaths ~ 1 + f(provincia_id, model = "bym2", graph = g,
-                   scale.model = TRUE,
-                   hyper = list(
-                     prec = list(prior = "pc.prec", param = c(1, 0.01)),
-                     phi  = list(prior = "pc",      param = c(0.5, 0.5)))),
+    deaths ~ 1 + f(provincia_id,
+      model = "bym2", graph = g,
+      scale.model = TRUE,
+      hyper = list(
+        prec = list(prior = "pc.prec", param = c(1, 0.01)),
+        phi  = list(prior = "pc", param = c(0.5, 0.5))
+      )
+    ),
     family = "poisson",
-    E      = expected,
-    data   = data,
-    control.fixed   = list(mean.intercept = 0, prec.intercept = 0.04),
+    E = expected,
+    data = data,
+    control.fixed = list(mean.intercept = 0, prec.intercept = 0.04),
     control.compute = list(dic = TRUE, waic = TRUE, cpo = TRUE, config = TRUE)
   )
 )
@@ -902,11 +949,13 @@ How many combinations did it take this time?
 
 ```{r}
 tibble(
-  model            = c("Partial pooling (iid)", "BYM2"),
-  hyperparameters  = c(1, 2),
-  n_configurations = c(m_partial$misc$configs$nconfig,
-                       m_bym2$misc$configs$nconfig),
-  seconds          = c(t_partial_inla[["elapsed"]], t_bym2[["elapsed"]])
+  model = c("Partial pooling (iid)", "BYM2"),
+  hyperparameters = c(1, 2),
+  n_configurations = c(
+    m_partial$misc$configs$nconfig,
+    m_bym2$misc$configs$nconfig
+  ),
+  seconds = c(t_partial_inla[["elapsed"]], t_bym2[["elapsed"]])
 ) |> kable(digits = 2)
 ```
 
@@ -922,15 +971,19 @@ See the two-dimensional scan directly:
 #| fig-height: 5
 #| fig-align: center
 th <- map_dfr(m_bym2$misc$configs$config, \(cc) {
-  tibble(log_prec = cc$theta[1], logit_phi = cc$theta[2],
-         lp = cc$log.posterior)
+  tibble(
+    log_prec = cc$theta[1], logit_phi = cc$theta[2],
+    lp = cc$log.posterior
+  )
 }) |>
   mutate(weight = exp(lp - max(lp)), weight = weight / sum(weight))
 
 ggplot(th, aes(x = log_prec, y = logit_phi, size = weight)) +
   geom_point(colour = "#c0392b", alpha = 0.7) +
-  labs(x = "log precision", y = "logit phi",
-       size = "Weight")
+  labs(
+    x = "log precision", y = "logit phi",
+    size = "Weight"
+  )
 ```
 
 That scatter is the `ccd` design from the lecture: the mode, plus axial and
@@ -947,8 +1000,7 @@ inla.zmarginal(phi_marg)
 
 ggplot(as.data.frame(phi_marg), aes(x = x, y = y)) +
   geom_line(colour = "darkcyan", linewidth = 1) +
-  labs(x = expression(phi), y = "Density",
-)
+  labs(x = expression(phi), y = "Density", )
 ```
 
 Map the BYM2-smoothed SMRs next to the IID version. In the `bym2` model,

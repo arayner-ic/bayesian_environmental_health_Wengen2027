@@ -25,7 +25,7 @@ div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
   width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
   vertical-align: middle;
 }
 /* CSS for syntax highlighting */
@@ -103,17 +103,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
              <p>Garyfallos Konstantinoudis, Ellen Steward </p>
           </div>
   </div>
-    
+
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
       <p class="date">August 21, 2026</p>
     </div>
   </div>
-  
-    
+
+
   </div>
-  
+
 
 
 </header>
@@ -161,26 +161,26 @@ $ tp_sum     &lt;dbl&gt; 2.85076539, 2.38263208, 1.04218140, 0.26160240, 0.17708
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(data_Brazil)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>   code_muni            year          month           cases       
- Min.   :3500105   Min.   :2009   Min.   : 1.00   Min.   :     0  
- 1st Qu.:3514601   1st Qu.:2013   1st Qu.: 3.75   1st Qu.:     0  
- Median :3528700   Median :2016   Median : 6.50   Median :     0  
- Mean   :3528698   Mean   :2016   Mean   : 6.50   Mean   :    42  
- 3rd Qu.:3543204   3rd Qu.:2020   3rd Qu.: 9.25   3rd Qu.:     4  
- Max.   :3557303   Max.   :2024   Max.   :12.00   Max.   :183606  
-   population             rh           t2m_max         t2m_mean    
- Min.   :     804   Min.   :27.27   Min.   :18.77   Min.   :11.68  
- 1st Qu.:    5299   1st Qu.:61.35   1st Qu.:28.13   1st Qu.:20.25  
- Median :   12958   Median :71.46   Median :30.15   Median :22.66  
- Mean   :   66601   Mean   :68.81   Mean   :30.05   Mean   :22.35  
- 3rd Qu.:   38522   3rd Qu.:77.74   3rd Qu.:31.82   3rd Qu.:24.70  
- Max.   :11485082   Max.   :92.98   Max.   :39.73   Max.   :30.02  
-    t2m_min           tp_sum        
- Min.   : 3.637   Min.   :0.000228  
- 1st Qu.:13.253   1st Qu.:0.374000  
- Median :16.354   Median :0.903732  
- Mean   :16.043   Mean   :1.133890  
- 3rd Qu.:18.980   3rd Qu.:1.704277  
+<pre><code>   code_muni            year          month           cases
+ Min.   :3500105   Min.   :2009   Min.   : 1.00   Min.   :     0
+ 1st Qu.:3514601   1st Qu.:2013   1st Qu.: 3.75   1st Qu.:     0
+ Median :3528700   Median :2016   Median : 6.50   Median :     0
+ Mean   :3528698   Mean   :2016   Mean   : 6.50   Mean   :    42
+ 3rd Qu.:3543204   3rd Qu.:2020   3rd Qu.: 9.25   3rd Qu.:     4
+ Max.   :3557303   Max.   :2024   Max.   :12.00   Max.   :183606
+   population             rh           t2m_max         t2m_mean
+ Min.   :     804   Min.   :27.27   Min.   :18.77   Min.   :11.68
+ 1st Qu.:    5299   1st Qu.:61.35   1st Qu.:28.13   1st Qu.:20.25
+ Median :   12958   Median :71.46   Median :30.15   Median :22.66
+ Mean   :   66601   Mean   :68.81   Mean   :30.05   Mean   :22.35
+ 3rd Qu.:   38522   3rd Qu.:77.74   3rd Qu.:31.82   3rd Qu.:24.70
+ Max.   :11485082   Max.   :92.98   Max.   :39.73   Max.   :30.02
+    t2m_min           tp_sum
+ Min.   : 3.637   Min.   :0.000228
+ 1st Qu.:13.253   1st Qu.:0.374000
+ Median :16.354   Median :0.903732
+ Mean   :16.043   Mean   :1.133890
+ 3rd Qu.:18.980   3rd Qu.:1.704277
  Max.   :24.378   Max.   :8.471612  </code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(data_Brazil)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -514,7 +514,7 @@ tp_sum       0.124872252   0</code></pre>
 <span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a>                             <span class="at">na.rm =</span> <span class="cn">TRUE</span>) </span>
 <span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a>btemp.args<span class="sc">$</span>knots</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>     20%      80% 
+<pre><code>     20%      80%
 19.64040 25.08128 </code></pre>
 </div>
 </div>
@@ -713,7 +713,7 @@ tp_sum       0.124872252   0</code></pre>
     anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {                     
+        if (clz.startsWith('code-annotation-')) {
           return true;
         }
       }
@@ -733,11 +733,11 @@ tp_sum       0.124872252   0</code></pre>
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
         button.setAttribute("data-bs-title", "Copied!");
-        tooltip = new bootstrap.Tooltip(button, 
-          { trigger: "manual", 
+        tooltip = new bootstrap.Tooltip(button,
+          { trigger: "manual",
             customClass: "code-copy-button-tooltip",
             offset: [0, -8]});
-        tooltip.show();    
+        tooltip.show();
       }
       setTimeout(function() {
         if (tooltip) {
@@ -814,7 +814,7 @@ tp_sum       0.124872252   0</code></pre>
       if (onUntriggerFn) {
         config.onUntrigger = onUntriggerFn;
       }
-      window.tippy(el, config); 
+      window.tippy(el, config);
     }
     const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
     for (var i=0; i<noterefs.length; i++) {
@@ -889,7 +889,7 @@ tp_sum       0.124872252   0</code></pre>
       tippyHover(xref, undefined, function(instance) {
         instance.disable();
         let url = xref.getAttribute('href');
-        let hash = undefined; 
+        let hash = undefined;
         if (url.startsWith('#')) {
           hash = url;
         } else {
@@ -917,7 +917,7 @@ tp_sum       0.124872252   0</code></pre>
               if (note !== null) {
                 const html = processXRef(id, note);
                 instance.setContent(html);
-              } 
+              }
             }).finally(() => {
               instance.enable();
               instance.show();
@@ -941,7 +941,7 @@ tp_sum       0.124872252   0</code></pre>
               }
               const html = processXRef(null, note);
               instance.setContent(html);
-            } 
+            }
           }).finally(() => {
             instance.enable();
             instance.show();
@@ -981,7 +981,7 @@ tp_sum       0.124872252   0</code></pre>
               height = bottom - top;
             }
             if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
+              // cook up a div (if necessary) and position it
               let div = window.document.getElementById("code-annotation-line-highlight");
               if (div === null) {
                 div = window.document.createElement("div");

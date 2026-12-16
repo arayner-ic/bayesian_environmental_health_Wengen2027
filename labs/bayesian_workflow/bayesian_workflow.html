@@ -19,7 +19,7 @@ div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
   width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
   vertical-align: middle;
 }
 /* CSS for syntax highlighting */
@@ -128,17 +128,17 @@ window.Quarto = {
              <p>Robbie M. Parks </p>
           </div>
   </div>
-    
+
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
       <p class="date">August 19, 2026</p>
     </div>
   </div>
-  
-    
+
+
   </div>
-  
+
 
 
 </header>
@@ -202,11 +202,11 @@ y_i &amp;\sim \text{Normal}(\mu_i, \sigma) \quad i = 1,..., N \\
 <pre><code># A tibble: 6 × 3
        x      y mu_true
    &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;
-1 -1.41  -1.89   -1.27 
+1 -1.41  -1.89   -1.27
 2 -0.767  0.650   0.608
-3  0.437  1.46    2.37 
+3  0.437  1.46    2.37
 4  2.45   0.298   0.140
-5 -1.79  -3.37   -2.71 
+5 -1.79  -3.37   -2.71
 6  2.39   2.06    0.297</code></pre>
 </div>
 </div>
@@ -522,7 +522,7 @@ conjugate sampler (2)
   variable   mean median     sd    mad     q5   q95
   &lt;chr&gt;     &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;
 1 alpha    0.0388 0.0484 0.149  0.154  -0.197 0.252
-2 beta     1.09   1.09   0.102  0.114   0.931 1.26 
+2 beta     1.09   1.09   0.102  0.114   0.931 1.26
 3 sigma    2.18   2.17   0.0941 0.0593  1.97  2.32 </code></pre>
 </div>
 </div>
@@ -538,8 +538,8 @@ conjugate sampler (2)
 <pre><code># A tibble: 3 × 4
   variable  rhat ess_bulk ess_tail
   &lt;chr&gt;    &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;
-1 alpha     1.02    166.     237. 
-2 beta      1.01    162.     151. 
+1 alpha     1.02    166.     237.
+2 beta      1.01    162.     151.
 3 sigma     1.08     47.9     36.7</code></pre>
 </div>
 </div>
@@ -626,7 +626,7 @@ conjugate sampler (2)
   variable   mean median     sd    mad     q5   q95
   &lt;chr&gt;     &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;
 1 alpha    0.0377 0.0371 0.156  0.157  -0.217 0.294
-2 beta     1.09   1.09   0.0962 0.0953  0.929 1.25 
+2 beta     1.09   1.09   0.0962 0.0953  0.929 1.25
 3 sigma    2.19   2.19   0.110  0.110   2.02  2.38 </code></pre>
 </div>
 </div>
@@ -897,8 +897,8 @@ y_i &amp;\sim \text{Normal}(\mu_i, \sigma) \quad i = 1,..., N \\
 <pre><code># A tibble: 4 × 7
   variable   mean median     sd    mad     q5    q95
   &lt;chr&gt;     &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;
-1 alpha     2.08   2.07  0.103  0.104   1.91   2.25 
-2 beta1     1.03   1.03  0.0444 0.0440  0.956  1.10 
+1 alpha     2.08   2.07  0.103  0.104   1.91   2.25
+2 beta1     1.03   1.03  0.0444 0.0440  0.956  1.10
 3 beta2    -0.785 -0.785 0.0294 0.0296 -0.833 -0.737
 4 sigma     1.01   1.00  0.0513 0.0510  0.924  1.09 </code></pre>
 </div>
@@ -1201,7 +1201,7 @@ y_i &amp;\sim \text{Normal}(\mu_i, \sigma) \quad i = 1,..., N \\
     anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {                     
+        if (clz.startsWith('code-annotation-')) {
           return true;
         }
       }
@@ -1221,11 +1221,11 @@ y_i &amp;\sim \text{Normal}(\mu_i, \sigma) \quad i = 1,..., N \\
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
         button.setAttribute("data-bs-title", "Copied!");
-        tooltip = new bootstrap.Tooltip(button, 
-          { trigger: "manual", 
+        tooltip = new bootstrap.Tooltip(button,
+          { trigger: "manual",
             customClass: "code-copy-button-tooltip",
             offset: [0, -8]});
-        tooltip.show();    
+        tooltip.show();
       }
       setTimeout(function() {
         if (tooltip) {
@@ -1302,7 +1302,7 @@ y_i &amp;\sim \text{Normal}(\mu_i, \sigma) \quad i = 1,..., N \\
       if (onUntriggerFn) {
         config.onUntrigger = onUntriggerFn;
       }
-      window.tippy(el, config); 
+      window.tippy(el, config);
     }
     const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
     for (var i=0; i<noterefs.length; i++) {
@@ -1377,7 +1377,7 @@ y_i &amp;\sim \text{Normal}(\mu_i, \sigma) \quad i = 1,..., N \\
       tippyHover(xref, undefined, function(instance) {
         instance.disable();
         let url = xref.getAttribute('href');
-        let hash = undefined; 
+        let hash = undefined;
         if (url.startsWith('#')) {
           hash = url;
         } else {
@@ -1405,7 +1405,7 @@ y_i &amp;\sim \text{Normal}(\mu_i, \sigma) \quad i = 1,..., N \\
               if (note !== null) {
                 const html = processXRef(id, note);
                 instance.setContent(html);
-              } 
+              }
             }).finally(() => {
               instance.enable();
               instance.show();
@@ -1429,7 +1429,7 @@ y_i &amp;\sim \text{Normal}(\mu_i, \sigma) \quad i = 1,..., N \\
               }
               const html = processXRef(null, note);
               instance.setContent(html);
-            } 
+            }
           }).finally(() => {
             instance.enable();
             instance.show();
@@ -1469,7 +1469,7 @@ y_i &amp;\sim \text{Normal}(\mu_i, \sigma) \quad i = 1,..., N \\
               height = bottom - top;
             }
             if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
+              // cook up a div (if necessary) and position it
               let div = window.document.getElementById("code-annotation-line-highlight");
               if (div === null) {
                 div = window.document.createElement("div");

@@ -20,8 +20,8 @@ format:
     preview-links: auto
     logo: "assets/bmeh_normal.png"
     theme: [default, ../../assets/style.scss]
-editor: 
-  markdown: 
+editor:
+  markdown:
     wrap: 72
 ---
 
@@ -194,7 +194,7 @@ data(chicagoNMMAPS)
 leg4coef <- legendre.polynomials(n = 5)
 
 ggplot() +
-  #geom_hline(yintercept = leg4coef[[1]], linewidth = 1) +, old 
+  # geom_hline(yintercept = leg4coef[[1]], linewidth = 1) +, old
   geom_hline(yintercept = as.numeric(leg4coef[[1]]), linewidth = 1) +
   xlim(-1, 1) +
   ylim(-1, 2) +
@@ -230,7 +230,7 @@ data(chicagoNMMAPS)
 
 ggplot() +
   geom_abline(slope = 1, intercept = 0, col = cols[1], cex = .6, linewidth = 1) +
-  #geom_hline(yintercept = leg4coef[[1]], linewidth = 1) +
+  # geom_hline(yintercept = leg4coef[[1]], linewidth = 1) +
   geom_hline(yintercept = as.numeric(leg4coef[[1]]), linewidth = 1) +
   xlim(-1, 1) +
   ylim(-1, 2) +
@@ -260,8 +260,8 @@ $$\Phi(X) = (1 \; X \; X^2) \text{ ,thus } Y _i = \beta_0 + \beta_1 X + \beta_2 
 
 ggplot() +
   geom_abline(slope = 1, intercept = 0, col = cols[1], cex = .6, linewidth = 1) +
-  #geom_hline(yintercept = leg4coef[[1]], cex = .6, linewidth = 1) +
-  geom_hline(yintercept = as.numeric(leg4coef[[1]]), cex= .6, linewidth = 1) +
+  # geom_hline(yintercept = leg4coef[[1]], cex = .6, linewidth = 1) +
+  geom_hline(yintercept = as.numeric(leg4coef[[1]]), cex = .6, linewidth = 1) +
   xlim(-1, 1) +
   ylim(-1, 2) +
   geom_line(aes(
@@ -296,8 +296,8 @@ y <- -1.5 * x.plot + 2.5 * x.plot^3
 
 ggplot() +
   geom_abline(slope = 1, intercept = 0, col = cols[1], cex = .6, linewidth = 1) +
-  #geom_hline(yintercept = leg4coef[[1]], cex = .6, linewidth = 1) +
-  geom_hline(yintercept = as.numeric(leg4coef[[1]]), cex= .6, linewidth = 1) +
+  # geom_hline(yintercept = leg4coef[[1]], cex = .6, linewidth = 1) +
+  geom_hline(yintercept = as.numeric(leg4coef[[1]]), cex = .6, linewidth = 1) +
   xlim(-1, 1) +
   ylim(-1, 2) +
   geom_line(aes(
@@ -339,8 +339,8 @@ y.1 <- 0.375 - 3.75 * x.plot.1^2 + 4.375 * x.plot.1^4
 
 ggplot() +
   geom_abline(slope = 1, intercept = 0, col = cols[1], cex = .6, linewidth = 1) +
-  #geom_hline(yintercept = leg4coef[[1]], cex = .6, linewidth = 1) +
-  geom_hline(yintercept = as.numeric(leg4coef[[1]]), cex= .6, linewidth = 1) +
+  # geom_hline(yintercept = leg4coef[[1]], cex = .6, linewidth = 1) +
+  geom_hline(yintercept = as.numeric(leg4coef[[1]]), cex = .6, linewidth = 1) +
   xlim(-1, 1) +
   ylim(-1, 2) +
   geom_line(aes(
@@ -386,9 +386,8 @@ y.2 <- 1.875 * x.plot.2 - 8.75 * x.plot.2^3 + 7.875 * x.plot.2^5
 
 ggplot() +
   geom_abline(slope = 1, intercept = 0, col = cols[1], cex = .6, linewidth = 1) +
-  #geom_hline(yintercept = leg4coef[[1]], cex = .6, linewidth = 1) +
-  geom_hline(yintercept = as.numeric(leg4coef[[1]]), cex= .6, linewidth = 1) +
-
+  # geom_hline(yintercept = leg4coef[[1]], cex = .6, linewidth = 1) +
+  geom_hline(yintercept = as.numeric(leg4coef[[1]]), cex = .6, linewidth = 1) +
   xlim(-1, 1) +
   ylim(-1, 2) +
   geom_line(aes(
@@ -869,7 +868,7 @@ is this a useful model?
 #| eval: true
 #| fig-align: "center"
 #| fig-width: 10
-#| 
+#|
 # Load necessary packages
 library(ggplot2)
 
@@ -892,14 +891,13 @@ df <- data.frame(
 # Plot using ggplot2 with points and optional line
 ggplot(df, aes(x = time, y = value)) +
   geom_point(color = "steelblue", size = 2) +
-  geom_line(color = "grey60", linetype = "dashed") +  # optional to show trend
+  geom_line(color = "grey60", linetype = "dashed") + # optional to show trend
   labs(
     title = "First-Order Random Walk (RW1)",
     x = "Time",
     y = "Value"
   ) +
   theme_minimal(base_size = 14)
-
 ```
 
 ## Random walk of order 2 example
@@ -910,7 +908,7 @@ set.seed(12)
 n <- 50
 sigma <- 1
 x <- numeric(n)
-x[1:2] <- rnorm(2, mean = 0, sd = sigma)  # Initial values
+x[1:2] <- rnorm(2, mean = 0, sd = sigma) # Initial values
 
 for (t in 3:n) {
   x[t] <- 2 * x[t - 1] - x[t - 2] + rnorm(1, mean = 0, sd = sigma)

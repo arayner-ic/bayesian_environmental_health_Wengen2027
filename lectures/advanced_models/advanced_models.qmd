@@ -92,8 +92,10 @@ lapply(res_store, unlist) %>%
 ggplot(data = plotres) +
   geom_point(aes(x = type, y = est.pm10_laggeg)) +
   # geom_line(aes(x=type, y=est.pm10_laggeg, group=1), linetype = "dashed") +
-  geom_errorbar(aes(x = type, ymin = LL.pm10_laggeg,
-                    ymax = UL.pm10_laggeg, width = 0.1)) +
+  geom_errorbar(aes(
+    x = type, ymin = LL.pm10_laggeg,
+    ymax = UL.pm10_laggeg, width = 0.1
+  )) +
   geom_hline(yintercept = 0, col = "red", linetype = "dotted") +
   theme_bw() +
   ylab("log risk PM10") +
@@ -103,9 +105,13 @@ ggplot(data = plotres) +
 ggplot(data = plotres) +
   geom_point(aes(x = type, y = est.pm10_laggeg)) +
   geom_line(aes(x = type, y = est.pm10_laggeg, group = 1)) +
-  geom_ribbon(aes(x = type, ymin = LL.pm10_laggeg,
-                  ymax = UL.pm10_laggeg, group = 1),
-              fill = "blue", alpha = 0.2) +
+  geom_ribbon(
+    aes(
+      x = type, ymin = LL.pm10_laggeg,
+      ymax = UL.pm10_laggeg, group = 1
+    ),
+    fill = "blue", alpha = 0.2
+  ) +
   geom_hline(yintercept = 0, col = "red", linetype = "dotted") +
   theme_bw() +
   ylab("log risk PM10") +
@@ -164,37 +170,45 @@ mgcv::gam(death ~ s(temp) +
   s(time) + s(month) + dow + pm10_laggeg0 + pm10_laggeg1 + pm10_laggeg2 +
   pm10_laggeg3 + pm10_laggeg4, data = chicagoNMMAPS, family = "poisson") -> mod_unc
 
-cri <- 
+cri <-
   data.frame(
-    pointest = summary(mod_unc)$p.coef, 
-    LL = summary(mod_unc)$p.coef - 1.96*summary(mod_unc)$se[1:12],  
-    UL = summary(mod_unc)$p.coef + 1.96*summary(mod_unc)$se[1:12])
+    pointest = summary(mod_unc)$p.coef,
+    LL = summary(mod_unc)$p.coef - 1.96 * summary(mod_unc)$se[1:12],
+    UL = summary(mod_unc)$p.coef + 1.96 * summary(mod_unc)$se[1:12]
+  )
 
-cri <- cri %>% 
-         filter(startsWith(rownames(cri), "pm10")) %>% 
-         mutate(lag = 0:4, type = "joint")
+cri <- cri %>%
+  filter(startsWith(rownames(cri), "pm10")) %>%
+  mutate(lag = 0:4, type = "joint")
 
 rbind(
-  plotres[1:5,] %>% 
-  mutate(pointest = est.pm10_laggeg, 
-         LL = LL.pm10_laggeg, 
-         UL = UL.pm10_laggeg, 
-         lag = 0:4, 
-         type = "independent") %>% 
-  select(pointest, LL, UL, lag, type), 
+  plotres[1:5, ] %>%
+    mutate(
+      pointest = est.pm10_laggeg,
+      LL = LL.pm10_laggeg,
+      UL = UL.pm10_laggeg,
+      lag = 0:4,
+      type = "independent"
+    ) %>%
+    select(pointest, LL, UL, lag, type),
   cri
-) %>% 
+) %>%
   ggplot() +
-    geom_point(aes(x = lag, y = pointest, col = type),
-               position = position_dodge(width = .5), size = 2) +
-    geom_errorbar(aes(x = lag, ymin = LL,
-                    ymax = UL,col = type), width = 0.1, lwd = 1,  
-                  position = position_dodge(width = .5)) +
-    geom_hline(yintercept = 0, col = "red", linetype = "dotted") +
-    theme_bw() +
-    ylab("log risk PM10") +
-    xlab("Lags")
-
+  geom_point(aes(x = lag, y = pointest, col = type),
+    position = position_dodge(width = .5), size = 2
+  ) +
+  geom_errorbar(
+    aes(
+      x = lag, ymin = LL,
+      ymax = UL, col = type
+    ),
+    width = 0.1, lwd = 1,
+    position = position_dodge(width = .5)
+  ) +
+  geom_hline(yintercept = 0, col = "red", linetype = "dotted") +
+  theme_bw() +
+  ylab("log risk PM10") +
+  xlab("Lags")
 ```
 :::
 
@@ -245,7 +259,7 @@ head(cb1.pm)
 ```{r}
 #| echo: true
 #| eval: true
-cb1.pm[100:106,]
+cb1.pm[100:106, ]
 ```
 
 ## Polynomial DLM in R: Chicago
@@ -253,8 +267,9 @@ cb1.pm[100:106,]
 ```{r}
 #| echo: false
 #| eval: true
-model_dlm <- mgcv::gam(death ~ s(temp) + s(time) + s(month) + dow + 
-                         cb1.pm,
+model_dlm <- mgcv::gam(
+  death ~ s(temp) + s(time) + s(month) + dow +
+    cb1.pm,
   family = poisson(), chicagoNMMAPS
 )
 ```
@@ -352,7 +367,6 @@ layout(p, margin = list(l = 0, r = 0), scene = list(
   yaxis = list(title = "Temperature", range = c(0, 30)),
   zaxis = list(title = "Relative risk")
 ))
-
 ```
 :::
 
@@ -520,7 +534,7 @@ O_i \sim \text{Poisson}(\lambda_i E_i) \\
 \theta_i \sim \text{Normal}(0,\sigma_{\theta}^2)\\
 \phi, \delta \sim \text{ICAR}(W, \sigma^2_{*}) \\
 \color{red}{u, v \sim \text{RW2}(\sigma^2_{*})}
-$$ 
+$$
 
 ## Overall results
 ![](Figures/Fig2.png){fig-align="center"}
