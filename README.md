@@ -67,7 +67,7 @@ Run `pre-commit install` to install the hooks. You now won't be able to commit u
 
 ### Setting up on `Linux` and `Posit Cloud` 
 
-When working on a Linux machine you need to manually set the correct `R-INLA` binary for your distribution. This includes when setting up the repository as a `Posit Cloud` project. Run `source("setup.R")` instead of `renv::restore()`, this script checks the R version, restores the renv and sets the `R-INLA` binary for your Linux distribution. If the short test fit fails, you may need to check your OS type and set interactively via `INLA::inla.binary.install()` (or `INLA::inla.binary.install(os = "Ubuntu-22.04")`). It is important to first make sure you are using the same R version as is detailed in the `renv.lock` file, before running `source("setup.R")`. For more details, see the [docs](https://www.r-inla.org/download).
+When working on a Linux machine you need to manually set the correct `R-INLA` binary for your distribution. This includes when setting up the repository as a `Posit Cloud` project. Run `source("setup.R")` instead of `renv::restore()`, this script checks the R version, restores the renv and sets the `R-INLA` binary for your Linux distribution. If the short test fit fails, you may need to check your OS type and set interactively via `INLA::inla.binary.install()` (or `INLA::inla.binary.install(os = "Ubuntu-22.04")`). For more details, see the [docs](https://www.r-inla.org/download). It is important to first make sure you are using the same R version as is detailed in the `renv.lock` file, before running `source("setup.R")`.
 
 ### Using `Quarto` for presentations
 
