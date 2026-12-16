@@ -65,9 +65,9 @@ Run `pre-commit install` to install the hooks. You now won't be able to commit u
 
 `renv` maintains consistency between users' `R` environments. Run `renv::restore()` and the environment will be downloaded into the repository based on the `renv.lock` file. If you want to add a packages to the lockfile, install the package and then run `renv::snapshot()`. For more details, see the [docs](https://rstudio.github.io/renv/articles/renv.html).
 
-### Working on `Linux`
+### Setting up on `Linux` and `Posit Cloud` 
 
-When working on a Linux machine (This includes setting up a Posit Cloud project) you need to manually set the correct `R-INLA` binary for your distribution. First set the R version to the one in `renv.lock` (currently 4.5.x; on Posit Cloud use the R version menu at the top right of the IDE). Then run `source("setup.R")` instead of `renv::restore()`, this script checks the R version, restores the renv and sets the `R-INLA` binary for your Linux distribution. If the short test fit fails, you may need to check your OS type and set interactively via `INLA::inla.binary.install()` (or `INLA::inla.binary.install(os = "Ubuntu-22.04")`). For more details, see the [docs](https://www.r-inla.org/download).
+When working on a Linux machine you need to manually set the correct `R-INLA` binary for your distribution (This includes setting up a Posit Cloud project - here you need to first set the R version, menu at the top right of the IDE, to the one in `renv.lock`). Run `source("setup.R")` instead of `renv::restore()`, this script checks the R version, restores the renv and sets the `R-INLA` binary for your Linux distribution. If the short test fit fails, you may need to check your OS type and set interactively via `INLA::inla.binary.install()` (or `INLA::inla.binary.install(os = "Ubuntu-22.04")`). For more details, see the [docs](https://www.r-inla.org/download).
 
 ### Using `Quarto` for presentations
 
