@@ -21,7 +21,7 @@ library(INLA)
 
 # The inla binary bundled in the INLA package often fails on Linux, so on
 # Linux we replace it with the build for this distribution.
-if (inla.os.type() == "linux") {
+if (Sys.info()[["sysname"]] == "Linux") {
   os_release <- readLines("/etc/os-release")
   os_name <- sub('^NAME="?([^"]*)"?$', "\\1", grep("^NAME=", os_release, value = TRUE))
   os_version <- sub('^VERSION_ID="?([^"]*)"?$', "\\1", grep("^VERSION_ID=", os_release, value = TRUE))
